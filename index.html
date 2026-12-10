@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Askly – questions, answers, people</title>
+<meta name="claude:search" content="Askly is a prototype question-and-answer social network. People post text, photo, meme or short-video questions, answer, like and earn karma. It has a three-column feed like X or Facebook, five interface languages and an advertiser page with launch pricing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#0d1b2a;--mut:#5b6b7a;--line:#d9e2e9;--acc:#0b8f7c;--acc-ink:#fff;--warm:#f5b83d;--warm-bg:#fff6e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141c;--card:#121f2a;--ink:#e8f0f5;--mut:#92a4b3;--line:#22333f;--acc:#2fc4ad;--acc-ink:#04211c;--warm:#f5b83d;--warm-bg:#2a2210}}
+:root[data-theme="dark"]{--bg:#0b141c;--card:#121f2a;--ink:#e8f0f5;--mut:#92a4b3;--line:#22333f;--acc:#2fc4ad;--acc-ink:#04211c;--warm:#f5b83d;--warm-bg:#2a2210}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:20px;padding:16px}
+.rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:30px;font-weight:800;color:var(--acc);padding:4px 12px 12px;letter-spacing:-.02em}
+.nav{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:17px;text-align:left}
+.nav:hover,.nav.on{background:var(--card)}
+.nav.on{color:var(--acc)}
+.rail select,.rail .theme{margin:6px 8px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:0 0 10px}
+.search{width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:500}
+.chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.composer textarea{width:100%;border:0;background:none;resize:vertical;min-height:70px;font-size:18px}
+.composer textarea:focus{outline:none}
+.crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.crow .grow{flex:1}
+.pill{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:500}
+.pill:hover{border-color:var(--acc);color:var(--acc)}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:8px 20px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.preview{margin:8px 0}
+.preview img,.preview video,.post img,.post video{max-width:100%;max-height:420px;border-radius:14px;display:block;background:#000}
+.post{display:grid;grid-template-columns:64px 1fr;gap:12px}.pcol{display:flex;flex-direction:column;align-items:center;gap:6px}.wpm{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;background:var(--bg);border:1px solid var(--line);color:var(--ink)}.wpm i{font-style:normal;font-weight:500;color:var(--mut)}.wpm.l1{border-color:#e08a00}.wpm.l2{border-color:#2d7dd2}.wpm.l3{border-color:var(--acc);color:var(--acc)}.chart svg{width:100%;height:auto;display:block;margin-top:8px}.big{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;font-size:40px;font-weight:800;line-height:1}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.meta{color:var(--mut);font-size:14px}
+.meta b{color:var(--ink)}
+.q{font-size:18px;margin:4px 0 8px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;color:var(--acc);font-weight:700}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts button{background:none;border:0;border-radius:999px;padding:6px 12px;color:var(--mut);font-weight:500}
+.acts button:hover{background:var(--bg)}
+.acts .liked{color:#e0364f;font-weight:700}
+.ans{border-left:3px solid var(--line);margin:10px 0 0;padding:2px 0 2px 12px}
+.ans p{margin:2px 0 10px}
+.ansform{display:flex;gap:8px;margin-top:8px}
+.ansform input{flex:1;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.side .card h3{font-size:18px;margin-bottom:8px}
+.ad{background:var(--warm-bg);border-color:var(--warm)}
+.ad .lbl{font-size:13px;font-weight:700;color:var(--mut)}
+.ad .btn{background:var(--warm);color:#1b1503;width:100%;margin-top:8px}
+.inline-ad{display:none}
+.empty{text-align:center;color:var(--mut);padding:30px}
+.bnav{display:none}
+.ov{position:fixed;inset:0;background:rgba(5,12,18,.6);z-index:20;display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.ov.on{display:block}
+.modal{max-width:640px;margin:0 auto;background:var(--card);border-radius:22px;padding:24px;position:relative}
+.modal h2{font-size:28px;line-height:1.15;margin-bottom:8px}
+.x{position:absolute;right:14px;top:12px;background:none;border:0;font-size:26px;color:var(--mut)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.tier{border:1px solid var(--line);border-radius:14px;padding:12px}
+.tier.best{border:2px solid var(--warm);background:var(--warm-bg)}
+.tier .p{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:26px;font-weight:800}
+.tier small{display:block;color:var(--mut)}
+.bank{background:var(--bg);border-radius:14px;padding:14px;margin-top:8px}
+.bank div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bank div:last-child{border:0}
+.bank code{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.authf{display:flex;flex-direction:column;gap:10px;margin-top:14px}.authf input{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:30;display:none}
+@media (max-width:1020px){.app{grid-template-columns:200px minmax(0,1fr)}.side{display:none}.inline-ad{display:block}}
+@media (max-width:720px){
+.app{grid-template-columns:1fr;padding:10px 10px 84px}
+.rail{display:none}
+.mhead{display:flex!important}
+.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;z-index:10}
+.bnav button{background:none;border:0;font-weight:700;color:var(--mut);padding:6px 14px;border-radius:12px}
+.bnav button.on{color:var(--acc)}
+.tiers{grid-template-columns:1fr}
+}
+.mhead{display:none;justify-content:space-between;align-items:center;padding:0 4px 8px}
+.mhead select,.mhead button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="logo">Askly</div>
+    <button class="nav on" data-view="home"><span>🏠</span><span data-t="home"></span></button>
+    <button class="nav" data-view="hot"><span>🔥</span><span data-t="hot"></span></button>
+    <button class="nav" data-view="rank"><span>🏆</span><span data-t="rating"></span></button>
+    <button class="nav" data-act="adv"><span>📣</span><span data-t="advertise"></span></button>
+    <button class="nav" data-act="auth"><span>👤</span><span id="authlbl"></span></button>
+    <select id="lang" aria-label="Language"></select>
+    <button class="theme" id="theme" data-t="theme"></button>
+  </aside>
+
+  <main class="main">
+    <div class="mhead"><div class="logo" style="padding:0">Askly</div><div><select id="lang2" aria-label="Language"></select> <button id="theme2" aria-label="Theme">◐</button></div></div>
+    <div class="top">
+      <input class="search" id="q" type="search" data-ph="search">
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <section class="card composer">
+      <textarea id="txt" data-ph="ask"></textarea>
+      <div class="preview" id="prev"></div>
+      <div class="crow">
+        <label class="pill"><span data-t="photo"></span><input id="fimg" type="file" accept="image/*" hidden></label>
+        <label class="pill"><span data-t="video"></span><input id="fvid" type="file" accept="video/*" hidden></label>
+        <select id="ccat" class="pill" aria-label="Category"></select>
+        <span class="grow"></span>
+        <button class="btn" id="post" disabled data-t="post"></button>
+      </div>
+    </section>
+
+    <div class="inline-ad" id="slot2"><div class="card ad" id="adcard2"><div class="lbl" data-t="sponsored"></div><h3 data-t="adhead"></h3><button class="btn" data-act="adv" data-t="adbtn"></button></div><div class="card chart" id="speed2"></div></div>
+    <div id="feed"></div>
+  </main>
+
+  <aside class="side">
+    <div class="card chart" id="speed"></div>
+    <div class="card ad" id="adcard">
+      <div class="lbl" data-t="sponsored"></div>
+      <h3 data-t="adhead"></h3>
+      <div data-t="adsub"></div>
+      <button class="btn" data-act="adv" data-t="adbtn"></button>
+    </div>
+    <div class="card">
+      <h3 data-t="karmatitle"></h3>
+      <div class="meta" id="karma"></div>
+    </div>
+  </aside>
+</div>
+
+<nav class="bnav">
+  <button class="on" data-view="home">🏠</button>
+  <button data-view="hot">🔥</button>
+  <button data-view="rank">🏆</button>
+  <button data-act="adv">📣</button>
+  <button data-act="auth">👤</button>
+</nav>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
+  <div class="modal">
+    <button class="x" id="close" aria-label="Close">×</button>
+    <h2 id="ovh" data-t="ovh"></h2>
+    <p data-t="ovp"></p>
+    <div class="tiers">
+      <div class="tier"><b data-t="t1"></b><div class="p">A$19</div><small data-t="week"></small><small data-t="t1d"></small></div>
+      <div class="tier best"><b data-t="t2"></b><div class="p">A$49</div><small data-t="week"></small><small data-t="t2d"></small></div>
+      <div class="tier"><b data-t="t3"></b><div class="p">A$99</div><small data-t="week"></small><small data-t="t3d"></small></div>
+    </div>
+    <h3 data-t="mailh"></h3><p style="margin:4px 0 16px"><a href="mailto:ROYGREYSKY@GMAIL.COM" style="color:var(--acc);font-weight:700;font-size:18px">ROYGREYSKY@GMAIL.COM</a></p><h3 data-t="payh"></h3>
+    <div class="bank">
+      <div><span>ANZ · <span data-t="accname"></span></span><code>KARBOBSKII R</code><button class="pill" data-copy="KARBOBSKII R" data-t="copy"></button></div>
+      <div><span>BSB</span><code>014111</code><button class="pill" data-copy="014111" data-t="copy"></button></div>
+      <div><span data-t="accno"></span><code>805064044</code><button class="pill" data-copy="805064044" data-t="copy"></button></div>
+    </div>
+    <p class="note" data-t="payn"></p>
+  </div>
+</div>
+<div class="ov" id="ova" role="dialog" aria-modal="true" aria-labelledby="ovah"><div class="modal" style="max-width:420px"><button class="x" id="closea" aria-label="Close">×</button><h2 id="ovah" data-t="authh"></h2><p data-t="authn"></p><div class="chips"><button class="chip on" id="tsi" data-am="in" data-t="signin"></button><button class="chip" id="tsu" data-am="up" data-t="signup"></button></div><div id="socials" style="margin-top:10px"></div><div class="authf"><input id="aname" type="text" maxlength="30" data-ph="uname" autocomplete="nickname"><input id="aemail" type="email" data-ph="email" autocomplete="email"><input id="apass" type="password" minlength="6" data-ph="pass" autocomplete="current-password"><button class="btn" id="asend"></button><p class="note" id="amsg" role="status"></p></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<script>
+var L={
+en:{n:"English",home:"Home",hot:"Hot",advertise:"Advertise",theme:"Light / dark",search:"Search questions",ask:"What do you want to ask?",photo:"📷 Photo or meme",video:"🎬 Short video",post:"Ask",sponsored:"Sponsored",adhead:"Your ad here, from A$19 a week",adsub:"Launch pricing for the first advertisers.",adbtn:"See ad packages",karmatitle:"Your karma",answers:"answers",answer:"Answer",answerph:"Write an answer",send:"Send",empty:"No questions found.",ovh:"Advertise on Askly",ovp:"Put your brand in front of people who are actively asking what to buy, where to go and who to trust. Early partners lock in launch pricing.",week:"per week",t1:"Sidebar",t1d:"Sponsored card on every page",t2:"In-feed",t2d:"Native post inside the feed",t3:"Spotlight",t3d:"Pinned slot plus in-feed post",payh:"Pay by bank transfer (ANZ)",accname:"Account name",accno:"Account number",copy:"Copy",mailh:"Step 1: email us to book your slot",payn:"Step 2: once we confirm your slot and dates by email, pay by transfer and use your business name as the reference.",copied:"Copied",speedh:"Your typing speed",speednone:"Type a question or an answer and your first speed shows up here. It updates with every post.",speedbest:"Best",speedrank:"Faster than {n}% of members",rating:"Rating",rkq:"Top questions",rkp:"Top people",share:"Share",ai:"Looks like AI",typedb:"✍ typed by hand",rknote:"Rating counts only hand-typed posts. Pasted text, and posts that 3 people report as AI, earn no points.",pts:"pts",linkcopied:"Link copied",reported:"Reported, thanks",karma:"points · every like on your answers adds 1",c:{all:"All",tech:"Tech",travel:"Travel",life:"Life",work:"Work",fun:"Fun",health:"Health",cars:"Cars"}},
+es:{n:"Español",home:"Inicio",hot:"Popular",advertise:"Anunciar",theme:"Claro / oscuro",search:"Buscar preguntas",ask:"¿Qué quieres preguntar?",photo:"📷 Foto o meme",video:"🎬 Vídeo corto",post:"Preguntar",sponsored:"Patrocinado",adhead:"Tu anuncio aquí desde 19 A$ por semana",adsub:"Precio de lanzamiento para los primeros anunciantes.",adbtn:"Ver paquetes",karmatitle:"Tu karma",answers:"respuestas",answer:"Responder",answerph:"Escribe una respuesta",send:"Enviar",empty:"No hay preguntas.",ovh:"Anuncia en Askly",ovp:"Muestra tu marca a personas que preguntan qué comprar, adónde ir y en quién confiar. Los primeros socios fijan el precio de lanzamiento.",week:"por semana",t1:"Barra lateral",t1d:"Tarjeta patrocinada en cada página",t2:"En el feed",t2d:"Publicación nativa en el feed",t3:"Destacado",t3d:"Espacio fijo más publicación",payh:"Pago por transferencia (ANZ)",accname:"Titular",accno:"Número de cuenta",copy:"Copiar",mailh:"Paso 1: escríbenos para reservar tu espacio",payn:"Paso 2: cuando confirmemos espacio y fechas por email, paga por transferencia con el nombre de tu empresa como referencia.",copied:"Copiado",speedh:"Tu velocidad de escritura",speednone:"Escribe una pregunta o respuesta y aquí aparecerá tu primera velocidad. Se actualiza con cada publicación.",speedbest:"Mejor",speedrank:"Más rápido que el {n}% de los miembros",rating:"Ranking",rkq:"Mejores preguntas",rkp:"Mejores personas",share:"Compartir",ai:"Parece IA",typedb:"✍ escrito a mano",rknote:"El ranking solo cuenta textos escritos a mano. El texto pegado y las publicaciones que 3 personas marcan como IA no suman puntos.",pts:"pts",linkcopied:"Enlace copiado",reported:"Denunciado, gracias",karma:"puntos · cada like en tus respuestas suma 1",c:{all:"Todo",tech:"Tecnología",travel:"Viajes",life:"Vida",work:"Trabajo",fun:"Humor",health:"Salud",cars:"Coches"}},
+de:{n:"Deutsch",home:"Start",hot:"Beliebt",advertise:"Werben",theme:"Hell / dunkel",search:"Fragen suchen",ask:"Was möchtest du fragen?",photo:"📷 Foto oder Meme",video:"🎬 Kurzvideo",post:"Fragen",sponsored:"Gesponsert",adhead:"Deine Anzeige ab 19 A$ pro Woche",adsub:"Einführungspreis für die ersten Werbepartner.",adbtn:"Pakete ansehen",karmatitle:"Dein Karma",answers:"Antworten",answer:"Antworten",answerph:"Antwort schreiben",send:"Senden",empty:"Keine Fragen gefunden.",ovh:"Werben auf Askly",ovp:"Zeige deine Marke Menschen, die fragen, was sie kaufen, wohin sie reisen und wem sie vertrauen sollen. Frühe Partner sichern sich den Einführungspreis.",week:"pro Woche",t1:"Seitenleiste",t1d:"Gesponserte Karte auf jeder Seite",t2:"Im Feed",t2d:"Nativer Beitrag im Feed",t3:"Spotlight",t3d:"Fester Platz plus Beitrag",payh:"Zahlung per Überweisung (ANZ)",accname:"Kontoinhaber",accno:"Kontonummer",copy:"Kopieren",mailh:"Schritt 1: Schreib uns, um deinen Platz zu buchen",payn:"Schritt 2: Sobald wir Platz und Termin per E-Mail bestätigt haben, überweise mit deinem Firmennamen als Verwendungszweck.",copied:"Kopiert",speedh:"Deine Tippgeschwindigkeit",speednone:"Schreib eine Frage oder Antwort, dann erscheint hier deine erste Geschwindigkeit. Sie aktualisiert sich mit jedem Beitrag.",speedbest:"Bestwert",speedrank:"Schneller als {n}% der Mitglieder",rating:"Rangliste",rkq:"Beste Fragen",rkp:"Beste Leute",share:"Teilen",ai:"Wirkt wie KI",typedb:"✍ selbst getippt",rknote:"In die Rangliste zählen nur selbst getippte Beiträge. Eingefügter Text und Beiträge, die 3 Personen als KI melden, bringen keine Punkte.",pts:"Pkt.",linkcopied:"Link kopiert",reported:"Gemeldet, danke",karma:"Punkte · jedes Like auf deine Antworten bringt 1",c:{all:"Alle",tech:"Technik",travel:"Reisen",life:"Leben",work:"Arbeit",fun:"Spaß",health:"Gesundheit",cars:"Autos"}},
+fr:{n:"Français",home:"Accueil",hot:"Tendances",advertise:"Annoncer",theme:"Clair / sombre",search:"Rechercher des questions",ask:"Que voulez-vous demander ?",photo:"📷 Photo ou mème",video:"🎬 Vidéo courte",post:"Demander",sponsored:"Sponsorisé",adhead:"Votre pub dès 19 A$ par semaine",adsub:"Tarif de lancement pour les premiers annonceurs.",adbtn:"Voir les offres",karmatitle:"Votre karma",answers:"réponses",answer:"Répondre",answerph:"Écrivez une réponse",send:"Envoyer",empty:"Aucune question.",ovh:"Faites de la pub sur Askly",ovp:"Présentez votre marque à des gens qui demandent quoi acheter, où aller et à qui faire confiance. Les premiers partenaires gardent le tarif de lancement.",week:"par semaine",t1:"Barre latérale",t1d:"Carte sponsorisée sur chaque page",t2:"Dans le fil",t2d:"Publication native dans le fil",t3:"Vedette",t3d:"Emplacement fixe et publication",payh:"Paiement par virement (ANZ)",accname:"Titulaire",accno:"Numéro de compte",copy:"Copier",mailh:"Étape 1 : écrivez-nous pour réserver",payn:"Étape 2 : une fois l’emplacement et les dates confirmés par email, payez par virement avec le nom de votre entreprise en référence.",copied:"Copié",speedh:"Votre vitesse de frappe",speednone:"Écrivez une question ou une réponse pour voir votre première vitesse ici. Elle se met à jour à chaque publication.",speedbest:"Record",speedrank:"Plus rapide que {n} % des membres",rating:"Classement",rkq:"Meilleures questions",rkp:"Meilleurs membres",share:"Partager",ai:"Ressemble à une IA",typedb:"✍ écrit à la main",rknote:"Le classement ne compte que les textes tapés à la main. Le texte collé et les publications signalées comme IA par 3 personnes ne rapportent aucun point.",pts:"pts",linkcopied:"Lien copié",reported:"Signalé, merci",karma:"points · chaque like sur vos réponses rapporte 1",c:{all:"Tout",tech:"Tech",travel:"Voyage",life:"Vie",work:"Travail",fun:"Humour",health:"Santé",cars:"Autos"}},
+ru:{n:"Русский",home:"Главная",hot:"Горячее",advertise:"Реклама",theme:"Светлая / тёмная",search:"Поиск вопросов",ask:"О чём хотите спросить?",photo:"📷 Фото или мем",video:"🎬 Короткое видео",post:"Спросить",sponsored:"Реклама",adhead:"Ваша реклама от 19 A$ в неделю",adsub:"Стартовая цена для первых рекламодателей.",adbtn:"Посмотреть пакеты",karmatitle:"Ваша карма",answers:"ответов",answer:"Ответить",answerph:"Напишите ответ",send:"Отправить",empty:"Вопросов не найдено.",ovh:"Реклама на Askly",ovp:"Покажите бренд людям, которые прямо сейчас спрашивают, что купить, куда поехать и кому доверять. Первые партнёры фиксируют стартовую цену.",week:"в неделю",t1:"Боковая панель",t1d:"Рекламная карточка на каждой странице",t2:"В ленте",t2d:"Нативный пост в ленте",t3:"Спотлайт",t3d:"Закреплённое место и пост в ленте",payh:"Оплата банковским переводом (ANZ)",accname:"Владелец счёта",accno:"Номер счёта",copy:"Копировать",mailh:"Шаг 1: напишите нам, чтобы забронировать место",payn:"Шаг 2: после подтверждения места и дат по почте оплатите переводом, в назначении укажите название компании.",copied:"Скопировано",speedh:"Ваша скорость печати",speednone:"Напишите вопрос или ответ, и здесь появится ваша первая скорость. Она обновляется с каждой публикацией.",speedbest:"Рекорд",speedrank:"Быстрее, чем {n}% участников",rating:"Рейтинг",rkq:"Лучшие вопросы",rkp:"Лучшие люди",share:"Поделиться",ai:"Похоже на ИИ",typedb:"✍ набрано вручную",rknote:"В рейтинг идут только тексты, набранные вручную. Вставленный текст и посты, на которые 3 человека пожаловались как на ИИ, очков не дают.",pts:"очк.",linkcopied:"Ссылка скопирована",reported:"Жалоба отправлена, спасибо",karma:"очков · каждый лайк на ваши ответы даёт 1",c:{all:"Все",tech:"Техника",travel:"Путешествия",life:"Жизнь",work:"Работа",fun:"Юмор",health:"Здоровье",cars:"Авто"}},
+uk:{n:"Українська",home:"Головна",hot:"Гаряче",advertise:"Реклама",theme:"Світла / темна",search:"Пошук запитань",ask:"Про що хочете запитати?",photo:"📷 Фото або мем",video:"🎬 Коротке відео",post:"Запитати",sponsored:"Реклама",adhead:"Ваша реклама від 19 A$ на тиждень",adsub:"Стартова ціна для перших рекламодавців.",adbtn:"Переглянути пакети",karmatitle:"Ваша карма",answers:"відповідей",answer:"Відповісти",answerph:"Напишіть відповідь",send:"Надіслати",empty:"Запитань не знайдено.",ovh:"Реклама на Askly",ovp:"Покажіть бренд людям, які саме зараз питають, що купити, куди поїхати і кому довіряти. Перші партнери фіксують стартову ціну.",week:"на тиждень",t1:"Бічна панель",t1d:"Рекламна картка на кожній сторінці",t2:"У стрічці",t2d:"Нативний допис у стрічці",t3:"Спотлайт",t3d:"Закріплене місце та допис у стрічці",payh:"Оплата банківським переказом (ANZ)",accname:"Власник рахунку",accno:"Номер рахунку",copy:"Копіювати",mailh:"Крок 1: напишіть нам, щоб забронювати місце",payn:"Крок 2: після того, як ми підтвердимо місце �� дати поштою, сплатіть переказом, а в призначенні платежу вкажіть назву компанії.",copied:"Скопійовано",karma:"балів · кожен лайк на ваші відповіді дає 1",speedh:"Ваша швидкість друку",speednone:"Напишіть запитання або відповідь, і тут з’явиться ваша перша швидкість. Вона оновлюється з кожною публікацією.",speedbest:"Рекорд",speedrank:"Швидше, ніж {n}% учасників",rating:"Рейтинг",rkq:"Найкращі запитання",rkp:"Найкращі люди",share:"Поділитися",ai:"Схоже на ШІ",typedb:"✍ набрано вручну",rknote:"До рейтингу йдуть лише тексти, набрані вручну. Вставлений текст і дописи, на які 3 людини поскаржилися як на ШІ, балів не дають.",pts:"бал.",linkcopied:"Посилання скопійовано",reported:"Скаргу надіслано, дякуємо",c:{all:"Усе",tech:"Техніка",travel:"Подорожі",life:"Життя",work:"Робота",fun:"Гумор",health:"Здоров’я",cars:"Авто"}}
+};
+var L2={
+en:{signin:"Sign in",signup:"Create account",email:"Email",pass:"Password (6+ characters)",uname:"Your name",signout:"Sign out",authh:"Join Askly",authn:"Sign in to ask, answer, like and earn rating.",checkmail:"Account created. Open the confirmation email, then sign in.",toobig:"File is too large (max 25 MB)"},
+es:{signin:"Entrar",signup:"Crear cuenta",email:"Correo",pass:"Contraseña (6+ caracteres)",uname:"Tu nombre",signout:"Salir",authh:"Únete a Askly",authn:"Entra para preguntar, responder, dar like y subir en el ranking.",checkmail:"Cuenta creada. Abre el correo de confirmación y luego entra.",toobig:"El archivo es demasiado grande (máx. 25 MB)"},
+de:{signin:"Anmelden",signup:"Konto erstellen",email:"E-Mail",pass:"Passwort (mind. 6 Zeichen)",uname:"Dein Name",signout:"Abmelden",authh:"Mach mit bei Askly",authn:"Melde dich an, um zu fragen, zu antworten, zu liken und Rating zu sammeln.",checkmail:"Konto erstellt. Öffne die Bestätigungs-E-Mail und melde dich dann an.",toobig:"Datei zu groß (max. 25 MB)"},
+fr:{signin:"Se connecter",signup:"Créer un compte",email:"E-mail",pass:"Mot de passe (6 caractères min.)",uname:"Votre nom",signout:"Déconnexion",authh:"Rejoignez Askly",authn:"Connectez-vous pour demander, répondre, aimer et gagner des points.",checkmail:"Compte créé. Ouvrez l’e-mail de confirmation, puis connectez-vous.",toobig:"Fichier trop volumineux (25 Mo max.)"},
+ru:{signin:"Войти",signup:"Создать аккаунт",email:"Почта",pass:"Пароль (от 6 символов)",uname:"Ваше имя",signout:"Выйти",authh:"Присоединяйтесь к Askly",authn:"Войдите, чтобы спрашивать, отвечать, ставить лайки и набирать рейтинг.",checkmail:"Аккаунт создан. Откройте письмо с подтверждением, затем войдите.",toobig:"Файл слишком большой (максимум 25 МБ)"},
+uk:{signin:"Увійти",signup:"Створити акаунт",email:"Пошта",pass:"Пароль (від 6 символів)",uname:"Ваше ім’я",signout:"Вийти",authh:"Приєднуйтесь до Askly",authn:"Увійдіть, щоб питати, відповідати, ставити лайки й набирати рейтинг.",checkmail:"Акаунт створено. Відкрийте лист із підтвердженням і увійдіть.",toobig:"Файл завеликий (максимум 25 МБ)"}};
+Object.keys(L2).forEach(function(k){for(var x in L2[k])L[k][x]=L2[k][x]});
+
+var SB_URL="https://vvaabsohgwmknudmrhuw.supabase.co",SB_KEY="sb_publishable_Gzwuwt_8w1W5cRlrBiRWkg_yD2rLy8x";
+var PROVIDERS=[]; /* add after enabling them in Supabase, e.g. ["google","facebook","linkedin_oidc"] */
+var MEDIA_PREFIX=SB_URL+"/storage/v1/object/public/media/";
+var CATS=["tech","travel","life","work","fun","health","cars"];
+var COL=["#0b8f7c","#d9534f","#6c5ce7","#e08a00","#2d7dd2","#c2185b"];
+var S={lang:"en",view:"home",cat:"all",q:"",posts:[],media:null,mediaFile:null,rt:"q",loaded:false};
+var sb=null,U=null,AM="in",H=[],TR={};
+try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+
+function t(k){return (L[S.lang]&&L[S.lang][k])||L.en[k]||k}
+function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(s){return document.querySelector(s)}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function toast(m){var e=$("#toast");e.textContent=m;e.style.display="block";setTimeout(function(){e.style.display="none"},2200)}
+function myName(){return (U&&U.user_metadata&&U.user_metadata.name)||"Member"}
+
+function me(){if(!H.length)return 0;var a=H.slice(-5);return Math.round(a.reduce(function(s,x){return s+x},0)/a.length)}
+function spd(uid,c){return (U&&uid===U.id)?me():(c||0)}
+function lv(w){return w>=350?3:w>=250?2:w>=150?1:0}
+function wb(uid,c){var w=spd(uid,c);return '<span class="wpm l'+lv(w)+'" title="'+w+' cpm">'+(w||'–')+' <i>cpm</i></span>'}
+function track(el,e){var k=el.id||el.dataset.in,now=Date.now(),r=TR[k]||(TR[k]={n:0,t0:0,paste:0}),ty=e.inputType||'';if(ty.indexOf('insertFrom')===0){r.paste=1}else if(ty.indexOf('insert')===0){if(!r.t0)r.t0=now;r.n=Math.max(r.n,el.value.length)}if(!el.value)TR[k]=null}
+function hand(k,len){var r=TR[k];return !!(r&&!r.paste&&r.t0&&r.n>=len*0.8)}
+function finish(k){var r=TR[k];TR[k]=null;if(!r||r.paste||r.n<12||!r.t0)return;var ms=Date.now()-r.t0;if(ms<2000)return;var c=Math.round(r.n/(ms/60000));if(c>0&&c<=1100&&U&&sb){H.push(c);if(H.length>30)H.shift();toast(c+' cpm');slot('chart');sb.from('cpm_log').insert({cpm:c}).then(function(){})}}
+function qs(p){return p.likes+3*p.sh+2*p.ans.length}
+function ok(p){return p.typed&&p.fl<3}
+function people(){var m={};function g(a){return m[a.uid]||(m[a.uid]={u:a.u,uid:a.uid,c:a.cpm,q:0,a:0})}S.posts.forEach(function(p){if(ok(p))g(p).q+=qs(p);p.ans.forEach(function(a){if(a.typed)g(a).a+=2*a.l})});return Object.keys(m).map(function(k){var x=m[k];x.t=x.q+x.a;return x}).sort(function(a,b){return b.t-a.t})}
+function rankHTML(){var tab=S.rt||'q',h='<div class="chips"><button class="chip'+(tab==='q'?' on':'')+'" data-rt="q">'+t('rkq')+'</button><button class="chip'+(tab==='p'?' on':'')+'" data-rt="p">'+t('rkp')+'</button></div><p class="meta" style="margin:8px 4px 12px">'+t('rknote')+'</p>';if(tab==='q'){h+=S.posts.filter(ok).sort(function(a,b){return qs(b)-qs(a)}).slice(0,10).map(function(p,i){return '<div class="card"><div class="meta"><b>#'+(i+1)+'</b> '+esc(p.u)+' '+wb(p.uid,p.cpm)+'</div><div class="q">'+esc(p.text)+'</div><div class="meta">♥ '+p.likes+' ↗ '+p.sh+' 💬 '+p.ans.length+' <b>= '+qs(p)+'</b> '+t('pts')+'</div></div>'}).join('')}else{h+=people().slice(0,10).map(function(x,i){return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>#'+(i+1)+'</b> '+esc(x.u)+' '+wb(x.uid,x.c)+'<div class="meta">'+t('rkq')+': '+x.q+'<br>'+t('answers')+': '+x.a+'</div></div><div class="big" style="font-size:28px">'+x.t+'</div></div>'}).join('')}return h}
+var ST;function slot(v){var a=v==='ad';[['adcard',a],['speed',!a],['adcard2',a],['speed2',!a]].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.style.display=x[1]?'':'none'});clearTimeout(ST);ST=setTimeout(function(){slot(a?'chart':'ad')},a?9000:6000)}
+function chartHTML(){var h='<h3>'+t('speedh')+'</h3>',n=H.length,cur=me();if(!U)return h+'<div class="meta">'+t('authn')+'</div>';if(!n)return h+'<div class="meta">'+t('speednone')+'</div><svg viewBox="0 0 280 110" aria-hidden="true"><line x1="10" y1="100" x2="270" y2="100" style="stroke:var(--line);stroke-width:2;stroke-dasharray:4 4"/></svg>';var mx=Math.max(500,Math.max.apply(null,H)+50),pts=H.map(function(v,i){return [n>1?10+i*260/(n-1):140,100-v/mx*90]}),seen={};S.posts.forEach(function(p){seen[p.uid]=p.cpm;p.ans.forEach(function(a){seen[a.uid]=a.cpm})});delete seen[U.id];var all=Object.keys(seen).map(function(k){return seen[k]}).filter(function(v){return v>0}),rk='';if(all.length){var below=all.filter(function(v){return v<cur}).length;rk='<br>'+t('speedrank').replace('{n}',Math.round(below/all.length*100))}return h+'<div class="big">'+cur+' <span class="meta" style="font-size:16px">cpm</span></div><div class="meta">'+t('speedbest')+': '+Math.max.apply(null,H)+rk+'</div><svg viewBox="0 0 280 110" role="img" aria-label="CPM"><line x1="10" y1="100" x2="270" y2="100" style="stroke:var(--line);stroke-width:2"/><polyline fill="none" style="stroke:var(--acc);stroke-width:3;stroke-linejoin:round" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'"/>'+pts.map(function(p,i){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===n-1?5:3)+'" style="fill:var(--acc)"/>'}).join('')+'</svg>'}
+
+/* ---------- data ---------- */
+function mediaOf(r){if(!r.media_url||String(r.media_url).indexOf(MEDIA_PREFIX)!==0)return null;return {type:r.media_type==='video'?'v':'i',url:r.media_url}}
+async function loadAll(){
+  if(!sb)return;
+  var r=await sb.from('posts_v').select('*').order('created_at',{ascending:false}).limit(100);
+  if(r.error){toast(r.error.message);return}
+  var ids=r.data.map(function(p){return p.id}),ans=[],lp={},la={};
+  if(ids.length){var ra=await sb.from('answers_v').select('*').in('post_id',ids).order('created_at',{ascending:true});if(!ra.error)ans=ra.data}
+  if(U){var x=await sb.from('post_likes').select('post_id'),y=await sb.from('answer_likes').select('answer_id');(x.data||[]).forEach(function(v){lp[v.post_id]=1});(y.data||[]).forEach(function(v){la[v.answer_id]=1})}
+  var open={};S.posts.forEach(function(p){if(p.open)open[p.id]=1});
+  S.posts=r.data.map(function(p){return {id:p.id,uid:p.user_id,u:p.name,cpm:p.cpm,cat:p.cat,text:p.body,media:mediaOf(p),likes:p.likes,sh:p.shares,fl:p.flags,typed:p.typed,liked:!!lp[p.id],open:!!open[p.id],ans:ans.filter(function(a){return a.post_id===p.id}).map(function(a){return {id:a.id,uid:a.user_id,u:a.name,cpm:a.cpm,t:a.body,l:a.likes,typed:a.typed,liked:!!la[a.id]}})}});
+  S.loaded=true;render();
+}
+async function loadH(){H=[];if(sb&&U){var r=await sb.from('cpm_log').select('cpm').eq('user_id',U.id).order('id',{ascending:false}).limit(30);if(!r.error&&r.data)H=r.data.map(function(v){return v.cpm}).reverse()}}
+async function dbToggle(tbl,col,id,on){var o={};o[col]=id;var r=on?await sb.from(tbl).insert(o):await sb.from(tbl).delete().eq(col,id).eq('user_id',U.id);if(r.error){toast(r.error.message);loadAll()}}
+
+/* ---------- accounts ---------- */
+function authUI(){var n=U?myName():'';$('#authlbl').textContent=U?n+' ('+t('signout')+')':t('signin')}
+function setMode(m){AM=m;$('#tsi').classList.toggle('on',m==='in');$('#tsu').classList.toggle('on',m==='up');$('#aname').style.display=m==='up'?'':'none';$('#asend').textContent=t(m==='up'?'signup':'signin');$('#apass').autocomplete=m==='up'?'new-password':'current-password'}
+function need(){if(U)return true;$('#ova').classList.add('on');setMode(AM);return false}
+async function doAuth(){
+  var em=$('#aemail').value.trim(),pw=$('#apass').value,nm=$('#aname').value.trim(),m=$('#amsg'),r;m.textContent='';
+  if(!sb){m.textContent='Connection error';return}
+  if(AM==='up'){if(nm.length<2){m.textContent=t('uname');return}r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm}}});if(!r.error&&!r.data.session){m.textContent=t('checkmail');return}}
+  else r=await sb.auth.signInWithPassword({email:em,password:pw});
+  if(r.error){m.textContent=r.error.message;return}
+  $('#ova').classList.remove('on');
+}
+
+/* ---------- ui ---------- */
+function init(){
+  var sl=load("askly_lang");if(sl&&L[sl])S.lang=sl;
+  else{var n=(navigator.language||"en").slice(0,2);if(L[n])S.lang=n}
+  var th=load("askly_theme");if(th)document.documentElement.setAttribute("data-theme",th);
+  var opts=Object.keys(L).map(function(k){return '<option value="'+k+'">'+L[k].n+'</option>'}).join("");
+  $("#lang").innerHTML=opts;$("#lang2").innerHTML=opts;
+  $('#socials').innerHTML=PROVIDERS.map(function(p){return '<button class="pill" data-prov="'+p+'">'+esc(p)+'</button> '}).join('');
+  applyLang();
+  if(sb){
+    sb.auth.onAuthStateChange(function(ev,s){U=s?s.user:null;setTimeout(function(){authUI();loadH().then(loadAll).then(render)},0)});
+    setInterval(function(){var a=document.activeElement;if(!document.hidden&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))loadAll()},45000);
+  }else toast('Connection error');
+}
+function applyLang(){
+  document.documentElement.lang=S.lang;
+  $("#lang").value=S.lang;$("#lang2").value=S.lang;
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
+  document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+  var c=L[S.lang].c;
+  $("#chips").innerHTML=["all"].concat(CATS).map(function(k){return '<button class="chip'+(S.cat===k?' on':'')+'" data-cat="'+k+'">'+c[k]+'</button>'}).join("");
+  $("#ccat").innerHTML=CATS.map(function(k){return '<option value="'+k+'">'+c[k]+'</option>'}).join("");
+  authUI();setMode(AM);render();
+}
+function render(){
+  var c=L[S.lang].c,q=S.q.toLowerCase(),karma=0;
+  S.posts.forEach(function(p){p.ans.forEach(function(a){if(U&&a.uid===U.id)karma+=a.l})});
+  var list=S.posts.filter(function(p){return (S.cat==="all"||p.cat===S.cat)&&(!q||p.text.toLowerCase().indexOf(q)>-1)});
+  if(S.view==="hot")list=list.slice().sort(function(a,b){return (b.likes+b.ans.length*3)-(a.likes+a.ans.length*3)});
+  var h=list.map(function(p,i){
+    var col=COL[(p.u.charCodeAt(0)||0)%COL.length];
+    var m=p.media?(p.media.type==="v"?'<video src="'+esc(p.media.url)+'" controls playsinline preload="metadata"></video>':'<img src="'+esc(p.media.url)+'" alt="" loading="lazy">'):"";
+    var a=p.open?'<div class="ans">'+p.ans.map(function(x,j){return '<p><b>'+esc(x.u)+'</b> '+wb(x.uid,x.cpm)+(x.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'<br>'+esc(x.t)+'<br><button class="pill" data-al="'+p.id+':'+j+'"'+(x.liked?' style="border-color:var(--acc);color:var(--acc)"':'')+'>▲ '+x.l+'</button></p>'}).join("")+'<div class="ansform"><input data-in="'+p.id+'" maxlength="1000" placeholder="'+esc(t("answerph"))+'"><button class="btn" data-send="'+p.id+'">'+t("send")+'</button></div></div>':"";
+    var promo=(i===1)?'<div class="card ad inline-ad"><div class="lbl">'+t("sponsored")+'</div><h3>'+t("adhead")+'</h3><button class="btn" data-act="adv">'+t("adbtn")+'</button></div>':"";
+    return '<article class="card post"><div class="pcol">'+wb(p.uid,p.cpm)+'<div class="av" style="background:'+col+'">'+esc(p.u[0]||'?')+'</div></div><div><div class="meta"><b>'+esc(p.u)+'</b> · <span class="tag">'+esc(c[p.cat]||'')+'</span>'+(p.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'</div><div class="q">'+esc(p.text)+'</div>'+m+'<div class="acts"><button data-ans="'+p.id+'">💬 '+p.ans.length+' '+t("answers")+'</button><button data-like="'+p.id+'" class="'+(p.liked?'liked':'')+'">♥ '+p.likes+'</button><button data-share="'+p.id+'">↗ '+t('share')+' '+p.sh+'</button><button data-flag="'+p.id+'" title="'+esc(t('ai'))+'" aria-label="'+esc(t('ai'))+'">🤖</button></div>'+a+'</div></article>'+promo;
+  }).join("");
+  document.querySelector('.composer').style.display=S.view==='rank'?'none':'';
+  $("#feed").innerHTML=S.view==='rank'?rankHTML():(h||(S.loaded?'<div class="empty">'+t("empty")+'</div>':''));
+  var ch=chartHTML();$("#speed").innerHTML=ch;$("#speed2").innerHTML=ch;$("#karma").innerHTML='<b style="font-size:24px;color:var(--ink)">'+karma+'</b> '+t("karma");
+}
+function byId(id){return S.posts.filter(function(p){return String(p.id)===String(id)})[0]}
+function setMedia(f,type){
+  if(!f)return;
+  if(f.size>25*1024*1024){toast(t('toobig'));return}
+  if(S.media)URL.revokeObjectURL(S.media.url);
+  S.mediaFile=f;S.media={type:type,url:URL.createObjectURL(f)};
+  $("#prev").innerHTML=type==="v"?'<video src="'+S.media.url+'" controls playsinline></video>':'<img src="'+S.media.url+'" alt="">';
+  chk();
+}
+function chk(){$("#post").disabled=!( $("#txt").value.trim()||S.media)}
+function setView(v){S.view=v;document.querySelectorAll("[data-view]").forEach(function(b){b.classList.toggle("on",b.dataset.view===v)});render()}
+async function postIt(){
+  var btn=$('#post'),txt=$('#txt').value.trim(),hd=txt.length===0?true:hand('txt',txt.length),murl=null,mtype=null;btn.disabled=true;
+  if(S.mediaFile){var f=S.mediaFile,ext=((f.name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin',path=U.id+'/'+Date.now()+'.'+ext;
+    var up=await sb.storage.from('media').upload(path,f,{contentType:f.type,upsert:false});
+    if(up.error){toast(up.error.message);chk();return}
+    murl=sb.storage.from('media').getPublicUrl(path).data.publicUrl;mtype=S.media.type==='v'?'video':'image'}
+  var r=await sb.from('posts').insert({cat:$('#ccat').value,body:txt,media_url:murl,media_type:mtype,typed:hd});
+  if(r.error){toast(r.error.message);chk();return}
+  finish('txt');S.media=null;S.mediaFile=null;$('#txt').value='';$('#prev').innerHTML='';chk();await loadAll();
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var d=b.dataset;
+  if(d.view)setView(d.view);
+  else if(d.act==="adv")$("#ov").classList.add("on");
+  else if(d.act==="auth"){if(U){sb.auth.signOut()}else need()}
+  else if(d.am)setMode(d.am);
+  else if(d.prov){sb.auth.signInWithOAuth({provider:d.prov,options:{redirectTo:location.href.split('#')[0]}})}
+  else if(d.cat){S.cat=d.cat;applyLang()}
+  else if(d.like){if(!need())return;var p=byId(d.like);if(p.uid===U.id)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;render();dbToggle('post_likes','post_id',p.id,p.liked)}
+  else if(d.rt){S.rt=d.rt;render()}
+  else if(d.share){var ps=byId(d.share);if(U&&ps.uid!==U.id){sb.from('shares').insert({post_id:ps.id}).then(function(r){if(!r.error){ps.sh++;render()}})}try{if(navigator.share){navigator.share({title:'Askly',text:ps.text,url:location.href}).catch(function(){})}else{navigator.clipboard.writeText(ps.text+' '+location.href).then(function(){toast(t('linkcopied'))},function(){})}}catch(x){}}
+  else if(d.flag){if(!need())return;var pf=byId(d.flag);sb.from('flags').insert({post_id:pf.id}).then(function(r){if(!r.error){pf.fl++;toast(t('reported'));render()}else if(r.error.code==='23505')toast(t('reported'));else toast(r.error.message)})}
+  else if(d.al){if(!need())return;var pr=d.al.split(':'),pa=byId(pr[0]),ax=pa.ans[pr[1]];if(ax.uid===U.id)return;ax.liked=!ax.liked;ax.l+=ax.liked?1:-1;render();dbToggle('answer_likes','answer_id',ax.id,ax.liked)}
+  else if(d.ans){var p2=byId(d.ans);p2.open=!p2.open;render()}
+  else if(d.send){if(!need())return;var inp=document.querySelector('[data-in="'+d.send+'"]'),tx=inp.value.trim();if(tx){var hd2=hand(d.send,tx.length),p3=byId(d.send);finish(d.send);sb.from('answers').insert({post_id:p3.id,body:tx,typed:hd2}).select().single().then(function(r){if(r.error){toast(r.error.message);return}p3.ans.push({id:r.data.id,uid:U.id,u:myName(),cpm:me(),t:tx,l:0,typed:hd2,liked:false});p3.open=true;render()})}}
+  else if(d.copy){try{navigator.clipboard.writeText(d.copy).then(function(){toast(t("copied"))},function(){toast(d.copy)})}catch(x){toast(d.copy)}}
+  else if(b.id==="close")$("#ov").classList.remove("on");
+  else if(b.id==="closea")$("#ova").classList.remove("on");
+  else if(b.id==="asend")doAuth();
+  else if(b.id==="theme"||b.id==="theme2"){var cur=document.documentElement.getAttribute("data-theme");var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;var nx=dark?"light":"dark";document.documentElement.setAttribute("data-theme",nx);save("askly_theme",nx)}
+  else if(b.id==="post"){if(!need())return;postIt()}
+});
+$("#ov").addEventListener("click",function(e){if(e.target.id==="ov")$("#ov").classList.remove("on")});
+$("#ova").addEventListener("click",function(e){if(e.target.id==="ova")$("#ova").classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("#ov").classList.remove("on");$("#ova").classList.remove("on")}});
+$("#txt").addEventListener("input",function(e){track(this,e);chk()});
+document.addEventListener("input",function(e){if(e.target.dataset&&e.target.dataset.in)track(e.target,e)});
+$("#q").addEventListener("input",function(e){S.q=e.target.value;render()});
+$("#fimg").addEventListener("change",function(e){setMedia(e.target.files[0],"i")});
+$("#fvid").addEventListener("change",function(e){setMedia(e.target.files[0],"v")});
+["lang","lang2"].forEach(function(id){$("#"+id).addEventListener("change",function(e){S.lang=e.target.value;save("askly_lang",S.lang);applyLang()})});
+init();slot('ad');
+</script>
+</body>
+</html>
