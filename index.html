@@ -377,5 +377,113 @@ $("#q").addEventListener("input",function(e){S.q=e.target.value;render()});
 $("#fimg").addEventListener("change",function(e){setMedia(e.target.files[0],"i")});
 $("#fvid").addEventListener("change",function(e){setMedia(e.target.files[0],"v")});
 ["lang","lang2"].forEach(function(id){$("#"+id).addEventListener("change",function(e){S.lang=e.target.value;save("askly_lang",S.lang);applyLang()})});
-init();slot('ad');
-</script>
+init();slot('ad'); 
+ /* ---------- Self-Serve Ads & Google Pay / Stripe ---------- */
+var AD = { tier: 't2', price: 49, file: null, type: null, url: null };
+
+function updateAdBtn() {
+  var titleOk = $('#ad-title').value.trim().length >= 3;
+  var agreeOk = $('#ad-agree').checked;
+  var btn = $('#ad-pay');
+  btn.textContent = 'Pay A$' + AD.price + ' with Google Pay / Card';
+  btn.disabled = !(titleOk && AD.file && agreeOk);
+}
+
+document.querySelectorAll('#ad-tiers .tier').forEach(function(el) {
+  el.addEventListener('click', function() {
+    document.querySelectorAll('#ad-tiers .tier').forEach(function(t) { t.classList.remove('best'); });
+    el.classList.add('best');
+    AD.tier = el.dataset.tier;
+    AD.price = Number(el.dataset.price);
+    updateAdBtn();
+  });
+});
+
+$('#ad-title').addEventListener('input', updateAdBtn);
+$('#ad-agree').addEventListener('change', updateAdBtn);
+
+$('#ad-file').addEventListener('change', function(e) {
+  var f = e.target.files[0];
+  var msg = $('#ad-msg');
+  msg.textContent = '';
+  if (!f) return;
+
+  if (f.size > 15 * 1024 * 1024) {
+    msg.textContent = 'File is too large (max 15 MB).';
+    e.target.value = '';
+    return;
+  }
+
+  var isVideo = f.type.indexOf('video/') === 0;
+  var objUrl = URL.createObjectURL(f);
+
+  if (isVideo) {
+    var v = document.createElement('video');
+    v.preload = 'metadata';
+    v.onloadedmetadata = function() {
+      if (v.duration > 15.5) {
+        URL.revokeObjectURL(objUrl);
+        msg.textContent = 'Video must be 15 seconds or shorter.';
+        $('#ad-file').value = '';
+        AD.file = null;
+        $('#ad-prev').innerHTML = '';
+        updateAdBtn();
+        return;
+      }
+      AD.file = f; AD.type = 'video'; AD.url = objUrl;
+      $('#ad-prev').innerHTML = '<video src="' + objUrl + '" controls muted playsinline style="max-height:220px;margin:0 auto"></video>';
+      updateAdBtn();
+    };
+    v.src = objUrl;
+  } else {
+    AD.file = f; AD.type = 'image'; AD.url = objUrl;
+    $('#ad-prev').innerHTML = '<img src="' + objUrl + '" alt="Preview" style="max-height:220px;margin:0 auto">';
+    updateAdBtn();
+  }
+});
+
+$('#ad-pay').addEventListener('click', async function() {
+  var btn = $('#ad-pay'), msg = $('#ad-msg');
+  btn.disabled = true;
+  msg.textContent = 'Uploading media...';
+
+  try {
+    var ext = (AD.file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+    var path = 'ads/' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+
+    // 1. Загружаем картинку/GIF/видео в Supabase Storage
+    var up = await sb.storage.from('media').upload(path, AD.file, { contentType: AD.file.type });
+    if (up.error) throw up.error;
+    var publicUrl = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+
+    // 2. Создаём черновик объявления в базе
+    var ins = await sb.from('ads').insert({
+      user_id: U ? U.id : null,
+      tier: AD.tier,
+      amount_aud: AD.price,
+      headline: $('#ad-title').value.trim(),
+      link_url: $('#ad-link').value.trim() || null,
+      media_url: publicUrl,
+      media_type: AD.type,
+      status: 'pending'
+    }).select().single();
+    if (ins.error) throw ins.error;
+
+    // 3. Запрашиваем ссылку на оплату Stripe (Google Pay / Card) у Edge Function
+    msg.textContent = 'Redirecting to Google Pay / Stripe...';
+    var fn = await sb.functions.invoke('create-ad-checkout', {
+      body: { ad_id: ins.data.id, return_url: location.href.split('#')[0] }
+    });
+    if (fn.error) throw fn.error;
+
+    if (fn.data && fn.data.url) {
+      location.href = fn.data.url;
+    } else {
+      throw new Error('Payment session URL not received.');
+    }
+  } catch (err) {
+    msg.textContent = err.message || 'Error starting payment';
+    btn.disabled = false;
+  }
+});
+ </script>
