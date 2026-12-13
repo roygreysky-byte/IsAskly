@@ -158,22 +158,48 @@ button{cursor:pointer}
     <button class="x" id="close" aria-label="Close">×</button>
     <h2 id="ovh" data-t="ovh"></h2>
     <p data-t="ovp"></p>
-    <div class="tiers">
-      <div class="tier"><b data-t="t1"></b><div class="p">A$19</div><small data-t="week"></small><small data-t="t1d"></small></div>
-      <div class="tier best"><b data-t="t2"></b><div class="p">A$49</div><small data-t="week"></small><small data-t="t2d"></small></div>
-      <div class="tier"><b data-t="t3"></b><div class="p">A$99</div><small data-t="week"></small><small data-t="t3d"></small></div>
+
+    <!-- Выбор тарифа (кликабельные карточки) -->
+    <div class="tiers" id="ad-tiers">
+      <div class="tier" data-tier="t1" data-price="19" style="cursor:pointer">
+        <b data-t="t1"></b><div class="p">A$19</div><small data-t="week"></small><small data-t="t1d"></small>
+      </div>
+      <div class="tier best" data-tier="t2" data-price="49" style="cursor:pointer">
+        <b data-t="t2"></b><div class="p">A$49</div><small data-t="week"></small><small data-t="t2d"></small>
+      </div>
+      <div class="tier" data-tier="t3" data-price="99" style="cursor:pointer">
+        <b data-t="t3"></b><div class="p">A$99</div><small data-t="week"></small><small data-t="t3d"></small>
+      </div>
     </div>
-    <h3 data-t="mailh"></h3><p style="margin:4px 0 16px"><a href="mailto:ROYGREYSKY@GMAIL.COM" style="color:var(--acc);font-weight:700;font-size:18px">ROYGREYSKY@GMAIL.COM</a></p><h3 data-t="payh"></h3>
-    <div class="bank">
-      <div><span>ANZ · <span data-t="accname"></span></span><code>KARBOBSKII R</code><button class="pill" data-copy="KARBOBSKII R" data-t="copy"></button></div>
-      <div><span>BSB</span><code>014111</code><button class="pill" data-copy="014111" data-t="copy"></button></div>
-      <div><span data-t="accno"></span><code>805064044</code><button class="pill" data-copy="805064044" data-t="copy"></button></div>
+
+    <!-- Форма загрузки поздравления или баннера -->
+    <div class="authf" style="margin-top:12px">
+      <input id="ad-title" type="text" maxlength="90" placeholder="Headline or greeting text (e.g. Happy Birthday, Anna!)" required>
+      <input id="ad-link" type="url" placeholder="Website or social link (optional)">
+
+      <label class="pill" style="text-align:center;cursor:pointer;padding:10px">
+        <span>📎 Upload Photo, GIF or Short Video (max 15s / 15MB)</span>
+        <input id="ad-file" type="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm" hidden>
+      </label>
+      <div class="preview" id="ad-prev"></div>
+
+      <!-- Юридическое предупреждение и чекбокс 18+ -->
+      <div class="bank" style="font-size:13px;line-height:1.4;color:var(--mut)">
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+          <input id="ad-agree" type="checkbox" style="margin-top:3px;accent-color:var(--acc)">
+          <span>
+            <b>Public Content Policy (18+):</b> I confirm that my image, GIF, or video will be displayed publicly and strictly complies with the law. Content containing profanity, hate speech, discrimination, violence, or material inappropriate for users under 18 years old is strictly prohibited and will be removed without refund.
+          </span>
+        </label>
+      </div>
+
+      <button class="btn" id="ad-pay" disabled style="width:100%;padding:12px;font-size:16px">
+        Pay A$49 with Google Pay / Card
+      </button>
+      <p class="note" id="ad-msg" role="status" style="margin:4px 0 0;text-align:center"></p>
     </div>
-    <p class="note" data-t="payn"></p>
   </div>
 </div>
-<div class="ov" id="ova" role="dialog" aria-modal="true" aria-labelledby="ovah"><div class="modal" style="max-width:420px"><button class="x" id="closea" aria-label="Close">×</button><h2 id="ovah" data-t="authh"></h2><p data-t="authn"></p><div class="chips"><button class="chip on" id="tsi" data-am="in" data-t="signin"></button><button class="chip" id="tsu" data-am="up" data-t="signup"></button></div><div id="socials" style="margin-top:10px"></div><div class="authf"><input id="aname" type="text" maxlength="30" data-ph="uname" autocomplete="nickname"><input id="aemail" type="email" data-ph="email" autocomplete="email"><input id="apass" type="password" minlength="6" data-ph="pass" autocomplete="current-password"><button class="btn" id="asend"></button><p class="note" id="amsg" role="status"></p></div></div></div>
-<div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
 <script>
