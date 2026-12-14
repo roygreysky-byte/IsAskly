@@ -359,7 +359,12 @@ var promo = (i === 1) ? (
     return '<article class="card post"><div class="pcol">'+wb(p.uid,p.cpm)+'<div class="av" style="background:'+col+'">'+esc(p.u[0]||'?')+'</div></div><div><div class="meta"><b>'+esc(p.u)+'</b> · <span class="tag">'+esc(c[p.cat]||'')+'</span>'+(p.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'</div><div class="q">'+esc(p.text)+'</div>'+m+'<div class="acts"><button data-ans="'+p.id+'">💬 '+p.ans.length+' '+t("answers")+'</button><button data-like="'+p.id+'" class="'+(p.liked?'liked':'')+'">♥ '+p.likes+'</button><button data-share="'+p.id+'">↗ '+t('share')+' '+p.sh+'</button><button data-flag="'+p.id+'" title="'+esc(t('ai'))+'" aria-label="'+esc(t('ai'))+'">🤖</button></div>'+a+'</div></article>'+promo;
   }).join("");
   document.querySelector('.composer').style.display=S.view==='rank'?'none':'';
-  $("#feed").innerHTML=S.view==='rank'?rankHTML():(h||(S.loaded?'<div class="empty">'+t("empty")+'</div>':''));
+ var spotAds = ADS.filter(function(a) { return a.tier === 't3'; });
+var spotHTML = spotAds.map(function(sp) {
+  return '<div class="card ad" style="border:2px solid var(--warm)"><div class="lbl" style="display:flex;justify-content:space-between"><span>⭐ ' + t("sponsored") + ' · Spotlight</span><a href="#" data-act="adv" style="color:var(--acc)">+ Place ad</a></div><h3 style="margin:6px 0;font-size:20px">' + esc(sp.headline) + '</h3>' + adMediaHTML(sp) + '</div>';
+}).join("");
+$("#feed").innerHTML = S.view === 'rank' ? rankHTML() : (spotHTML + (h || (S.loaded ? '<div class="empty">' + t("empty") + '</div>' : '')));
+
   var ch=chartHTML();$("#speed").innerHTML=ch;$("#speed2").innerHTML=ch;$("#karma").innerHTML='<b style="font-size:24px;color:var(--ink)">'+karma+'</b> '+t("karma");
 }
 function byId(id){return S.posts.filter(function(p){return String(p.id)===String(id)})[0]}
