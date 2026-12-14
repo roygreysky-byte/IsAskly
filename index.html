@@ -202,6 +202,11 @@ button{cursor:pointer}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+  loadAds();
+if (location.search.indexOf('ad_paid=1') > -1) {
+  toast('Payment received! Your ad/greeting is now live.');
+  history.replaceState(null, '', location.pathname);
+}
 <script>
 var L={
 en:{n:"English",home:"Home",hot:"Hot",advertise:"Advertise",theme:"Light / dark",search:"Search questions",ask:"What do you want to ask?",photo:"📷 Photo or meme",video:"🎬 Short video",post:"Ask",sponsored:"Sponsored",adhead:"Your ad here, from A$19 a week",adsub:"Launch pricing for the first advertisers.",adbtn:"See ad packages",karmatitle:"Your karma",answers:"answers",answer:"Answer",answerph:"Write an answer",send:"Send",empty:"No questions found.",ovh:"Advertise on Askly",ovp:"Put your brand in front of people who are actively asking what to buy, where to go and who to trust. Early partners lock in launch pricing.",week:"per week",t1:"Sidebar",t1d:"Sponsored card on every page",t2:"In-feed",t2d:"Native post inside the feed",t3:"Spotlight",t3d:"Pinned slot plus in-feed post",payh:"Pay by bank transfer (ANZ)",accname:"Account name",accno:"Account number",copy:"Copy",mailh:"Step 1: email us to book your slot",payn:"Step 2: once we confirm your slot and dates by email, pay by transfer and use your business name as the reference.",copied:"Copied",speedh:"Your typing speed",speednone:"Type a question or an answer and your first speed shows up here. It updates with every post.",speedbest:"Best",speedrank:"Faster than {n}% of members",rating:"Rating",rkq:"Top questions",rkp:"Top people",share:"Share",ai:"Looks like AI",typedb:"✍ typed by hand",rknote:"Rating counts only hand-typed posts. Pasted text, and posts that 3 people report as AI, earn no points.",pts:"pts",linkcopied:"Link copied",reported:"Reported, thanks",karma:"points · every like on your answers adds 1",c:{all:"All",tech:"Tech",travel:"Travel",life:"Life",work:"Work",fun:"Fun",health:"Health",cars:"Cars"}},
