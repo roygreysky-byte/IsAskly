@@ -233,6 +233,42 @@ function t(k){return (L[S.lang]&&L[S.lang][k])||L.en[k]||k}
 function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function $(s){return document.querySelector(s)}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var ADS = [];
+async function loadAds() {
+  if (!sb) return;
+  var r = await sb.from('ads')
+    .select('*')
+    .eq('status', 'active')
+    .gt('expires_at', new Date().toISOString())
+    .order('created_at', { ascending: false });
+  if (!r.error && r.data) {
+    ADS = r.data;
+    renderAds();
+  }
+}
+
+function adMediaHTML(ad) {
+  var media = ad.media_type === 'video'
+    ? '<video src="' + esc(ad.media_url) + '" autoplay loop muted playsinline style="width:100%;max-height:360px;border-radius:12px;margin:8px 0"></video>'
+    : '<img src="' + esc(ad.media_url) + '" alt="' + esc(ad.headline) + '" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:8px 0">';
+  return ad.link_url
+    ? '<a href="' + esc(ad.link_url) + '" target="_blank" rel="noopener nofollow" style="display:block;text-decoration:none;color:inherit">' + media + '</a>'
+    : media;
+}
+
+function renderAds() {
+  // 1. Показываем баннеры тарифа Sidebar (t1) в правой боковой колонке
+  var sideAds = ADS.filter(function(a) { return a.tier === 't1'; });
+  var sideBox = $('#adcard');
+  if (sideBox && sideAds.length) {
+    var sAd = sideAds[Math.floor(Math.random() * sideAds.length)];
+    sideBox.innerHTML =
+      '<div class="lbl" style="display:flex;justify-content:space-between"><span>' + t('sponsored') + '</span><a href="#" data-act="adv" style="color:var(--acc)">+ Place ad</a></div>' +
+      '<h3 style="margin:6px 0">' + esc(sAd.headline) + '</h3>' +
+      adMediaHTML(sAd) +
+      (sAd.link_url ? '<a class="btn" href="' + esc(sAd.link_url) + '" target="_blank" rel="noopener nofollow" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Open link ↗</a>' : '');
+  }
+}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function toast(m){var e=$("#toast");e.textContent=m;e.style.display="block";setTimeout(function(){e.style.display="none"},2200)}
 function myName(){return (U&&U.user_metadata&&U.user_metadata.name)||"Member"}
