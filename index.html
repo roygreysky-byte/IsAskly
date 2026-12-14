@@ -197,16 +197,14 @@ button{cursor:pointer}
         Pay A$49 with Google Pay / Card
       </button>
       <p class="note" id="ad-msg" role="status" style="margin:4px 0 0;text-align:center"></p>
+      <p class="note" style="text-align:center;margin:0">Questions: <a href="mailto:ROYGREYSKY@GMAIL.COM" style="color:var(--acc);font-weight:700">ROYGREYSKY@GMAIL.COM</a></p>
     </div>
   </div>
 </div>
+<div class="ov" id="ova" role="dialog" aria-modal="true" aria-labelledby="ovah"><div class="modal" style="max-width:420px"><button class="x" id="closea" aria-label="Close">×</button><h2 id="ovah" data-t="authh"></h2><p data-t="authn"></p><div class="chips"><button class="chip on" id="tsi" data-am="in" data-t="signin"></button><button class="chip" id="tsu" data-am="up" data-t="signup"></button></div><div id="socials" style="margin-top:10px"></div><div class="authf"><input id="aname" type="text" maxlength="30" data-ph="uname" autocomplete="nickname"><input id="aemail" type="email" data-ph="email" autocomplete="email"><input id="apass" type="password" minlength="6" data-ph="pass" autocomplete="current-password"><button class="btn" id="asend"></button><p class="note" id="amsg" role="status"></p></div></div></div>
+<div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
-  loadAds();
-if (location.search.indexOf('ad_paid=1') > -1) {
-  toast('Payment received! Your ad/greeting is now live.');
-  history.replaceState(null, '', location.pathname);
-}
 <script>
 var L={
 en:{n:"English",home:"Home",hot:"Hot",advertise:"Advertise",theme:"Light / dark",search:"Search questions",ask:"What do you want to ask?",photo:"📷 Photo or meme",video:"🎬 Short video",post:"Ask",sponsored:"Sponsored",adhead:"Your ad here, from A$19 a week",adsub:"Launch pricing for the first advertisers.",adbtn:"See ad packages",karmatitle:"Your karma",answers:"answers",answer:"Answer",answerph:"Write an answer",send:"Send",empty:"No questions found.",ovh:"Advertise on Askly",ovp:"Put your brand in front of people who are actively asking what to buy, where to go and who to trust. Early partners lock in launch pricing.",week:"per week",t1:"Sidebar",t1d:"Sponsored card on every page",t2:"In-feed",t2d:"Native post inside the feed",t3:"Spotlight",t3d:"Pinned slot plus in-feed post",payh:"Pay by bank transfer (ANZ)",accname:"Account name",accno:"Account number",copy:"Copy",mailh:"Step 1: email us to book your slot",payn:"Step 2: once we confirm your slot and dates by email, pay by transfer and use your business name as the reference.",copied:"Copied",speedh:"Your typing speed",speednone:"Type a question or an answer and your first speed shows up here. It updates with every post.",speedbest:"Best",speedrank:"Faster than {n}% of members",rating:"Rating",rkq:"Top questions",rkp:"Top people",share:"Share",ai:"Looks like AI",typedb:"✍ typed by hand",rknote:"Rating counts only hand-typed posts. Pasted text, and posts that 3 people report as AI, earn no points.",pts:"pts",linkcopied:"Link copied",reported:"Reported, thanks",karma:"points · every like on your answers adds 1",c:{all:"All",tech:"Tech",travel:"Travel",life:"Life",work:"Work",fun:"Fun",health:"Health",cars:"Cars"}},
@@ -214,7 +212,7 @@ es:{n:"Español",home:"Inicio",hot:"Popular",advertise:"Anunciar",theme:"Claro /
 de:{n:"Deutsch",home:"Start",hot:"Beliebt",advertise:"Werben",theme:"Hell / dunkel",search:"Fragen suchen",ask:"Was möchtest du fragen?",photo:"📷 Foto oder Meme",video:"🎬 Kurzvideo",post:"Fragen",sponsored:"Gesponsert",adhead:"Deine Anzeige ab 19 A$ pro Woche",adsub:"Einführungspreis für die ersten Werbepartner.",adbtn:"Pakete ansehen",karmatitle:"Dein Karma",answers:"Antworten",answer:"Antworten",answerph:"Antwort schreiben",send:"Senden",empty:"Keine Fragen gefunden.",ovh:"Werben auf Askly",ovp:"Zeige deine Marke Menschen, die fragen, was sie kaufen, wohin sie reisen und wem sie vertrauen sollen. Frühe Partner sichern sich den Einführungspreis.",week:"pro Woche",t1:"Seitenleiste",t1d:"Gesponserte Karte auf jeder Seite",t2:"Im Feed",t2d:"Nativer Beitrag im Feed",t3:"Spotlight",t3d:"Fester Platz plus Beitrag",payh:"Zahlung per Überweisung (ANZ)",accname:"Kontoinhaber",accno:"Kontonummer",copy:"Kopieren",mailh:"Schritt 1: Schreib uns, um deinen Platz zu buchen",payn:"Schritt 2: Sobald wir Platz und Termin per E-Mail bestätigt haben, überweise mit deinem Firmennamen als Verwendungszweck.",copied:"Kopiert",speedh:"Deine Tippgeschwindigkeit",speednone:"Schreib eine Frage oder Antwort, dann erscheint hier deine erste Geschwindigkeit. Sie aktualisiert sich mit jedem Beitrag.",speedbest:"Bestwert",speedrank:"Schneller als {n}% der Mitglieder",rating:"Rangliste",rkq:"Beste Fragen",rkp:"Beste Leute",share:"Teilen",ai:"Wirkt wie KI",typedb:"✍ selbst getippt",rknote:"In die Rangliste zählen nur selbst getippte Beiträge. Eingefügter Text und Beiträge, die 3 Personen als KI melden, bringen keine Punkte.",pts:"Pkt.",linkcopied:"Link kopiert",reported:"Gemeldet, danke",karma:"Punkte · jedes Like auf deine Antworten bringt 1",c:{all:"Alle",tech:"Technik",travel:"Reisen",life:"Leben",work:"Arbeit",fun:"Spaß",health:"Gesundheit",cars:"Autos"}},
 fr:{n:"Français",home:"Accueil",hot:"Tendances",advertise:"Annoncer",theme:"Clair / sombre",search:"Rechercher des questions",ask:"Que voulez-vous demander ?",photo:"📷 Photo ou mème",video:"🎬 Vidéo courte",post:"Demander",sponsored:"Sponsorisé",adhead:"Votre pub dès 19 A$ par semaine",adsub:"Tarif de lancement pour les premiers annonceurs.",adbtn:"Voir les offres",karmatitle:"Votre karma",answers:"réponses",answer:"Répondre",answerph:"Écrivez une réponse",send:"Envoyer",empty:"Aucune question.",ovh:"Faites de la pub sur Askly",ovp:"Présentez votre marque à des gens qui demandent quoi acheter, où aller et à qui faire confiance. Les premiers partenaires gardent le tarif de lancement.",week:"par semaine",t1:"Barre latérale",t1d:"Carte sponsorisée sur chaque page",t2:"Dans le fil",t2d:"Publication native dans le fil",t3:"Vedette",t3d:"Emplacement fixe et publication",payh:"Paiement par virement (ANZ)",accname:"Titulaire",accno:"Numéro de compte",copy:"Copier",mailh:"Étape 1 : écrivez-nous pour réserver",payn:"Étape 2 : une fois l’emplacement et les dates confirmés par email, payez par virement avec le nom de votre entreprise en référence.",copied:"Copié",speedh:"Votre vitesse de frappe",speednone:"Écrivez une question ou une réponse pour voir votre première vitesse ici. Elle se met à jour à chaque publication.",speedbest:"Record",speedrank:"Plus rapide que {n} % des membres",rating:"Classement",rkq:"Meilleures questions",rkp:"Meilleurs membres",share:"Partager",ai:"Ressemble à une IA",typedb:"✍ écrit à la main",rknote:"Le classement ne compte que les textes tapés à la main. Le texte collé et les publications signalées comme IA par 3 personnes ne rapportent aucun point.",pts:"pts",linkcopied:"Lien copié",reported:"Signalé, merci",karma:"points · chaque like sur vos réponses rapporte 1",c:{all:"Tout",tech:"Tech",travel:"Voyage",life:"Vie",work:"Travail",fun:"Humour",health:"Santé",cars:"Autos"}},
 ru:{n:"Русский",home:"Главная",hot:"Горячее",advertise:"Реклама",theme:"Светлая / тёмная",search:"Поиск вопросов",ask:"О чём хотите спросить?",photo:"📷 Фото или мем",video:"🎬 Короткое видео",post:"Спросить",sponsored:"Реклама",adhead:"Ваша реклама от 19 A$ в неделю",adsub:"Стартовая цена для первых рекламодателей.",adbtn:"Посмотреть пакеты",karmatitle:"Ваша карма",answers:"ответов",answer:"Ответить",answerph:"Напишите ответ",send:"Отправить",empty:"Вопросов не найдено.",ovh:"Реклама на Askly",ovp:"Покажите бренд людям, которые прямо сейчас спрашивают, что купить, куда поехать и кому доверять. Первые партнёры фиксируют стартовую цену.",week:"в неделю",t1:"Боковая панель",t1d:"Рекламная карточка на каждой странице",t2:"В ленте",t2d:"Нативный пост в ленте",t3:"Спотлайт",t3d:"Закреплённое место и пост в ленте",payh:"Оплата банковским переводом (ANZ)",accname:"Владелец счёта",accno:"Номер счёта",copy:"Копировать",mailh:"Шаг 1: напишите нам, чтобы забронировать место",payn:"Шаг 2: после подтверждения места и дат по почте оплатите переводом, в назначении укажите название компании.",copied:"Скопировано",speedh:"Ваша скорость печати",speednone:"Напишите вопрос или ответ, и здесь появится ваша первая скорость. Она обновляется с каждой публикацией.",speedbest:"Рекорд",speedrank:"Быстрее, чем {n}% участников",rating:"Рейтинг",rkq:"Лучшие вопросы",rkp:"Лучшие люди",share:"Поделиться",ai:"Похоже на ИИ",typedb:"✍ набрано вручную",rknote:"В рейтинг идут только тексты, набранные вручную. Вставленный текст и посты, на которые 3 человека пожаловались как на ИИ, очков не дают.",pts:"очк.",linkcopied:"Ссылка скопирована",reported:"Жалоба отправлена, спасибо",karma:"очков · каждый лайк на ваши ответы даёт 1",c:{all:"Все",tech:"Техника",travel:"Путешествия",life:"Жизнь",work:"Работа",fun:"Юмор",health:"Здоровье",cars:"Авто"}},
-uk:{n:"Українська",home:"Головна",hot:"Гаряче",advertise:"Реклама",theme:"Світла / темна",search:"Пошук запитань",ask:"Про що хочете запитати?",photo:"📷 Фото або мем",video:"🎬 Коротке відео",post:"Запитати",sponsored:"Реклама",adhead:"Ваша реклама від 19 A$ на тиждень",adsub:"Стартова ціна для перших рекламодавців.",adbtn:"Переглянути пакети",karmatitle:"Ваша карма",answers:"відповідей",answer:"Відповісти",answerph:"Напишіть відповідь",send:"Надіслати",empty:"Запитань не знайдено.",ovh:"Реклама на Askly",ovp:"Покажіть бренд людям, які саме зараз питають, що купити, куди поїхати і кому довіряти. Перші партнери фіксують стартову ціну.",week:"на тиждень",t1:"Бічна панель",t1d:"Рекламна картка на кожній сторінці",t2:"У стрічці",t2d:"Нативний допис у стрічці",t3:"Спотлайт",t3d:"Закріплене місце та допис у стрічці",payh:"Оплата банківським переказом (ANZ)",accname:"Власник рахунку",accno:"Номер рахунку",copy:"Копіювати",mailh:"Крок 1: напишіть нам, щоб забронювати місце",payn:"Крок 2: після того, як ми підтвердимо місце �� дати поштою, сплатіть переказом, а в призначенні платежу вкажіть назву компанії.",copied:"Скопійовано",karma:"балів · кожен лайк на ваші відповіді дає 1",speedh:"Ваша швидкість друку",speednone:"Напишіть запитання або відповідь, і тут з’явиться ваша перша швидкість. Вона оновлюється з кожною публікацією.",speedbest:"Рекорд",speedrank:"Швидше, ніж {n}% учасників",rating:"Рейтинг",rkq:"Найкращі запитання",rkp:"Найкращі люди",share:"Поділитися",ai:"Схоже на ШІ",typedb:"✍ набрано вручну",rknote:"До рейтингу йдуть лише тексти, набрані вручну. Вставлений текст і дописи, на які 3 людини поскаржилися як на ШІ, балів не дають.",pts:"бал.",linkcopied:"Посилання скопійовано",reported:"Скаргу надіслано, дякуємо",c:{all:"Усе",tech:"Техніка",travel:"Подорожі",life:"Життя",work:"Робота",fun:"Гумор",health:"Здоров’я",cars:"Авто"}}
+uk:{n:"Українська",home:"Головна",hot:"Гаряче",advertise:"Реклама",theme:"Світла / темна",search:"Пошук запитань",ask:"Про що хочете запитати?",photo:"📷 Фото або мем",video:"🎬 Коротке відео",post:"Запитати",sponsored:"Реклама",adhead:"Ваша реклама від 19 A$ на тиждень",adsub:"Стартова ціна для перших рекламодавців.",adbtn:"Переглянути пакети",karmatitle:"Ваша карма",answers:"відповідей",answer:"Відповісти",answerph:"Напишіть відповідь",send:"Надіслати",empty:"Запитань не знайдено.",ovh:"Реклама на Askly",ovp:"Покажіть бренд людям, які саме зараз питають, що купити, куди поїхати і кому довіряти. Перші партнери фіксують стартову ціну.",week:"на тиждень",t1:"Бічна панель",t1d:"Рекламна картка на кожній сторінці",t2:"У стрічці",t2d:"Нативний допис у стрічці",t3:"Спотлайт",t3d:"Закріплене місце та допис у стрічці",payh:"Оплата банківським переказом (ANZ)",accname:"Власник рахунку",accno:"Номер рахунку",copy:"Копіювати",mailh:"Крок 1: напишіть нам, щоб забронювати місце",payn:"Крок 2: після того, як ми підтвердимо місце й дати поштою, сплатіть переказом, а в призначенні платежу вкажіть назву компанії.",copied:"Скопійовано",karma:"балів · кожен лайк на ваші відповіді дає 1",speedh:"Ваша швидкість друку",speednone:"Напишіть запитання або відповідь, і тут з’явиться ваша перша швидкість. Вона оновлюється з кожною публікацією.",speedbest:"Рекорд",speedrank:"Швидше, ніж {n}% учасників",rating:"Рейтинг",rkq:"Найкращі запитання",rkp:"Найкращі люди",share:"Поділитися",ai:"Схоже на ШІ",typedb:"✍ набрано вручну",rknote:"До рейтингу йдуть лише тексти, набрані вручну. Вставлений текст і дописи, на які 3 людини поскаржилися як на ШІ, балів не дають.",pts:"бал.",linkcopied:"Посилання скопійовано",reported:"Скаргу надіслано, дякуємо",c:{all:"Усе",tech:"Техніка",travel:"Подорожі",life:"Життя",work:"Робота",fun:"Гумор",health:"Здоров’я",cars:"Авто"}}
 };
 var L2={
 en:{signin:"Sign in",signup:"Create account",email:"Email",pass:"Password (6+ characters)",uname:"Your name",signout:"Sign out",authh:"Join Askly",authn:"Sign in to ask, answer, like and earn rating.",checkmail:"Account created. Open the confirmation email, then sign in.",toobig:"File is too large (max 25 MB)"},
@@ -235,45 +233,9 @@ var sb=null,U=null,AM="in",H=[],TR={};
 try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 
 function t(k){return (L[S.lang]&&L[S.lang][k])||L.en[k]||k}
-function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function $(s){return document.querySelector(s)}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  var ADS = [];
-async function loadAds() {
-  if (!sb) return;
-  var r = await sb.from('ads')
-    .select('*')
-    .eq('status', 'active')
-    .gt('expires_at', new Date().toISOString())
-    .order('created_at', { ascending: false });
-  if (!r.error && r.data) {
-    ADS = r.data;
-    renderAds();
-  }
-}
-
-function adMediaHTML(ad) {
-  var media = ad.media_type === 'video'
-    ? '<video src="' + esc(ad.media_url) + '" autoplay loop muted playsinline style="width:100%;max-height:360px;border-radius:12px;margin:8px 0"></video>'
-    : '<img src="' + esc(ad.media_url) + '" alt="' + esc(ad.headline) + '" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:8px 0">';
-  return ad.link_url
-    ? '<a href="' + esc(ad.link_url) + '" target="_blank" rel="noopener nofollow" style="display:block;text-decoration:none;color:inherit">' + media + '</a>'
-    : media;
-}
-
-function renderAds() {
-  // 1. Показываем баннеры тарифа Sidebar (t1) в правой боковой колонке
-  var sideAds = ADS.filter(function(a) { return a.tier === 't1'; });
-  var sideBox = $('#adcard');
-  if (sideBox && sideAds.length) {
-    var sAd = sideAds[Math.floor(Math.random() * sideAds.length)];
-    sideBox.innerHTML =
-      '<div class="lbl" style="display:flex;justify-content:space-between"><span>' + t('sponsored') + '</span><a href="#" data-act="adv" style="color:var(--acc)">+ Place ad</a></div>' +
-      '<h3 style="margin:6px 0">' + esc(sAd.headline) + '</h3>' +
-      adMediaHTML(sAd) +
-      (sAd.link_url ? '<a class="btn" href="' + esc(sAd.link_url) + '" target="_blank" rel="noopener nofollow" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Open link ↗</a>' : '');
-  }
-}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function toast(m){var e=$("#toast");e.textContent=m;e.style.display="block";setTimeout(function(){e.style.display="none"},2200)}
 function myName(){return (U&&U.user_metadata&&U.user_metadata.name)||"Member"}
@@ -289,14 +251,29 @@ function qs(p){return p.likes+3*p.sh+2*p.ans.length}
 function ok(p){return p.typed&&p.fl<3}
 function people(){var m={};function g(a){return m[a.uid]||(m[a.uid]={u:a.u,uid:a.uid,c:a.cpm,q:0,a:0})}S.posts.forEach(function(p){if(ok(p))g(p).q+=qs(p);p.ans.forEach(function(a){if(a.typed)g(a).a+=2*a.l})});return Object.keys(m).map(function(k){var x=m[k];x.t=x.q+x.a;return x}).sort(function(a,b){return b.t-a.t})}
 function rankHTML(){var tab=S.rt||'q',h='<div class="chips"><button class="chip'+(tab==='q'?' on':'')+'" data-rt="q">'+t('rkq')+'</button><button class="chip'+(tab==='p'?' on':'')+'" data-rt="p">'+t('rkp')+'</button></div><p class="meta" style="margin:8px 4px 12px">'+t('rknote')+'</p>';if(tab==='q'){h+=S.posts.filter(ok).sort(function(a,b){return qs(b)-qs(a)}).slice(0,10).map(function(p,i){return '<div class="card"><div class="meta"><b>#'+(i+1)+'</b> '+esc(p.u)+' '+wb(p.uid,p.cpm)+'</div><div class="q">'+esc(p.text)+'</div><div class="meta">♥ '+p.likes+' ↗ '+p.sh+' 💬 '+p.ans.length+' <b>= '+qs(p)+'</b> '+t('pts')+'</div></div>'}).join('')}else{h+=people().slice(0,10).map(function(x,i){return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>#'+(i+1)+'</b> '+esc(x.u)+' '+wb(x.uid,x.c)+'<div class="meta">'+t('rkq')+': '+x.q+'<br>'+t('answers')+': '+x.a+'</div></div><div class="big" style="font-size:28px">'+x.t+'</div></div>'}).join('')}return h}
-var ST;function slot(v){var a=v==='ad';[['adcard',a],['speed',!a],['adcard2',a],['speed2',!a]].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.style.display=x[1]?'':'none'});clearTimeout(ST);ST=setTimeout(function(){slot(a?'chart':'ad')},a?9000:6000)}
+var ST;function slot(v){var a=v==='ad';[['adcard',a],['speed',!a],['adcard2',a],['speed2',!a]].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.style.display=x[1]?'':'none'});if(a){ADI++;renderAds()}clearTimeout(ST);ST=setTimeout(function(){slot(a?'chart':'ad')},a?9000:6000)}
 function chartHTML(){var h='<h3>'+t('speedh')+'</h3>',n=H.length,cur=me();if(!U)return h+'<div class="meta">'+t('authn')+'</div>';if(!n)return h+'<div class="meta">'+t('speednone')+'</div><svg viewBox="0 0 280 110" aria-hidden="true"><line x1="10" y1="100" x2="270" y2="100" style="stroke:var(--line);stroke-width:2;stroke-dasharray:4 4"/></svg>';var mx=Math.max(500,Math.max.apply(null,H)+50),pts=H.map(function(v,i){return [n>1?10+i*260/(n-1):140,100-v/mx*90]}),seen={};S.posts.forEach(function(p){seen[p.uid]=p.cpm;p.ans.forEach(function(a){seen[a.uid]=a.cpm})});delete seen[U.id];var all=Object.keys(seen).map(function(k){return seen[k]}).filter(function(v){return v>0}),rk='';if(all.length){var below=all.filter(function(v){return v<cur}).length;rk='<br>'+t('speedrank').replace('{n}',Math.round(below/all.length*100))}return h+'<div class="big">'+cur+' <span class="meta" style="font-size:16px">cpm</span></div><div class="meta">'+t('speedbest')+': '+Math.max.apply(null,H)+rk+'</div><svg viewBox="0 0 280 110" role="img" aria-label="CPM"><line x1="10" y1="100" x2="270" y2="100" style="stroke:var(--line);stroke-width:2"/><polyline fill="none" style="stroke:var(--acc);stroke-width:3;stroke-linejoin:round" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'"/>'+pts.map(function(p,i){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===n-1?5:3)+'" style="fill:var(--acc)"/>'}).join('')+'</svg>'}
 
+/* ---------- ads ---------- */
+var ADS=[],ADI=0;
+async function loadAds(){if(!sb)return;var r=await sb.from('ads').select('*').eq('status','active').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});if(!r.error&&r.data){ADS=r.data;renderAds();render()}}
+function adMediaHTML(ad){
+  if(String(ad.media_url||'').indexOf(MEDIA_PREFIX)!==0)return '';
+  var m=ad.media_type==='video'?'<video src="'+esc(ad.media_url)+'" autoplay loop muted playsinline style="width:100%;max-height:360px;border-radius:12px;margin:8px 0"></video>':'<img src="'+esc(ad.media_url)+'" alt="'+esc(ad.headline)+'" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:8px 0">';
+  return /^https?:\/\//.test(ad.link_url||'')?'<a href="'+esc(ad.link_url)+'" target="_blank" rel="noopener nofollow" style="display:block;text-decoration:none;color:inherit">'+m+'</a>':m;
+}
+function renderAds(){
+  var box=$('#adcard');if(!box)return;
+  var s=ADS.filter(function(a){return a.tier==='t1'});
+  if(s.length){var ad=s[ADI%s.length];
+    box.innerHTML='<div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>'+t('sponsored')+'</span><button class="pill" data-act="adv">+ '+t('advertise')+'</button></div><h3 style="margin:6px 0">'+esc(ad.headline)+'</h3>'+adMediaHTML(ad)}
+  else{box.innerHTML='<div class="lbl" data-t="sponsored"></div><h3 data-t="adhead"></h3><div data-t="adsub"></div><button class="btn" data-act="adv" data-t="adbtn"></button>';box.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)})}
+}
 /* ---------- data ---------- */
 function mediaOf(r){if(!r.media_url||String(r.media_url).indexOf(MEDIA_PREFIX)!==0)return null;return {type:r.media_type==='video'?'v':'i',url:r.media_url}}
 async function loadAll(){
   if(!sb)return;
-  var r=await sb.from('posts_v').select('*').order('created_at',{ascending:false}).limit(100);
+  loadAds();var r=await sb.from('posts_v').select('*').order('created_at',{ascending:false}).limit(100);
   if(r.error){toast(r.error.message);return}
   var ids=r.data.map(function(p){return p.id}),ans=[],lp={},la={};
   if(ids.length){var ra=await sb.from('answers_v').select('*').in('post_id',ids).order('created_at',{ascending:true});if(!ra.error)ans=ra.data}
@@ -315,7 +292,7 @@ function need(){if(U)return true;$('#ova').classList.add('on');setMode(AM);retur
 async function doAuth(){
   var em=$('#aemail').value.trim(),pw=$('#apass').value,nm=$('#aname').value.trim(),m=$('#amsg'),r;m.textContent='';
   if(!sb){m.textContent='Connection error';return}
-  if(AM==='up'){if(nm.length<2){m.textContent=t('uname');return}r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm},emailRedirectTo:location.href.split('#')[0]}});if(!r.error&&!r.data.session){m.textContent=t('checkmail');return}}
+  if(AM==='up'){if(nm.length<2){m.textContent=t('uname');return}r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm}}});if(!r.error&&!r.data.session){m.textContent=t('checkmail');return}}
   else r=await sb.auth.signInWithPassword({email:em,password:pw});
   if(r.error){m.textContent=r.error.message;return}
   $('#ova').classList.remove('on');
@@ -343,7 +320,7 @@ function applyLang(){
   var c=L[S.lang].c;
   $("#chips").innerHTML=["all"].concat(CATS).map(function(k){return '<button class="chip'+(S.cat===k?' on':'')+'" data-cat="'+k+'">'+c[k]+'</button>'}).join("");
   $("#ccat").innerHTML=CATS.map(function(k){return '<option value="'+k+'">'+c[k]+'</option>'}).join("");
-  authUI();setMode(AM);render();
+  authUI();setMode(AM);renderAds();render();
 }
 function render(){
   var c=L[S.lang].c,q=S.q.toLowerCase(),karma=0;
@@ -354,22 +331,13 @@ function render(){
     var col=COL[(p.u.charCodeAt(0)||0)%COL.length];
     var m=p.media?(p.media.type==="v"?'<video src="'+esc(p.media.url)+'" controls playsinline preload="metadata"></video>':'<img src="'+esc(p.media.url)+'" alt="" loading="lazy">'):"";
     var a=p.open?'<div class="ans">'+p.ans.map(function(x,j){return '<p><b>'+esc(x.u)+'</b> '+wb(x.uid,x.cpm)+(x.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'<br>'+esc(x.t)+'<br><button class="pill" data-al="'+p.id+':'+j+'"'+(x.liked?' style="border-color:var(--acc);color:var(--acc)"':'')+'>▲ '+x.l+'</button></p>'}).join("")+'<div class="ansform"><input data-in="'+p.id+'" maxlength="1000" placeholder="'+esc(t("answerph"))+'"><button class="btn" data-send="'+p.id+'">'+t("send")+'</button></div></div>':"";
-   var feedAds = ADS.filter(function(a) { return a.tier === 't2' || a.tier === 't3'; });
-var activeFeedAd = feedAds.length ? feedAds[i % feedAds.length] : null;
-var promo = (i === 1) ? (
-  activeFeedAd
-    ? '<div class="card ad" style="border-width:2px"><div class="lbl" style="display:flex;justify-content:space-between"><span>📣 ' + t("sponsored") + '</span><a href="#" data-act="adv" style="color:var(--acc)">Place your ad / greeting</a></div><h3 style="margin:6px 0;font-size:20px">' + esc(activeFeedAd.headline) + '</h3>' + adMediaHTML(activeFeedAd) + (activeFeedAd.link_url ? '<a class="btn" href="' + esc(activeFeedAd.link_url) + '" target="_blank" rel="noopener nofollow" style="display:inline-block;width:auto;text-decoration:none;margin-top:6px">Learn more ↗</a>' : '') + '</div>'
-    : '<div class="card ad inline-ad"><div class="lbl">' + t("sponsored") + '</div><h3>' + t("adhead") + '</h3><button class="btn" data-act="adv">' + t("adbtn") + '</button></div>'
-) : "";
+    var fa=ADS.filter(function(a){return a.tier==='t2'||a.tier==='t3'}),pa=fa.length?fa[ADI%fa.length]:null;
+    var promo=(i===1)?(pa?'<div class="card ad" style="border-width:2px"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>📣 '+t("sponsored")+'</span><button class="pill" data-act="adv">+ '+t("advertise")+'</button></div><h3 style="margin:6px 0;font-size:20px">'+esc(pa.headline)+'</h3>'+adMediaHTML(pa)+'</div>':'<div class="card ad inline-ad"><div class="lbl">'+t("sponsored")+'</div><h3>'+t("adhead")+'</h3><button class="btn" data-act="adv">'+t("adbtn")+'</button></div>'):"";
     return '<article class="card post"><div class="pcol">'+wb(p.uid,p.cpm)+'<div class="av" style="background:'+col+'">'+esc(p.u[0]||'?')+'</div></div><div><div class="meta"><b>'+esc(p.u)+'</b> · <span class="tag">'+esc(c[p.cat]||'')+'</span>'+(p.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'</div><div class="q">'+esc(p.text)+'</div>'+m+'<div class="acts"><button data-ans="'+p.id+'">💬 '+p.ans.length+' '+t("answers")+'</button><button data-like="'+p.id+'" class="'+(p.liked?'liked':'')+'">♥ '+p.likes+'</button><button data-share="'+p.id+'">↗ '+t('share')+' '+p.sh+'</button><button data-flag="'+p.id+'" title="'+esc(t('ai'))+'" aria-label="'+esc(t('ai'))+'">🤖</button></div>'+a+'</div></article>'+promo;
   }).join("");
   document.querySelector('.composer').style.display=S.view==='rank'?'none':'';
- var spotAds = ADS.filter(function(a) { return a.tier === 't3'; });
-var spotHTML = spotAds.map(function(sp) {
-  return '<div class="card ad" style="border:2px solid var(--warm)"><div class="lbl" style="display:flex;justify-content:space-between"><span>⭐ ' + t("sponsored") + ' · Spotlight</span><a href="#" data-act="adv" style="color:var(--acc)">+ Place ad</a></div><h3 style="margin:6px 0;font-size:20px">' + esc(sp.headline) + '</h3>' + adMediaHTML(sp) + '</div>';
-}).join("");
-$("#feed").innerHTML = S.view === 'rank' ? rankHTML() : (spotHTML + (h || (S.loaded ? '<div class="empty">' + t("empty") + '</div>' : '')));
-
+  var spot=ADS.filter(function(a){return a.tier==='t3'}).map(function(sp){return '<div class="card ad" style="border:2px solid var(--warm)"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>⭐ '+t("sponsored")+'</span><button class="pill" data-act="adv">+ '+t("advertise")+'</button></div><h3 style="margin:6px 0;font-size:20px">'+esc(sp.headline)+'</h3>'+adMediaHTML(sp)+'</div>'}).join("");
+  $("#feed").innerHTML=S.view==='rank'?rankHTML():(spot+(h||(S.loaded?'<div class="empty">'+t("empty")+'</div>':'')));
   var ch=chartHTML();$("#speed").innerHTML=ch;$("#speed2").innerHTML=ch;$("#karma").innerHTML='<b style="font-size:24px;color:var(--ink)">'+karma+'</b> '+t("karma");
 }
 function byId(id){return S.posts.filter(function(p){return String(p.id)===String(id)})[0]}
@@ -381,7 +349,7 @@ function setMedia(f,type){
   $("#prev").innerHTML=type==="v"?'<video src="'+S.media.url+'" controls playsinline></video>':'<img src="'+S.media.url+'" alt="">';
   chk();
 }
-function chk(){$("#post").disabled=!( $("#txt").value.trim()||S.media)}
+function chk(){$("#post").disabled=!($("#txt").value.trim()||S.media)}
 function setView(v){S.view=v;document.querySelectorAll("[data-view]").forEach(function(b){b.classList.toggle("on",b.dataset.view===v)});render()}
 async function postIt(){
   var btn=$('#post'),txt=$('#txt').value.trim(),hd=txt.length===0?true:hand('txt',txt.length),murl=null,mtype=null;btn.disabled=true;
@@ -413,9 +381,6 @@ document.addEventListener("click",function(e){
   else if(d.copy){try{navigator.clipboard.writeText(d.copy).then(function(){toast(t("copied"))},function(){toast(d.copy)})}catch(x){toast(d.copy)}}
   else if(b.id==="close")$("#ov").classList.remove("on");
   else if(b.id==="closea")$("#ova").classList.remove("on");
-</body>
-</html>
-
   else if(b.id==="asend")doAuth();
   else if(b.id==="theme"||b.id==="theme2"){var cur=document.documentElement.getAttribute("data-theme");var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;var nx=dark?"light":"dark";document.documentElement.setAttribute("data-theme",nx);save("askly_theme",nx)}
   else if(b.id==="post"){if(!need())return;postIt()}
@@ -429,113 +394,46 @@ $("#q").addEventListener("input",function(e){S.q=e.target.value;render()});
 $("#fimg").addEventListener("change",function(e){setMedia(e.target.files[0],"i")});
 $("#fvid").addEventListener("change",function(e){setMedia(e.target.files[0],"v")});
 ["lang","lang2"].forEach(function(id){$("#"+id).addEventListener("change",function(e){S.lang=e.target.value;save("askly_lang",S.lang);applyLang()})});
-init();slot('ad'); 
- /* ---------- Self-Serve Ads & Google Pay / Stripe ---------- */
-var AD = { tier: 't2', price: 49, file: null, type: null, url: null };
+init();slot('ad');
+if(location.search.indexOf('ad_paid=1')>-1){toast('Payment received! Your ad will go live after a quick review.');history.replaceState(null,'',location.pathname)}
 
-function updateAdBtn() {
-  var titleOk = $('#ad-title').value.trim().length >= 3;
-  var agreeOk = $('#ad-agree').checked;
-  var btn = $('#ad-pay');
-  btn.textContent = 'Pay A$' + AD.price + ' with Google Pay / Card';
-  btn.disabled = !(titleOk && AD.file && agreeOk);
-}
-
-document.querySelectorAll('#ad-tiers .tier').forEach(function(el) {
-  el.addEventListener('click', function() {
-    document.querySelectorAll('#ad-tiers .tier').forEach(function(t) { t.classList.remove('best'); });
-    el.classList.add('best');
-    AD.tier = el.dataset.tier;
-    AD.price = Number(el.dataset.price);
-    updateAdBtn();
-  });
+/* ---------- self-serve ads ---------- */
+var AD={tier:'t2',price:49,file:null,type:null,url:null};
+function updateAdBtn(){var ok=$('#ad-title').value.trim().length>=3&&AD.file&&$('#ad-agree').checked,b=$('#ad-pay');b.textContent='Pay A$'+AD.price+' with Google Pay / Card';b.disabled=!ok}
+document.querySelectorAll('#ad-tiers .tier').forEach(function(el){el.addEventListener('click',function(){document.querySelectorAll('#ad-tiers .tier').forEach(function(x){x.classList.remove('best')});el.classList.add('best');AD.tier=el.dataset.tier;AD.price=Number(el.dataset.price);updateAdBtn()})});
+$('#ad-title').addEventListener('input',updateAdBtn);
+$('#ad-agree').addEventListener('change',updateAdBtn);
+$('#ad-file').addEventListener('change',function(e){
+  var f=e.target.files[0],msg=$('#ad-msg');msg.textContent='';if(!f)return;
+  if(f.size>15*1024*1024){msg.textContent='File is too large (max 15 MB).';e.target.value='';return}
+  if(AD.url)URL.revokeObjectURL(AD.url);
+  var isVideo=f.type.indexOf('video/')===0,obj=URL.createObjectURL(f);
+  if(isVideo){
+    var v=document.createElement('video');v.preload='metadata';
+    v.onloadedmetadata=function(){
+      if(v.duration>15.5){URL.revokeObjectURL(obj);msg.textContent='Video must be 15 seconds or shorter.';$('#ad-file').value='';AD.file=null;$('#ad-prev').innerHTML='';updateAdBtn();return}
+      AD.file=f;AD.type='video';AD.url=obj;$('#ad-prev').innerHTML='<video src="'+obj+'" controls muted playsinline style="max-height:220px;margin:0 auto"></video>';updateAdBtn()};
+    v.src=obj;
+  }else{AD.file=f;AD.type='image';AD.url=obj;$('#ad-prev').innerHTML='<img src="'+obj+'" alt="Preview" style="max-height:220px;margin:0 auto">';updateAdBtn()}
 });
-
-$('#ad-title').addEventListener('input', updateAdBtn);
-$('#ad-agree').addEventListener('change', updateAdBtn);
-
-$('#ad-file').addEventListener('change', function(e) {
-  var f = e.target.files[0];
-  var msg = $('#ad-msg');
-  msg.textContent = '';
-  if (!f) return;
-
-  if (f.size > 15 * 1024 * 1024) {
-    msg.textContent = 'File is too large (max 15 MB).';
-    e.target.value = '';
-    return;
-  }
-
-  var isVideo = f.type.indexOf('video/') === 0;
-  var objUrl = URL.createObjectURL(f);
-
-  if (isVideo) {
-    var v = document.createElement('video');
-    v.preload = 'metadata';
-    v.onloadedmetadata = function() {
-      if (v.duration > 15.5) {
-        URL.revokeObjectURL(objUrl);
-        msg.textContent = 'Video must be 15 seconds or shorter.';
-        $('#ad-file').value = '';
-        AD.file = null;
-        $('#ad-prev').innerHTML = '';
-        updateAdBtn();
-        return;
-      }
-      AD.file = f; AD.type = 'video'; AD.url = objUrl;
-      $('#ad-prev').innerHTML = '<video src="' + objUrl + '" controls muted playsinline style="max-height:220px;margin:0 auto"></video>';
-      updateAdBtn();
-    };
-    v.src = objUrl;
-  } else {
-    AD.file = f; AD.type = 'image'; AD.url = objUrl;
-    $('#ad-prev').innerHTML = '<img src="' + objUrl + '" alt="Preview" style="max-height:220px;margin:0 auto">';
-    updateAdBtn();
-  }
+$('#ad-pay').addEventListener('click',async function(){
+  var btn=$('#ad-pay'),msg=$('#ad-msg');msg.textContent='';
+  if(!need()){msg.textContent='Please sign in first, then press Pay again.';return}
+  btn.disabled=true;msg.textContent='Uploading media...';
+  try{
+    var ext=((AD.file.name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';
+    var path=U.id+'/ad_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)+'.'+ext;
+    var up=await sb.storage.from('media').upload(path,AD.file,{contentType:AD.file.type});
+    if(up.error)throw up.error;
+    var pub=sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    var ins=await sb.from('ads').insert({tier:AD.tier,amount_aud:AD.price,headline:$('#ad-title').value.trim(),link_url:$('#ad-link').value.trim()||null,media_url:pub,media_type:AD.type,status:'pending'}).select().single();
+    if(ins.error)throw ins.error;
+    msg.textContent='Redirecting to payment...';
+    var fn=await sb.functions.invoke('create-ad-checkout',{body:{ad_id:ins.data.id,return_url:location.href.split('#')[0]}});
+    if(fn.error||!fn.data||!fn.data.url)throw new Error('Online payment is not connected yet. Please email ROYGREYSKY@GMAIL.COM and we will arrange it.');
+    location.href=fn.data.url;
+  }catch(err){msg.textContent=err.message||'Error starting payment';btn.disabled=false}
 });
-
-$('#ad-pay').addEventListener('click', async function() {
-  var btn = $('#ad-pay'), msg = $('#ad-msg');
-  btn.disabled = true;
-  msg.textContent = 'Uploading media...';
-
-  try {
-    var ext = (AD.file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
-    var path = 'ads/' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.' + ext;
-
-    // 1. Загружаем картинку/GIF/видео в Supabase Storage
-    var up = await sb.storage.from('media').upload(path, AD.file, { contentType: AD.file.type });
-    if (up.error) throw up.error;
-    var publicUrl = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
-
-    // 2. Создаём черновик объявления в базе
-    var ins = await sb.from('ads').insert({
-      user_id: U ? U.id : null,
-      tier: AD.tier,
-      amount_aud: AD.price,
-      headline: $('#ad-title').value.trim(),
-      link_url: $('#ad-link').value.trim() || null,
-      media_url: publicUrl,
-      media_type: AD.type,
-      status: 'pending'
-    }).select().single();
-    if (ins.error) throw ins.error;
-
-    // 3. Запрашиваем ссылку на оплату Stripe (Google Pay / Card) у Edge Function
-    msg.textContent = 'Redirecting to Google Pay / Stripe...';
-    var fn = await sb.functions.invoke('create-ad-checkout', {
-      body: { ad_id: ins.data.id, return_url: location.href.split('#')[0] }
-    });
-    if (fn.error) throw fn.error;
-
-    if (fn.data && fn.data.url) {
-      location.href = fn.data.url;
-    } else {
-      throw new Error('Payment session URL not received.');
-    }
-  } catch (err) {
-    msg.textContent = err.message || 'Error starting payment';
-    btn.disabled = false;
-  }
-});
- </script>
+</script>
+</body>
+</html>
