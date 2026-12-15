@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -178,8 +179,8 @@ button{cursor:pointer}
       <input id="ad-link" type="url" placeholder="Website or social link (optional)">
 
       <label class="pill" style="text-align:center;cursor:pointer;padding:10px">
-        <span>📎 Upload Photo, GIF or Short Video (max 15s / 15MB)</span>
-        <input id="ad-file" type="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm" hidden>
+        <span>📎 Upload Photo, GIF or Short Video (JPG, PNG, GIF, WebP, MP4, WebM; max 15s / 15MB)</span>
+        <input id="ad-file" type="file" accept="image/*,video/*,.jpg,.jpeg,.jfif,.png,.gif,.webp,.mp4,.webm,.mov" hidden>
       </label>
       <div class="preview" id="ad-prev"></div>
 
@@ -188,7 +189,7 @@ button{cursor:pointer}
         <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
           <input id="ad-agree" type="checkbox" style="margin-top:3px;accent-color:var(--acc)">
           <span>
-            <b>Public Content Policy (18+):</b> I confirm that my image, GIF, or video will be displayed publicly and strictly complies with the law. Content containing profanity, hate speech, discrimination, violence, or material inappropriate for users under 18 years old is strictly prohibited and will be removed without refund.
+            <b>Public Content Policy (18+):</b> I confirm that my image, GIF, or video will be displayed publicly and strictly complies with the law. Content containing profanity, hate speech, discrimination, violence, or material inappropriate for users under 18 years old is strictly prohibited and will be removed without refund. Ads reported by 3 different users are hidden automatically until reviewed.
           </span>
         </label>
       </div>
@@ -257,6 +258,8 @@ function chartHTML(){var h='<h3>'+t('speedh')+'</h3>',n=H.length,cur=me();if(!U)
 /* ---------- ads ---------- */
 var ADS=[],ADI=0;
 async function loadAds(){if(!sb)return;var r=await sb.from('ads').select('*').eq('status','active').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});if(!r.error&&r.data){ADS=r.data;renderAds();render()}}
+function adFlag(ad){return '<button class="pill" data-adflag="'+ad.id+'" title="Report this ad" aria-label="Report this ad">🚩</button>'}
+var RQ={en:'Report this ad as illegal or not suitable for under 18s?',ru:'Пожаловаться на эту рекламу как на незаконную или не для лиц младше 18 лет?',uk:'Поскаржитися на цю рекламу як на незаконну або не для осіб до 18 років?',es:'¿Denunciar este anuncio por ser ilegal o no apto para menores de 18?',de:'Diese Anzeige als illegal oder nicht jugendfrei melden?',fr:'Signaler cette publicité comme illégale ou inadaptée aux moins de 18 ans ?'};
 function adMediaHTML(ad){
   if(String(ad.media_url||'').indexOf(MEDIA_PREFIX)!==0)return '';
   var m=ad.media_type==='video'?'<video src="'+esc(ad.media_url)+'" autoplay loop muted playsinline style="width:100%;max-height:360px;border-radius:12px;margin:8px 0"></video>':'<img src="'+esc(ad.media_url)+'" alt="'+esc(ad.headline)+'" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:8px 0">';
@@ -266,7 +269,7 @@ function renderAds(){
   var box=$('#adcard');if(!box)return;
   var s=ADS.filter(function(a){return a.tier==='t1'});
   if(s.length){var ad=s[ADI%s.length];
-    box.innerHTML='<div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>'+t('sponsored')+'</span><button class="pill" data-act="adv">+ '+t('advertise')+'</button></div><h3 style="margin:6px 0">'+esc(ad.headline)+'</h3>'+adMediaHTML(ad)}
+    box.innerHTML='<div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>'+t('sponsored')+'</span><span>'+adFlag(ad)+' <button class="pill" data-act="adv">+ '+t('advertise')+'</button></span></div><h3 style="margin:6px 0">'+esc(ad.headline)+'</h3>'+adMediaHTML(ad)}
   else{box.innerHTML='<div class="lbl" data-t="sponsored"></div><h3 data-t="adhead"></h3><div data-t="adsub"></div><button class="btn" data-act="adv" data-t="adbtn"></button>';box.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)})}
 }
 /* ---------- data ---------- */
@@ -332,11 +335,11 @@ function render(){
     var m=p.media?(p.media.type==="v"?'<video src="'+esc(p.media.url)+'" controls playsinline preload="metadata"></video>':'<img src="'+esc(p.media.url)+'" alt="" loading="lazy">'):"";
     var a=p.open?'<div class="ans">'+p.ans.map(function(x,j){return '<p><b>'+esc(x.u)+'</b> '+wb(x.uid,x.cpm)+(x.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'<br>'+esc(x.t)+'<br><button class="pill" data-al="'+p.id+':'+j+'"'+(x.liked?' style="border-color:var(--acc);color:var(--acc)"':'')+'>▲ '+x.l+'</button></p>'}).join("")+'<div class="ansform"><input data-in="'+p.id+'" maxlength="1000" placeholder="'+esc(t("answerph"))+'"><button class="btn" data-send="'+p.id+'">'+t("send")+'</button></div></div>':"";
     var fa=ADS.filter(function(a){return a.tier==='t2'||a.tier==='t3'}),pa=fa.length?fa[ADI%fa.length]:null;
-    var promo=(i===1)?(pa?'<div class="card ad" style="border-width:2px"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>📣 '+t("sponsored")+'</span><button class="pill" data-act="adv">+ '+t("advertise")+'</button></div><h3 style="margin:6px 0;font-size:20px">'+esc(pa.headline)+'</h3>'+adMediaHTML(pa)+'</div>':'<div class="card ad inline-ad"><div class="lbl">'+t("sponsored")+'</div><h3>'+t("adhead")+'</h3><button class="btn" data-act="adv">'+t("adbtn")+'</button></div>'):"";
+    var promo=(i===1)?(pa?'<div class="card ad" style="border-width:2px"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>📣 '+t("sponsored")+'</span><span>'+adFlag(pa)+' <button class="pill" data-act="adv">+ '+t("advertise")+'</button></span></div><h3 style="margin:6px 0;font-size:20px">'+esc(pa.headline)+'</h3>'+adMediaHTML(pa)+'</div>':'<div class="card ad inline-ad"><div class="lbl">'+t("sponsored")+'</div><h3>'+t("adhead")+'</h3><button class="btn" data-act="adv">'+t("adbtn")+'</button></div>'):"";
     return '<article class="card post"><div class="pcol">'+wb(p.uid,p.cpm)+'<div class="av" style="background:'+col+'">'+esc(p.u[0]||'?')+'</div></div><div><div class="meta"><b>'+esc(p.u)+'</b> · <span class="tag">'+esc(c[p.cat]||'')+'</span>'+(p.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'</div><div class="q">'+esc(p.text)+'</div>'+m+'<div class="acts"><button data-ans="'+p.id+'">💬 '+p.ans.length+' '+t("answers")+'</button><button data-like="'+p.id+'" class="'+(p.liked?'liked':'')+'">♥ '+p.likes+'</button><button data-share="'+p.id+'">↗ '+t('share')+' '+p.sh+'</button><button data-flag="'+p.id+'" title="'+esc(t('ai'))+'" aria-label="'+esc(t('ai'))+'">🤖</button></div>'+a+'</div></article>'+promo;
   }).join("");
   document.querySelector('.composer').style.display=S.view==='rank'?'none':'';
-  var spot=ADS.filter(function(a){return a.tier==='t3'}).map(function(sp){return '<div class="card ad" style="border:2px solid var(--warm)"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>⭐ '+t("sponsored")+'</span><button class="pill" data-act="adv">+ '+t("advertise")+'</button></div><h3 style="margin:6px 0;font-size:20px">'+esc(sp.headline)+'</h3>'+adMediaHTML(sp)+'</div>'}).join("");
+  var spot=ADS.filter(function(a){return a.tier==='t3'}).map(function(sp){return '<div class="card ad" style="border:2px solid var(--warm)"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>⭐ '+t("sponsored")+'</span><span>'+adFlag(sp)+' <button class="pill" data-act="adv">+ '+t("advertise")+'</button></span></div><h3 style="margin:6px 0;font-size:20px">'+esc(sp.headline)+'</h3>'+adMediaHTML(sp)+'</div>'}).join("");
   $("#feed").innerHTML=S.view==='rank'?rankHTML():(spot+(h||(S.loaded?'<div class="empty">'+t("empty")+'</div>':'')));
   var ch=chartHTML();$("#speed").innerHTML=ch;$("#speed2").innerHTML=ch;$("#karma").innerHTML='<b style="font-size:24px;color:var(--ink)">'+karma+'</b> '+t("karma");
 }
@@ -366,6 +369,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   var d=b.dataset;
   if(d.view)setView(d.view);
+  else if(d.adflag){if(!need())return;if(!confirm(RQ[S.lang]||RQ.en))return;sb.from('ad_flags').insert({ad_id:Number(d.adflag)}).then(function(r){if(!r.error||r.error.code==='23505'){toast(t('reported'));loadAds()}else if(r.error.code==='42501')toast('Reports are available once your account is 1 hour old, and not on your own ads.');else toast(r.error.message)})}
   else if(d.act==="adv")$("#ov").classList.add("on");
   else if(d.act==="auth"){if(U){sb.auth.signOut()}else need()}
   else if(d.am)setMode(d.am);
@@ -395,7 +399,7 @@ $("#fimg").addEventListener("change",function(e){setMedia(e.target.files[0],"i")
 $("#fvid").addEventListener("change",function(e){setMedia(e.target.files[0],"v")});
 ["lang","lang2"].forEach(function(id){$("#"+id).addEventListener("change",function(e){S.lang=e.target.value;save("askly_lang",S.lang);applyLang()})});
 init();slot('ad');
-if(location.search.indexOf('ad_paid=1')>-1){toast('Payment received! Your ad will go live after a quick review.');history.replaceState(null,'',location.pathname)}
+if(location.search.indexOf('ad_paid=1')>-1){toast('Payment received! Your ad goes live in a few moments.');history.replaceState(null,'',location.pathname);[3000,8000,20000].forEach(function(ms){setTimeout(loadAds,ms)})}
 
 /* ---------- self-serve ads ---------- */
 var AD={tier:'t2',price:49,file:null,type:null,url:null};
@@ -406,15 +410,18 @@ $('#ad-agree').addEventListener('change',updateAdBtn);
 $('#ad-file').addEventListener('change',function(e){
   var f=e.target.files[0],msg=$('#ad-msg');msg.textContent='';if(!f)return;
   if(f.size>15*1024*1024){msg.textContent='File is too large (max 15 MB).';e.target.value='';return}
+  var ext0=((f.name||'').split('.').pop()||'').toLowerCase(),TM={jpg:'image/jpeg',jpeg:'image/jpeg',jfif:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime'},ty=TM[ext0]||f.type;
+  if(['image/jpeg','image/png','image/gif','image/webp','video/mp4','video/webm','video/quicktime'].indexOf(ty)<0){msg.textContent='This format is not supported ('+(ext0||f.type||'unknown')+'). Please save the picture as JPG or PNG and choose it again.';e.target.value='';return}
   if(AD.url)URL.revokeObjectURL(AD.url);
-  var isVideo=f.type.indexOf('video/')===0,obj=URL.createObjectURL(f);
+  var isVideo=ty.indexOf('video/')===0,obj=URL.createObjectURL(f);
   if(isVideo){
     var v=document.createElement('video');v.preload='metadata';
     v.onloadedmetadata=function(){
       if(v.duration>15.5){URL.revokeObjectURL(obj);msg.textContent='Video must be 15 seconds or shorter.';$('#ad-file').value='';AD.file=null;$('#ad-prev').innerHTML='';updateAdBtn();return}
-      AD.file=f;AD.type='video';AD.url=obj;$('#ad-prev').innerHTML='<video src="'+obj+'" controls muted playsinline style="max-height:220px;margin:0 auto"></video>';updateAdBtn()};
+      AD.file=f;AD.ctype=ty;AD.type='video';AD.url=obj;$('#ad-prev').innerHTML='<video src="'+obj+'" controls muted playsinline style="max-height:220px;margin:0 auto"></video>';updateAdBtn()};
+    v.onerror=function(){URL.revokeObjectURL(obj);msg.textContent='This video cannot be read here. Please use an MP4 file.';$('#ad-file').value=''};
     v.src=obj;
-  }else{AD.file=f;AD.type='image';AD.url=obj;$('#ad-prev').innerHTML='<img src="'+obj+'" alt="Preview" style="max-height:220px;margin:0 auto">';updateAdBtn()}
+  }else{AD.file=f;AD.ctype=ty;AD.type='image';AD.url=obj;$('#ad-prev').innerHTML='<img src="'+obj+'" alt="Preview" style="max-height:220px;margin:0 auto">';updateAdBtn()}
 });
 $('#ad-pay').addEventListener('click',async function(){
   var btn=$('#ad-pay'),msg=$('#ad-msg');msg.textContent='';
@@ -423,7 +430,7 @@ $('#ad-pay').addEventListener('click',async function(){
   try{
     var ext=((AD.file.name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';
     var path=U.id+'/ad_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)+'.'+ext;
-    var up=await sb.storage.from('media').upload(path,AD.file,{contentType:AD.file.type});
+    var up=await sb.storage.from('media').upload(path,AD.file,{contentType:AD.ctype||AD.file.type});
     if(up.error)throw up.error;
     var pub=sb.storage.from('media').getPublicUrl(path).data.publicUrl;
     var ins=await sb.from('ads').insert({tier:AD.tier,amount_aud:AD.price,headline:$('#ad-title').value.trim(),link_url:$('#ad-link').value.trim()||null,media_url:pub,media_type:AD.type,status:'pending'}).select().single();
