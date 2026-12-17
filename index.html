@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -224,7 +223,7 @@ ru:{signin:"Войти",signup:"Создать аккаунт",email:"Почта
 uk:{signin:"Увійти",signup:"Створити акаунт",email:"Пошта",pass:"Пароль (від 6 символів)",uname:"Ваше ім’я",signout:"Вийти",authh:"Приєднуйтесь до Askly",authn:"Увійдіть, щоб питати, відповідати, ставити лайки й набирати рейтинг.",checkmail:"Акаунт створено. Відкрийте лист із підтвердженням і увійдіть.",toobig:"Файл завеликий (максимум 25 МБ)"}};
 Object.keys(L2).forEach(function(k){for(var x in L2[k])L[k][x]=L2[k][x]});
 
-var SB_URL="https://gopcchsciorycvhkphho.supabase.co",SB_KEY="sb_publishable_Fssa_b6x7erMD9CBBM39VQ_zvQXoXdH";
+var SB_URL="https://gopcchsciorycvhkphho.supabase.co",SB_KEY="PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 var PROVIDERS=[]; /* add after enabling them in Supabase, e.g. ["google","facebook","linkedin_oidc"] */
 var MEDIA_PREFIX=SB_URL+"/storage/v1/object/public/media/";
 var CATS=["tech","travel","life","work","fun","health","cars"];
@@ -293,11 +292,12 @@ function authUI(){var n=U?myName():'';$('#authlbl').textContent=U?n+' ('+t('sign
 function setMode(m){AM=m;$('#tsi').classList.toggle('on',m==='in');$('#tsu').classList.toggle('on',m==='up');$('#aname').style.display=m==='up'?'':'none';$('#asend').textContent=t(m==='up'?'signup':'signin');$('#apass').autocomplete=m==='up'?'new-password':'current-password'}
 function need(){if(U)return true;$('#ova').classList.add('on');setMode(AM);return false}
 async function doAuth(){
-  var em=$('#aemail').value.trim(),pw=$('#apass').value,nm=$('#aname').value.trim(),m=$('#amsg'),r;m.textContent='';
+  var em=$('#aemail').value.replace(/[\s\u200B-\u200D\u2060\uFEFF\u00A0]/g,'').toLowerCase(),pw=$('#apass').value,nm=$('#aname').value.trim(),m=$('#amsg'),r;m.textContent='';
   if(!sb){m.textContent='Connection error';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Please enter a valid email address, for example name@gmail.com ('+(em?'received: '+em:'the field is empty')+')';return}
   if(AM==='up'){if(nm.length<2){m.textContent=t('uname');return}r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm}}});if(!r.error&&!r.data.session){m.textContent=t('checkmail');return}}
   else r=await sb.auth.signInWithPassword({email:em,password:pw});
-  if(r.error){m.textContent=r.error.message;return}
+  if(r.error){m.textContent=/invalid format/i.test(r.error.message)?'The server did not accept this email address. Please type it by hand, for example name@gmail.com.':r.error.message;return}
   $('#ova').classList.remove('on');
 }
 
@@ -399,6 +399,7 @@ $("#fimg").addEventListener("change",function(e){setMedia(e.target.files[0],"i")
 $("#fvid").addEventListener("change",function(e){setMedia(e.target.files[0],"v")});
 ["lang","lang2"].forEach(function(id){$("#"+id).addEventListener("change",function(e){S.lang=e.target.value;save("askly_lang",S.lang);applyLang()})});
 init();slot('ad');
+if(SB_KEY.indexOf('sb_publishable_')!==0)setTimeout(function(){toast('Setup: paste your Supabase publishable key into SB_KEY in index.html')},600);
 if(location.search.indexOf('ad_paid=1')>-1){toast('Payment received! Your ad goes live in a few moments.');history.replaceState(null,'',location.pathname);[3000,8000,20000].forEach(function(ms){setTimeout(loadAds,ms)})}
 
 /* ---------- self-serve ads ---------- */
@@ -426,20 +427,20 @@ $('#ad-file').addEventListener('change',function(e){
 $('#ad-pay').addEventListener('click',async function(){
   var btn=$('#ad-pay'),msg=$('#ad-msg');msg.textContent='';
   if(!need()){msg.textContent='Please sign in first, then press Pay again.';return}
-  btn.disabled=true;msg.textContent='Uploading media...';
+  btn.disabled=true;msg.textContent='Uploading media...';var stage='upload';
   try{
     var ext=((AD.file.name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';
     var path=U.id+'/ad_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)+'.'+ext;
     var up=await sb.storage.from('media').upload(path,AD.file,{contentType:AD.ctype||AD.file.type});
     if(up.error)throw up.error;
     var pub=sb.storage.from('media').getPublicUrl(path).data.publicUrl;
-    var ins=await sb.from('ads').insert({tier:AD.tier,amount_aud:AD.price,headline:$('#ad-title').value.trim(),link_url:$('#ad-link').value.trim()||null,media_url:pub,media_type:AD.type,status:'pending'}).select().single();
+    stage='save ad';var ins=await sb.from('ads').insert({tier:AD.tier,amount_aud:AD.price,headline:$('#ad-title').value.trim(),link_url:$('#ad-link').value.trim()||null,media_url:pub,media_type:AD.type,status:'pending'}).select().single();
     if(ins.error)throw ins.error;
     msg.textContent='Redirecting to payment...';
-    var fn=await sb.functions.invoke('create-ad-checkout',{body:{ad_id:ins.data.id,return_url:location.href.split('#')[0]}});
+    stage='payment';var fn=await sb.functions.invoke('create-ad-checkout',{body:{ad_id:ins.data.id,return_url:location.href.split('#')[0]}});
     if(fn.error||!fn.data||!fn.data.url)throw new Error('Online payment is not connected yet. Please email ROYGREYSKY@GMAIL.COM and we will arrange it.');
     location.href=fn.data.url;
-  }catch(err){msg.textContent=err.message||'Error starting payment';btn.disabled=false}
+  }catch(err){var em=(err&&err.message)||'Error starting payment';msg.textContent='['+stage+'] '+(/failed to fetch/i.test(em)?'Cannot reach Supabase. Check the project address and key at the top of the page script, and turn off ad blockers or VPN. ':'')+em;btn.disabled=false}
 });
 </script>
 </body>
