@@ -78,6 +78,14 @@ button{cursor:pointer}
 .bank div:last-child{border:0}
 .bank code{font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--mut);margin-top:12px}
+.flip{perspective:900px;margin-bottom:12px}.flip-in{position:relative;height:290px;transition:transform .6s;transform-style:preserve-3d}.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;overflow:auto}
+.front{cursor:pointer;visibility:visible;transition:visibility 0s .3s;display:flex;flex-direction:column;gap:6px}.flip.on .front{visibility:hidden}
+.back{transform:rotateY(180deg);visibility:hidden;transition:visibility 0s .3s}.flip.on .back{visibility:visible}
+.khint{margin-top:auto;color:var(--acc);font-weight:700}.ktxt{font-size:13px;line-height:1.45;margin:4px 0 10px}
+.krow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.krow input{flex:1;min-width:0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.kq{display:flex;gap:6px;margin-bottom:10px}.x2{position:absolute;right:10px;top:6px;background:none;border:0;font-size:22px;color:var(--mut)}.dmsg{margin-top:6px;text-align:center}
+@media (prefers-reduced-motion:reduce){.flip-in,.front,.back{transition:none!important}}
 .authf{display:flex;flex-direction:column;gap:10px;margin-top:14px}.authf input{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:30;display:none}
 @media (max-width:1020px){.app{grid-template-columns:200px minmax(0,1fr)}.side{display:none}.inline-ad{display:block}}
 @media (max-width:720px){
@@ -127,6 +135,13 @@ button{cursor:pointer}
     </section>
 
     <div class="inline-ad" id="slot2"><div class="card ad" id="adcard2"><div class="lbl" data-t="sponsored"></div><h3 data-t="adhead"></h3><button class="btn" data-act="adv" data-t="adbtn"></button></div><div class="card chart" id="speed2"></div></div>
+    <div class="inline-ad"><div class="flip"><div class="flip-in">
+      <div class="face front" role="button" tabindex="0"><h3 data-t="karmatitle"></h3><div class="kmeta meta"></div><div class="khint" data-t="khint"></div></div>
+      <div class="face back"><button class="x2" data-flip aria-label="Back">×</button><h3 data-t="kh"></h3><p class="ktxt" data-t="kt"></p>
+        <div class="krow"><span>A$</span><input class="damt" type="number" inputmode="decimal" min="1" max="1000" step="0.01" placeholder="1.00" aria-label="Amount in Australian dollars"></div>
+        <div class="kq"><button class="pill" data-amt="1">1</button><button class="pill" data-amt="5">5</button><button class="pill" data-amt="10">10</button></div>
+        <button class="btn" data-donate data-t="kdon" style="width:100%"></button><div class="note dmsg" role="status"></div></div>
+    </div></div></div>
     <div id="feed"></div>
   </main>
 
@@ -138,10 +153,13 @@ button{cursor:pointer}
       <div data-t="adsub"></div>
       <button class="btn" data-act="adv" data-t="adbtn"></button>
     </div>
-    <div class="card">
-      <h3 data-t="karmatitle"></h3>
-      <div class="meta" id="karma"></div>
-    </div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front" role="button" tabindex="0"><h3 data-t="karmatitle"></h3><div class="kmeta meta"></div><div class="khint" data-t="khint"></div></div>
+      <div class="face back"><button class="x2" data-flip aria-label="Back">×</button><h3 data-t="kh"></h3><p class="ktxt" data-t="kt"></p>
+        <div class="krow"><span>A$</span><input class="damt" type="number" inputmode="decimal" min="1" max="1000" step="0.01" placeholder="1.00" aria-label="Amount in Australian dollars"></div>
+        <div class="kq"><button class="pill" data-amt="1">1</button><button class="pill" data-amt="5">5</button><button class="pill" data-amt="10">10</button></div>
+        <button class="btn" data-donate data-t="kdon" style="width:100%"></button><div class="note dmsg" role="status"></div></div>
+    </div></div>
   </aside>
 </div>
 
@@ -215,7 +233,7 @@ ru:{n:"Русский",home:"Главная",hot:"Горячее",advertise:"Р�
 uk:{n:"Українська",home:"Головна",hot:"Гаряче",advertise:"Реклама",theme:"Світла / темна",search:"Пошук запитань",ask:"Про що хочете запитати?",photo:"📷 Фото або мем",video:"🎬 Коротке відео",post:"Запитати",sponsored:"Реклама",adhead:"Ваша реклама від 19 A$ на тиждень",adsub:"Стартова ціна для перших рекламодавців.",adbtn:"Переглянути пакети",karmatitle:"Ваша карма",answers:"відповідей",answer:"Відповісти",answerph:"Напишіть відповідь",send:"Надіслати",empty:"Запитань не знайдено.",ovh:"Реклама на Askly",ovp:"Покажіть бренд людям, які саме зараз питають, що купити, куди поїхати і кому довіряти. Перші партнери фіксують стартову ціну.",week:"на тиждень",t1:"Бічна панель",t1d:"Рекламна картка на кожній сторінці",t2:"У стрічці",t2d:"Нативний допис у стрічці",t3:"Спотлайт",t3d:"Закріплене місце та допис у стрічці",payh:"Оплата банківським переказом (ANZ)",accname:"Власник рахунку",accno:"Номер рахунку",copy:"Копіювати",mailh:"Крок 1: напишіть нам, щоб забронювати місце",payn:"Крок 2: після того, як ми підтвердимо місце й дати поштою, сплатіть переказом, а в призначенні платежу вкажіть назву компанії.",copied:"Скопійовано",karma:"балів · кожен лайк на ваші відповіді дає 1",speedh:"Ваша швидкість друку",speednone:"Напишіть запитання або відповідь, і тут з’явиться ваша перша швидкість. Вона оновлюється з кожною публікацією.",speedbest:"Рекорд",speedrank:"Швидше, ніж {n}% учасників",rating:"Рейтинг",rkq:"Найкращі запитання",rkp:"Найкращі люди",share:"Поділитися",ai:"Схоже на ШІ",typedb:"✍ набрано вручну",rknote:"До рейтингу йдуть лише тексти, набрані вручну. Вставлений текст і дописи, на які 3 людини поскаржилися як на ШІ, балів не дають.",pts:"бал.",linkcopied:"Посилання скопійовано",reported:"Скаргу надіслано, дякуємо",c:{all:"Усе",tech:"Техніка",travel:"Подорожі",life:"Життя",work:"Робота",fun:"Гумор",health:"Здоров’я",cars:"Авто"}}
 };
 var L2={
-en:{signin:"Sign in",signup:"Create account",email:"Email",pass:"Password (6+ characters)",uname:"Your name",signout:"Sign out",authh:"Join Askly",authn:"Sign in to ask, answer, like and earn rating.",checkmail:"Account created. Open the confirmation email, then sign in.",toobig:"File is too large (max 25 MB)"},
+en:{khint:"♥ Tap to support the project",kh:"Support the project",kt:"You can support the project with any amount you like. Money received from you will go to charitable support for beginner IT engineers (after payment fees).",kdon:"Donate",signin:"Sign in",signup:"Create account",email:"Email",pass:"Password (6+ characters)",uname:"Your name",signout:"Sign out",authh:"Join Askly",authn:"Sign in to ask, answer, like and earn rating.",checkmail:"Account created. Open the confirmation email, then sign in.",toobig:"File is too large (max 25 MB)"},
 es:{signin:"Entrar",signup:"Crear cuenta",email:"Correo",pass:"Contraseña (6+ caracteres)",uname:"Tu nombre",signout:"Salir",authh:"Únete a Askly",authn:"Entra para preguntar, responder, dar like y subir en el ranking.",checkmail:"Cuenta creada. Abre el correo de confirmación y luego entra.",toobig:"El archivo es demasiado grande (máx. 25 MB)"},
 de:{signin:"Anmelden",signup:"Konto erstellen",email:"E-Mail",pass:"Passwort (mind. 6 Zeichen)",uname:"Dein Name",signout:"Abmelden",authh:"Mach mit bei Askly",authn:"Melde dich an, um zu fragen, zu antworten, zu liken und Rating zu sammeln.",checkmail:"Konto erstellt. Öffne die Bestätigungs-E-Mail und melde dich dann an.",toobig:"Datei zu groß (max. 25 MB)"},
 fr:{signin:"Se connecter",signup:"Créer un compte",email:"E-mail",pass:"Mot de passe (6 caractères min.)",uname:"Votre nom",signout:"Déconnexion",authh:"Rejoignez Askly",authn:"Connectez-vous pour demander, répondre, aimer et gagner des points.",checkmail:"Compte créé. Ouvrez l’e-mail de confirmation, puis connectez-vous.",toobig:"Fichier trop volumineux (25 Mo max.)"},
@@ -223,7 +241,7 @@ ru:{signin:"Войти",signup:"Создать аккаунт",email:"Почта
 uk:{signin:"Увійти",signup:"Створити акаунт",email:"Пошта",pass:"Пароль (від 6 символів)",uname:"Ваше ім’я",signout:"Вийти",authh:"Приєднуйтесь до Askly",authn:"Увійдіть, щоб питати, відповідати, ставити лайки й набирати рейтинг.",checkmail:"Акаунт створено. Відкрийте лист із підтвердженням і увійдіть.",toobig:"Файл завеликий (максимум 25 МБ)"}};
 Object.keys(L2).forEach(function(k){for(var x in L2[k])L[k][x]=L2[k][x]});
 
-var SB_URL="https://gopcchsciorycvhkphho.supabase.co",SB_KEY="sb_publishable_Fssa_b6x7erMD9CBBM39VQ_zvQXoXdH";
+var SB_URL="https://gopcchsciorycvhkphho.supabase.co",SB_KEY="PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 var PROVIDERS=[]; /* add after enabling them in Supabase, e.g. ["google","facebook","linkedin_oidc"] */
 var MEDIA_PREFIX=SB_URL+"/storage/v1/object/public/media/";
 var CATS=["tech","travel","life","work","fun","health","cars"];
@@ -256,7 +274,22 @@ function chartHTML(){var h='<h3>'+t('speedh')+'</h3>',n=H.length,cur=me();if(!U)
 
 /* ---------- ads ---------- */
 var ADS=[],ADI=0;
-async function loadAds(){if(!sb)return;var r=await sb.from('ads').select('*').eq('status','active').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});if(!r.error&&r.data){ADS=r.data;renderAds();render()}}
+async function loadAds(){if(!sb)return;var r=await sb.from('ads').select('*').eq('status','active').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});if(!r.error&&r.data){ADS=r.data;renderAds();render()}else if(r.error)console.warn('loadAds:',r.error.message)}
+function feedAdHTML(){var f=ADS.filter(function(a){return a.tier==='t2'});if(!f.length)return '';var pa=f[ADI%f.length];return '<div class="card ad" style="border-width:2px"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>📣 '+t("sponsored")+'</span><span>'+adFlag(pa)+' <button class="pill" data-act="adv">+ '+t("advertise")+'</button></span></div><h3 style="margin:6px 0;font-size:20px">'+esc(pa.headline)+'</h3>'+adMediaHTML(pa)+'</div>'}
+async function donate(btn){
+  var box=btn.closest('.flip'),inp=box.querySelector('.damt'),msg=box.querySelector('.dmsg'),v=parseFloat(String(inp.value).replace(',','.'));
+  msg.textContent='';
+  if(!(v>=1)){msg.textContent='The minimum is A$1.';return}
+  if(v>1000){msg.textContent='The maximum is A$1,000 per payment.';return}
+  if(!need())return;
+  btn.disabled=true;msg.textContent='Opening secure payment...';
+  try{var fn=await sb.functions.invoke('create-donation-checkout',{body:{amount_cents:Math.round(v*100)}});
+    if(fn.error||!fn.data||!fn.data.url)throw new Error('x');
+    location.href=fn.data.url}
+  catch(err){msg.textContent='Payment could not be started. Please try again later.';btn.disabled=false}
+}
+document.addEventListener('click',function(e){var f=e.target.closest('.flip');if(!f)return;if(e.target.closest('.front')||e.target.closest('[data-flip]'))f.classList.toggle('on')});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('front')){e.preventDefault();e.target.closest('.flip').classList.toggle('on')}});
 function adFlag(ad){return '<button class="pill" data-adflag="'+ad.id+'" title="Report this ad" aria-label="Report this ad">🚩</button>'}
 var RQ={en:'Report this ad as illegal or not suitable for under 18s?',ru:'Пожаловаться на эту рекламу как на незаконную или не для лиц младше 18 лет?',uk:'Поскаржитися на цю рекламу як на незаконну або не для осіб до 18 років?',es:'¿Denunciar este anuncio por ser ilegal o no apto para menores de 18?',de:'Diese Anzeige als illegal oder nicht jugendfrei melden?',fr:'Signaler cette publicité comme illégale ou inadaptée aux moins de 18 ans ?'};
 function adMediaHTML(ad){
@@ -295,7 +328,7 @@ async function doAuth(){
   var em=$('#aemail').value.replace(/[\s\u200B-\u200D\u2060\uFEFF\u00A0]/g,'').toLowerCase(),pw=$('#apass').value,nm=$('#aname').value.trim(),m=$('#amsg'),r;m.textContent='';
   if(!sb){m.textContent='Connection error';return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Please enter a valid email address, for example name@gmail.com ('+(em?'received: '+em:'the field is empty')+')';return}
-  if(AM==='up'){if(nm.length<2){m.textContent=t('uname');return}r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm}}});if(!r.error&&!r.data.session){m.textContent=t('checkmail');return}}
+  if(AM==='up'){if(nm.length<2){m.textContent=t('uname');return}r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm},emailRedirectTo:location.href.split('#')[0].split('?')[0]}});if(!r.error&&!r.data.session){m.textContent=t('checkmail');return}}
   else r=await sb.auth.signInWithPassword({email:em,password:pw});
   if(r.error){m.textContent=/invalid format/i.test(r.error.message)?'The server did not accept this email address. Please type it by hand, for example name@gmail.com.':r.error.message;return}
   $('#ova').classList.remove('on');
@@ -335,13 +368,13 @@ function render(){
     var m=p.media?(p.media.type==="v"?'<video src="'+esc(p.media.url)+'" controls playsinline preload="metadata"></video>':'<img src="'+esc(p.media.url)+'" alt="" loading="lazy">'):"";
     var a=p.open?'<div class="ans">'+p.ans.map(function(x,j){return '<p><b>'+esc(x.u)+'</b> '+wb(x.uid,x.cpm)+(x.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'<br>'+esc(x.t)+'<br><button class="pill" data-al="'+p.id+':'+j+'"'+(x.liked?' style="border-color:var(--acc);color:var(--acc)"':'')+'>▲ '+x.l+'</button></p>'}).join("")+'<div class="ansform"><input data-in="'+p.id+'" maxlength="1000" placeholder="'+esc(t("answerph"))+'"><button class="btn" data-send="'+p.id+'">'+t("send")+'</button></div></div>':"";
     var fa=ADS.filter(function(a){return a.tier==='t2'||a.tier==='t3'}),pa=fa.length?fa[ADI%fa.length]:null;
-    var promo=(i===1)?(pa?'<div class="card ad" style="border-width:2px"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>📣 '+t("sponsored")+'</span><span>'+adFlag(pa)+' <button class="pill" data-act="adv">+ '+t("advertise")+'</button></span></div><h3 style="margin:6px 0;font-size:20px">'+esc(pa.headline)+'</h3>'+adMediaHTML(pa)+'</div>':'<div class="card ad inline-ad"><div class="lbl">'+t("sponsored")+'</div><h3>'+t("adhead")+'</h3><button class="btn" data-act="adv">'+t("adbtn")+'</button></div>'):"";
+    var promo=(i===Math.min(1,list.length-1))?(pa?'<div class="card ad" style="border-width:2px"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>📣 '+t("sponsored")+'</span><span>'+adFlag(pa)+' <button class="pill" data-act="adv">+ '+t("advertise")+'</button></span></div><h3 style="margin:6px 0;font-size:20px">'+esc(pa.headline)+'</h3>'+adMediaHTML(pa)+'</div>':'<div class="card ad inline-ad"><div class="lbl">'+t("sponsored")+'</div><h3>'+t("adhead")+'</h3><button class="btn" data-act="adv">'+t("adbtn")+'</button></div>'):"";
     return '<article class="card post"><div class="pcol">'+wb(p.uid,p.cpm)+'<div class="av" style="background:'+col+'">'+esc(p.u[0]||'?')+'</div></div><div><div class="meta"><b>'+esc(p.u)+'</b> · <span class="tag">'+esc(c[p.cat]||'')+'</span>'+(p.typed?' <span class="meta">'+t('typedb')+'</span>':'')+'</div><div class="q">'+esc(p.text)+'</div>'+m+'<div class="acts"><button data-ans="'+p.id+'">💬 '+p.ans.length+' '+t("answers")+'</button><button data-like="'+p.id+'" class="'+(p.liked?'liked':'')+'">♥ '+p.likes+'</button><button data-share="'+p.id+'">↗ '+t('share')+' '+p.sh+'</button><button data-flag="'+p.id+'" title="'+esc(t('ai'))+'" aria-label="'+esc(t('ai'))+'">🤖</button></div>'+a+'</div></article>'+promo;
   }).join("");
   document.querySelector('.composer').style.display=S.view==='rank'?'none':'';
   var spot=ADS.filter(function(a){return a.tier==='t3'}).map(function(sp){return '<div class="card ad" style="border:2px solid var(--warm)"><div class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>⭐ '+t("sponsored")+'</span><span>'+adFlag(sp)+' <button class="pill" data-act="adv">+ '+t("advertise")+'</button></span></div><h3 style="margin:6px 0;font-size:20px">'+esc(sp.headline)+'</h3>'+adMediaHTML(sp)+'</div>'}).join("");
-  $("#feed").innerHTML=S.view==='rank'?rankHTML():(spot+(h||(S.loaded?'<div class="empty">'+t("empty")+'</div>':'')));
-  var ch=chartHTML();$("#speed").innerHTML=ch;$("#speed2").innerHTML=ch;$("#karma").innerHTML='<b style="font-size:24px;color:var(--ink)">'+karma+'</b> '+t("karma");
+  $("#feed").innerHTML=S.view==='rank'?rankHTML():(spot+(h||(feedAdHTML()+(S.loaded?'<div class="empty">'+t("empty")+'</div>':''))));
+  var ch=chartHTML();$("#speed").innerHTML=ch;$("#speed2").innerHTML=ch;document.querySelectorAll('.kmeta').forEach(function(e){e.innerHTML='<b style="font-size:24px;color:var(--ink)">'+karma+'</b> '+t("karma")});
 }
 function byId(id){return S.posts.filter(function(p){return String(p.id)===String(id)})[0]}
 function setMedia(f,type){
@@ -369,6 +402,8 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   var d=b.dataset;
   if(d.view)setView(d.view);
+  else if(d.amt){b.closest('.flip').querySelector('.damt').value=d.amt}
+  else if(d.donate!==undefined){donate(b)}
   else if(d.adflag){if(!need())return;if(!confirm(RQ[S.lang]||RQ.en))return;sb.from('ad_flags').insert({ad_id:Number(d.adflag)}).then(function(r){if(!r.error||r.error.code==='23505'){toast(t('reported'));loadAds()}else if(r.error.code==='42501')toast('Reports are available once your account is 1 hour old, and not on your own ads.');else toast(r.error.message)})}
   else if(d.act==="adv")$("#ov").classList.add("on");
   else if(d.act==="auth"){if(U){sb.auth.signOut()}else need()}
@@ -401,6 +436,7 @@ $("#fvid").addEventListener("change",function(e){setMedia(e.target.files[0],"v")
 init();slot('ad');
 if(SB_KEY.indexOf('sb_publishable_')!==0)setTimeout(function(){toast('Setup: paste your Supabase publishable key into SB_KEY in index.html')},600);
 if(location.search.indexOf('ad_paid=1')>-1){toast('Payment received! Your ad goes live in a few moments.');history.replaceState(null,'',location.pathname);[3000,8000,20000].forEach(function(ms){setTimeout(loadAds,ms)})}
+if(location.search.indexOf('donated=1')>-1){toast('Thank you for supporting the project!');history.replaceState(null,'',location.pathname)}
 
 /* ---------- self-serve ads ---------- */
 var AD={tier:'t2',price:49,file:null,type:null,url:null};
