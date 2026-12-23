@@ -2,115 +2,145 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Askly Guard – AI Retail Theft Prevention & Behavioral Video Analytics</title>
-<meta name="description" content="Intelligent business asset protection. Connect existing store cameras to behavioral AI patterns that filter out false alarms and deliver instant voice suspect alerts.">
+<title>Askly Guard – AI Retail Theft Prevention &amp; Behavioral Video Analytics</title>
+<meta name="description" content="Connect existing retail cameras to behavioral AI rules that filter out minor noise and send instant voice descriptions of shoplifters to your earpiece.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://googleapis.com">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#eef3f6;--card:#fff;--ink:#0d1b2a;--mut:#5b6b7a;--line:#d9e2e9;--acc:#0b8f7c;--acc-ink:#fff;--warm:#f5b83d;--warm-bg:#fff6e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#eef3f6;--card:#fff;--ink:#0d1b2a;--mut:#5b6b7a;--line:#d9e2e9;--acc:#0b8f7c;--acc-ink:#fff;--warm:#f5b83d;--warm-bg:#fff6e0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141c;--card:#121f2a;--ink:#e8f0f5;--mut:#92a4b3;--line:#22333f;--acc:#2fc4ad;--acc-ink:#04211c;--warm:#f5b83d;--warm-bg:#2a2210}}
 :root[data-theme="dark"]{--bg:#0b141c;--card:#121f2a;--ink:#e8f0f5;--mut:#92a4b3;--line:#22333f;--acc:#2fc4ad;--acc-ink:#04211c;--warm:#f5b83d;--warm-bg:#2a2210}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0}
-button,input,select,textarea{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:20px;padding:16px}
-.rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:6px}
-.logo{font-size:28px;font-weight:800;color:var(--acc);padding:4px 12px 12px;letter-spacing:-.02em}
-.logo span{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:2px}
-.nav{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:16px;text-align:left}
-.nav:hover,.nav.on{background:var(--card)}
-.nav.on{color:var(--acc)}
-.rail .theme{margin:6px 8px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.main{min-width:0}
-.hero{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:18px;padding:16px 18px;margin-bottom:12px}
-.hero h1{font-size:22px;line-height:1.2;margin-bottom:6px}
-.hero p{margin:0 0 12px;color:var(--mut);font-size:14px}
-.hero-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}
-.hero-steps div{background:var(--bg);padding:8px 10px;border-radius:12px}
-.hero-steps b{display:block;color:var(--acc);margin-bottom:2px}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:0 0 10px}
-.search{width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:500}
-.chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
-.composer textarea{width:100%;border:0;background:none;resize:vertical;min-height:70px;font-size:17px}
-.composer textarea:focus{outline:none}
-.crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
-.crow .grow{flex:1}
-.pill{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:500}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 24px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800;color:var(--acc);letter-spacing:-.02em}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:0}
+.hacts{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
 .pill:hover{border-color:var(--acc);color:var(--acc)}
-.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:8px 20px;font-weight:700}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px}
 .btn:disabled{opacity:.45;cursor:default}
-.preview{margin:8px 0}
-.preview img,.preview video,.post img,.post video{max-width:100%;max-height:420px;border-radius:14px;display:block;background:#000}
-.post{display:grid;grid-template-columns:64px 1fr;gap:12px}.pcol{display:flex;flex-direction:column;align-items:center;gap:6px}.wpm{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;background:var(--bg);border:1px solid var(--line);color:var(--ink)}.wpm i{font-style:normal;font-weight:500;color:var(--mut)}.wpm.l1{border-color:#e08a00}.wpm.l2{border-color:#2d7dd2}.wpm.l3{border-color:var(--acc);color:var(--acc)}.chart svg{width:100%;height:auto;display:block;margin-top:8px}.big{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;font-size:40px;font-weight:800;line-height:1}
-.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
-.meta{color:var(--mut);font-size:14px}
-.meta b{color:var(--ink)}
-.q{font-size:17px;margin:4px 0 8px;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:13px;color:var(--acc);font-weight:700}
-.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.acts button{background:none;border:0;border-radius:999px;padding:6px 12px;color:var(--mut);font-weight:500}
-.acts button:hover{background:var(--bg)}
-.acts .liked{color:#e0364f;font-weight:700}
-.ans{border-left:3px solid var(--line);margin:10px 0 0;padding:2px 0 2px 12px}
-.ans p{margin:2px 0 10px}
-.ansform{display:flex;gap:8px;margin-top:8px}
-.ansform input{flex:1;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
-.side .card h3{font-size:18px;margin-bottom:8px}
-.ad{background:var(--warm-bg);border-color:var(--warm)}
-.ad .lbl{font-size:13px;font-weight:700;color:var(--mut)}
-.ad .btn{background:var(--warm);color:#1b1503;width:100%;margin-top:8px}
-.inline-ad{display:none}
-.empty{text-align:center;color:var(--mut);padding:30px}
-.bnav{display:none}
-.ov{position:fixed;inset:0;background:rgba(5,12,18,.6);z-index:20;display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
-.ov.on{display:block}
-.modal{max-width:640px;margin:0 auto;background:var(--card);border-radius:22px;padding:24px;position:relative}
-.modal h2{font-size:26px;line-height:1.15;margin-bottom:8px}
-.x{position:absolute;right:14px;top:12px;background:none;border:0;font-size:26px;color:var(--mut)}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.tier{border:1px solid var(--line);border-radius:14px;padding:12px}
+.btn-warm{background:var(--warm);color:#1b1503}
+.hero{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:22px;padding:28px;margin-bottom:24px}
+.badge{display:inline-block;background:var(--bg);color:var(--acc);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{font-size:34px;line-height:1.15;margin-bottom:12px;max-width:780px}
+.hero p{margin:0 0 20px;color:var(--mut);font-size:17px;max-width:720px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.step{background:var(--bg);border-radius:16px;padding:16px}
+.step b{display:block;color:var(--acc);font-size:15px;margin-bottom:4px}
+.step span{font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card h2{font-size:24px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px;margin:0 0 16px}
+.amt-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.amt-row span{font-weight:800;font-size:18px}
+.amt-row input,.field{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.qbtns{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tier{border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--bg)}
 .tier.best{border:2px solid var(--warm);background:var(--warm-bg)}
-.tier .p{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;font-size:26px;font-weight:800}
-.tier small{display:block;color:var(--mut)}
-.bank{background:var(--bg);border-radius:14px;padding:14px;margin-top:8px}
-.note{font-size:14px;color:var(--mut);margin-top:12px}
-.flip{perspective:900px;margin-bottom:12px}.flip-in{position:relative;height:310px;transition:transform .6s;transform-style:preserve-3d}.flip.on .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;overflow:auto}
-.front{cursor:pointer;visibility:visible;transition:visibility 0s .3s;display:flex;flex-direction:column;gap:6px}.flip.on .front{visibility:hidden}
-.back{transform:rotateY(180deg);visibility:hidden;transition:visibility 0s .3s}.flip.on .back{visibility:visible}
-.khint{margin-top:auto;color:var(--acc);font-weight:700}.ktxt{font-size:13px;line-height:1.45;margin:4px 0 10px}
-.krow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.krow input{flex:1;min-width:0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
-.kq{display:flex;gap:6px;margin-bottom:10px}.x2{position:absolute;right:10px;top:6px;background:none;border:0;font-size:22px;color:var(--mut)}.dmsg{margin-top:6px;text-align:center}
-@media (prefers-reduced-motion:reduce){.flip-in,.front,.back{transition:none!important}}
-.authf{display:flex;flex-direction:column;gap:10px;margin-top:14px}.authf input{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:30;display:none}
-@media (max-width:1020px){.app{grid-template-columns:210px minmax(0,1fr)}.side{display:none}.inline-ad{display:block}}
-@media (max-width:720px){
-.app{grid-template-columns:1fr;padding:10px 10px 84px}
-.rail{display:none}
-.mhead{display:flex!important}
-.hero-steps{grid-template-columns:1fr}
-.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;z-index:10}
-.bnav button{background:none;border:0;font-weight:700;color:var(--mut);padding:6px 14px;border-radius:12px}
-.bnav button.on{color:var(--acc)}
-.tiers{grid-template-columns:1fr}
-}
-.mhead{display:none;justify-content:space-between;align-items:center;padding:0 4px 8px}
-.mhead button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tier .p{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:24px;font-weight:800;margin:4px 0}
+.tier small{display:block;color:var(--mut);font-size:12px;line-height:1.35}
+.form{display:flex;flex-direction:column;gap:10px}
+.preview img,.preview video{max-width:100%;max-height:200px;border-radius:12px;display:block;margin:4px auto 0}
+.policy{background:var(--bg);border-radius:12px;padding:12px;font-size:13px;color:var(--mut)}
+.policy label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.note{font-size:14px;color:var(--mut);margin-top:8px;text-align:center}
+.ov{position:fixed;inset:0;background:rgba(5,12,18,.6);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.modal{max-width:420px;width:100%;background:var(--card);border-radius:22px;padding:24px;position:relative}
+.x{position:absolute;right:14px;top:12px;background:none;border:0;font-size:26px;color:var(--mut)}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tab{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;font-weight:600}
+.tab.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;z-index:30;display:none;font-weight:600}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.steps,.tiers{grid-template-columns:1fr}.hero h1{font-size:26px}}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="rail">
-    <div class="logo">Askly Guard<span>AI Asset Protection</span></div>
-    <button class="nav on" data-view="home"><span>🛡️</span><span>Behavioral Feed</span></button>
-    <button class="nav" data-view="hot"><span>⚡</span><span>Priority Patterns</span></button>
-    <button class="nav" data-view="rank"><span>📊</span><span>Top Rules</span></button>
+<div class="wrap">
+  <header>
+    <div class="logo">Askly Guard<small>AI Retail Theft Prevention &amp; Behavioral Analytics</small></div>
+    <div class="hacts">
+      <button class="pill" id="themeBtn">Light / Dark</button>
+      <button class="btn" id="authBtn">Sign in</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Built for Non-Grocery Retail &bull; No Camera Replacement Required</div>
+    <h1>Protect Your Store Inventory From Shoplifting With Behavioral AI</h1>
+    <p>Connect your existing IP cameras to an intelligent behavioral filter that ignores everyday customer browsing and sends instant voice suspect descriptions straight to your earpiece.</p>
+    <div class="steps">
+      <div class="step"><b>1. Connect Existing Cameras</b><span>Link your current RTSP/NVR camera streams in minutes without buying new hardware.</span></div>
+      <div class="step"><b>2. Filter Real Theft Behavior</b><span>Detect concealment gestures, blind-spot loitering, and exit trajectories while ignoring minor noise.</span></div>
+      <div class="step"><b>3. Earpiece Voice Alert</b><span>Hear suspect clothing, zone, and reason in 2&ndash;3 seconds for immediate intervention.</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- Left Card: Custom System Build Payment (replaces donation checkout) -->
+    <section class="card">
+      <h2>1. Order Custom AI System Build</h2>
+      <p>Book bespoke camera-to-AI pipeline integration, zone calibration for your store layout, and earpiece voice alert routing (up to A$1,000 per build milestone).</p>
+      <div class="amt-row">
+        <span>A$</span>
+        <input id="build-amt" type="number" inputmode="decimal" min="1" max="1000" step="1" value="500" aria-label="Build amount in AUD">
+      </div>
+      <div class="qbtns">
+        <button class="pill" type="button" data-amt="100">A$100 Deposit</button>
+        <button class="pill" type="button" data-amt="500">A$500 Standard</button>
+        <button class="pill" type="button" data-amt="1000">A$1,000 Full Setup</button>
+      </div>
+      <button class="btn" id="build-pay" style="width:100%;padding:12px">Pay for Custom Build via Stripe</button>
+      <div class="note" id="build-msg" role="status"></div>
+    </section>
+
+    <!-- Right Card: Behavioral Pattern Updates & Support (replaces ad packages) -->
+    <section class="card">
+      <h2>2. Behavioral Pattern Updates &amp; Support</h2>
+      <p>Keep your AI detection rules updated against evolving shoplifting tactics. Upload a sample camera frame or short clip of your high-value zone for calibration.</p>
+
+      <div class="tiers" id="plan-tiers">
+        <div class="tier" data-tier="t1" data-price="19">
+          <b>Core Watch</b>
+          <div class="p">A$19</div>
+          <small>per week &bull; Standard concealment &amp; after-hours perimeter rules</small>
+        </div>
+        <div class="tier best" data-tier="t2" data-price="49">
+          <b>Retail Pro</b>
+          <div class="p">A$49</div>
+          <small>per week &bull; Weekly theft-pattern updates + false-alarm tuning</small>
+        </div>
+        <div class="tier" data-tier="t3" data-price="99">
+          <b>Priority Guard</b>
+          <div class="p">A$99</div>
+          <small>per week &bull; Custom multi-camera rules + priority voice alert tuning</small>
+        </div>
+      </div>
+
+      <div class="form">
+        <input class="field" id="plan-title" type="text" maxlength="90" placeholder="Store name &amp; target zone (e.g. Jewelry Counter #2)">
+        <input class="field" id="plan-link" type="url" placeholder="Store website or camera stream reference (optional)">
+
+        <label class="pill" style="text-align:center;cursor:pointer;padding:11px">
+          <span>&#128206; Upload Sample Zone Frame or Clip (JPG, PNG, MP4; max 15s / 15MB)</span>
+          <input id="plan-file" type="file" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.mp4,.webm,.mov" hidden>
+        </label>
+        <div class="preview" id="plan-prev"></div>
+
+        <div class="policy">
+          <label>
+            <input id="plan-agree" type="checkbox" style="margin-top:3px;accent-color:var(--acc)">
+            <span><b>Camera &amp; Privacy Compliance:</b> I confirm I am authorized to submit footage from these premises and comply with local commercial surveillance signage laws.</span>
+          </label>
+        </div>
+
+        <button class="btn btn-warm" id="plan-pay" disabled style="width:100%;padding:12px">Pay A$49 with Google Pay / Card</button>
+        <div class="note" id="plan-msg" role="status"></div>
