@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,16 +28,6 @@ button{cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.warn{background:var(--warm);color:#1b1503}
 .pill{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
- <div class="tier best" id="trial-card" style="margin:14px 0;border:2px solid var(--warm);background:var(--warm-bg)">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-    <div>
-      <b data-t="trial_name">24-Hour Live Trial (1 Camera)</b>
-      <div class="p" style="color:var(--ink)">A$3</div>
-      <small class="meta" data-t="trial_desc">Download our camera scanner, connect 1 camera & see live voice + video alerts.</small>
-    </div>
-    <button class="btn warn" id="btn-trial-pay" type="button" data-t="trial_btn">Try for A$3</button>
-  </div>
-</div> 
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
 .tier{border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}
 .tier.best{border:2px solid var(--acc);background:var(--bg)}
@@ -80,6 +71,17 @@ button{cursor:pointer}
       <div class="card">
         <h1 style="font-size:32px;line-height:1.15" data-t="hero_title"></h1>
         <p class="meta" style="margin-top:8px" data-t="hero_sub"></p>
+
+        <div class="tier best" id="trial-card" style="margin:14px 0;border:2px solid var(--warm);background:var(--warm-bg)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <b data-t="trial_name">24-Hour Live Trial (1 Camera)</b>
+              <div class="p" style="color:var(--ink)">A$3</div>
+              <small class="meta" data-t="trial_desc">Download our camera scanner, connect 1 camera &amp; see live voice + video alerts.</small>
+            </div>
+            <button class="btn warn" id="btn-trial-pay" type="button" data-t="trial_btn">Try for A$3</button>
+          </div>
+        </div>
 
         <div class="tiers" id="sec-tiers">
           <div class="tier" data-tier="s1" data-cams="4" data-price="89">
@@ -197,6 +199,9 @@ var I18N = {
     theme: "Light / Dark",
     hero_title: "IT Guard: AI Theft Prevention for Your Store",
     hero_sub: "Self-install one config file into your existing CCTV system (RTSP / Hikvision / Dahua / ONVIF). AI detects theft patterns in real time and sends instant voice alerts with video confirmation clips.",
+    trial_name: "24-Hour Live Trial (1 Camera)",
+    trial_desc: "Download our camera scanner, connect 1 camera & see live voice + video alerts.",
+    trial_btn: "Try for A$3",
     t1_name: "Starter", t1_desc: "per month · up to 4 cameras",
     t2_name: "Business", t2_desc: "per month · up to 12 cameras",
     t3_name: "Multi-Site", t3_desc: "per month · up to 32 cameras",
@@ -246,6 +251,9 @@ var I18N = {
     theme: "Светлая / тёмная",
     hero_title: "IT Guard: ИИ-защита магазина от краж",
     hero_sub: "Самостоятельная установка одного файла в вашу систему видеонаблюдения (RTSP / Hikvision / Dahua / ONVIF). ИИ отслеживает паттерны хищений в реальном времени и мгновенно отправляет голосовое и видеоподтверждение.",
+    trial_name: "Пробный запуск на 24 часа (1 камера)",
+    trial_desc: "Скачайте сканер камер, подключите 1 камеру и проверьте голосовые + видеооповещения.",
+    trial_btn: "Тест за A$3",
     t1_name: "Старт", t1_desc: "в месяц · до 4 камер",
     t2_name: "Бизнес", t2_desc: "в месяц · до 12 камер",
     t3_name: "Сеть", t3_desc: "в месяц · до 32 камер",
@@ -436,6 +444,7 @@ document.querySelectorAll("#sec-tiers .tier").forEach(function(el){
     $("#o-pay").textContent = T("pay_btn").replace("{p}", SEL.price);
   });
 });
+
 $("#btn-trial-pay").addEventListener("click", async function(){
   if(!need()) return;
   var store = $("#o-store").value.trim() || "Trial Store";
@@ -457,7 +466,7 @@ $("#btn-trial-pay").addEventListener("click", async function(){
     location.href = fn.data.url;
   } catch(err){ msg.textContent = err.message; btn.disabled = false; }
 });
-  
+
 $("#o-pay").addEventListener("click", async function(){
   if(!need()) return;
   var store = $("#o-store").value.trim();
@@ -596,3 +605,4 @@ if(location.search.indexOf("paid=1") > -1){
 </script>
 </body>
 </html>
+```[cite: 2]
