@@ -27,6 +27,16 @@ button{cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.warn{background:var(--warm);color:#1b1503}
 .pill{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+ <div class="tier best" id="trial-card" style="margin:14px 0;border:2px solid var(--warm);background:var(--warm-bg)">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div>
+      <b data-t="trial_name">24-Hour Live Trial (1 Camera)</b>
+      <div class="p" style="color:var(--ink)">A$3</div>
+      <small class="meta" data-t="trial_desc">Download our camera scanner, connect 1 camera & see live voice + video alerts.</small>
+    </div>
+    <button class="btn warn" id="btn-trial-pay" type="button" data-t="trial_btn">Try for A$3</button>
+  </div>
+</div> 
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
 .tier{border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}
 .tier.best{border:2px solid var(--acc);background:var(--bg)}
@@ -426,7 +436,28 @@ document.querySelectorAll("#sec-tiers .tier").forEach(function(el){
     $("#o-pay").textContent = T("pay_btn").replace("{p}", SEL.price);
   });
 });
-
+$("#btn-trial-pay").addEventListener("click", async function(){
+  if(!need()) return;
+  var store = $("#o-store").value.trim() || "Trial Store";
+  var btn = $("#btn-trial-pay"), msg = $("#o-msg");
+  btn.disabled = true; msg.textContent = LANG === "ru" ? "Создаём триал за A$3..." : "Creating A$3 trial...";
+  try {
+    var expires = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+    var ins = await sb.from("store_orders").insert({
+      user_id: U.id, store_name: store, tier: "trial",
+      cameras_count: 1, nvr_type: $("#o-nvr").value,
+      amount_aud: 3, is_trial: true, expires_at: expires, status: "pending"
+    }).select().single();
+    if(ins.error) throw ins.error;
+    var fn = await sb.functions.invoke("create-security-checkout", {
+      body: { kind: "security", order_id: ins.data.id, amount_aud: 3, store_name: store, is_trial: true,
+              return_url: location.href.split("#")[0].split("?")[0] + "?paid=1&trial=1&order_id=" + ins.data.id }
+    });
+    if(fn.error || !fn.data || !fn.data.url) throw new Error("Stripe checkout function error");
+    location.href = fn.data.url;
+  } catch(err){ msg.textContent = err.message; btn.disabled = false; }
+});
+  
 $("#o-pay").addEventListener("click", async function(){
   if(!need()) return;
   var store = $("#o-store").value.trim();
