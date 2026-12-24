@@ -163,6 +163,33 @@ button{cursor:pointer}
     <button class="btn google" id="btn-google" type="button">
       <span>🌐</span> <span>Войти через Google</span>
     </button>
+    document.addEventListener("click", async function (e) {
+  var btn = e.target.closest("#btn-google-oneclick");
+  if (!btn) return;
+
+  var msg = document.getElementById("amsg");
+  if (!sb || typeof SB_KEY === "string" && SB_KEY.indexOf("PASTE_") === 0) {
+    if (msg) msg.textContent = "Сначала укажите рабочий ключ Supabase (SB_KEY).";
+    return;
+  }
+
+  btn.disabled = true;
+  if (msg) msg.textContent = "Переходим в Google...";
+
+  var redirectTo = location.origin + location.pathname;
+  var res = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: redirectTo,
+      queryParams: { prompt: "select_account" }
+    }
+  });
+
+  if (res.error) {
+    if (msg) msg.textContent = res.error.message;
+    btn.disabled = false;
+  }
+});
     <div class="chips">
       <button class="chip on" id="tsi" type="button">Войти</button>
       <button class="chip" id="tsu" type="button">Создать аккаунт</button>
