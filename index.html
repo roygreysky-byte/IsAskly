@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Askly Guard — ИИ-защита магазина от краж</title>
+<title>IT Guard — ИИ-защита магазина от краж</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,7 +26,8 @@ button{cursor:pointer}
 .btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:10px 20px;font-weight:700}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.warn{background:var(--warm);color:#1b1503}
-.btn.bad{background:var(--bad);color:#fff}
+.btn.google{background:var(--card);color:var(--ink);border:1px solid var(--line);width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.btn.google:hover{border-color:var(--acc)}
 .pill{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
 .tier{border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}
@@ -38,7 +39,8 @@ button{cursor:pointer}
 .badge.pending{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
 .badge.wait{background:var(--warm-bg);color:#8a5d00;border:1px solid var(--warm)}
 .badge.active{background:#dff6f1;color:#066153;border:1px solid var(--acc)}
-.alert-item{border-left:4px solid var(--bad);background:var(--bad-bg);padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:14px}
+.alert-item{border-left:4px solid var(--bad);background:var(--bad-bg);padding:12px;border-radius:10px;margin-bottom:10px;font-size:14px}
+.alert-video{width:100%;max-height:260px;border-radius:10px;margin-top:8px;background:#000}
 .meta{color:var(--mut);font-size:14px}
 .ov{position:fixed;inset:0;background:rgba(5,12,18,.6);z-index:20;display:none;overflow-y:auto;padding:16px}
 .ov.on{display:block}
@@ -54,7 +56,7 @@ button{cursor:pointer}
 <body>
 <div class="app">
   <aside class="rail">
-    <div class="logo">Askly Guard</div>
+    <div class="logo">IT Guard</div>
     <button class="nav on" data-view="shop">🛡️ Подключить защиту</button>
     <button class="nav" data-view="dash">📡 Мой магазин</button>
     <button class="nav" data-act="auth">👤 <span id="authlbl">Войти</span></button>
@@ -62,21 +64,20 @@ button{cursor:pointer}
   </aside>
 
   <main>
-    <!-- Вкладка 1: Витрина и заказ -->
     <section id="view-shop">
       <div class="card">
-        <h1 style="font-size:32px;line-height:1.15">ИИ-защита вашего магазина от краж</h1>
-        <p class="meta" style="margin-top:8px">Простая самостоятельная установка одного файла в вашу систему видеонаблюдения (RTSP / Hikvision / Dahua / ONVIF). ИИ-провайдер отслеживает паттерны хищений в реальном времени и сразу присылает <b>голосовое оповещение</b>.</p>
+        <h1 style="font-size:32px;line-height:1.15">IT Guard: ИИ-защита магазина от краж</h1>
+        <p class="meta" style="margin-top:8px">Самостоятельная установка одного файла в вашу систему видеонаблюдения (RTSP / Hikvision / Dahua / ONVIF). ИИ отслеживает паттерны хищений в реальном времени и мгновенно отправляет <b>голосовое и видеоподтверждение</b> (короткий клип момента кражи).</p>
 
         <div class="tiers" id="sec-tiers">
-          <div class="tier" data-tier="s1" data-cams="4" data-price="49">
-            <b>Старт</b><div class="p">A$49</div><small class="meta">в месяц · до 4 камер</small>
+          <div class="tier" data-tier="s1" data-cams="4" data-price="89">
+            <b>Старт</b><div class="p">A$89</div><small class="meta">в месяц · до 4 камер</small>
           </div>
-          <div class="tier best" data-tier="s2" data-cams="12" data-price="99">
-            <b>Бизнес</b><div class="p">A$99</div><small class="meta">в месяц · до 12 камер</small>
+          <div class="tier best" data-tier="s2" data-cams="12" data-price="189">
+            <b>Бизнес</b><div class="p">A$189</div><small class="meta">в месяц · до 12 камер</small>
           </div>
-          <div class="tier" data-tier="s3" data-cams="32" data-price="199">
-            <b>Сеть</b><div class="p">A$199</div><small class="meta">в месяц · до 32 камер</small>
+          <div class="tier" data-tier="s3" data-cams="32" data-price="399">
+            <b>Сеть</b><div class="p">A$399</div><small class="meta">в месяц · до 32 камер</small>
           </div>
         </div>
 
@@ -89,23 +90,21 @@ button{cursor:pointer}
             <option value="onvif">ONVIF-совместимая система</option>
           </select>
           <input id="o-cams" type="number" min="1" max="64" value="12" placeholder="Количество камер">
-          <button class="btn" id="o-pay">Оплатить A$99 через Stripe (Google Pay / Card)</button>
+          <button class="btn" id="o-pay">Оплатить A$189 через Stripe (Google Pay / Card)</button>
           <p class="meta" id="o-msg" style="margin:0;text-align:center"></p>
         </div>
       </div>
 
       <div class="card">
-        <h3>Как проходит запуск</h3>
-        <ol class="meta" style="padding-left:20px;margin:8px 0 0">
-          <li>Вы оформляете и оплачиваете заказ через Stripe.</li>
-          <li>Администратор получает мгновенное оповещение и активирует лицензию ИИ-провайдера.</li>
-          <li>Ваш кабинет <b>автоматически</b> переходит в рабочий режим и вы получаете уведомление о готовности.</li>
-          <li>Вы скачиваете файл установки, загружаете его в свою систему видеоконтроля и включаете голосовые оповещения.</li>
-        </ol>
+        <h3>Что вы получаете</h3>
+        <ul class="meta" style="padding-left:20px;margin:8px 0 0">
+          <li><b>Мгновенное голосовое оповещение</b> — система сразу проговаривает, на какой камере и что произошло.</li>
+          <li><b>Видеоподтверждение</b> — к каждой тревоге автоматически прикрепляется короткий видеоклип момента инцидента (10–15 секунд) для проверки и передачи охране или полиции.</li>
+          <li><b>Простая установка</b> — скачайте файл конфигурации в личном кабинете и загрузите его в вашу систему видеоконтроля.</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Вкладка 2: Личный кабинет -->
     <section id="view-dash" style="display:none">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -117,13 +116,13 @@ button{cursor:pointer}
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h3>🔊 Голосовые оповещения (ИИ-детектор)</h3>
+          <h3>🔊 Голосовые оповещения и 🎥 видеоподтверждение</h3>
           <label class="meta" style="display:flex;align-items:center;gap:6px;cursor:pointer">
             <input type="checkbox" id="voice-on" checked> Озвучивать события
           </label>
         </div>
-        <p class="meta" style="margin:6px 0 12px">После активации системы сюда в реальном времени приходят события от ИИ-провайдера с озвучкой.</p>
-        <button class="btn warn" id="btn-test-voice">▶ Проверить голосовое оповещение</button>
+        <p class="meta" style="margin:6px 0 12px">После активации системы сюда в реальном времени приходят события от ИИ с голосовым оповещением и видеофрагментом инцидента.</p>
+        <button class="btn warn" id="btn-test-voice">▶ Проверить голосовое и видеоподтверждение</button>
         <div id="alerts-feed" style="margin-top:14px"></div>
       </div>
     </section>
@@ -138,11 +137,19 @@ button{cursor:pointer}
   </aside>
 </div>
 
-<!-- Модальное окно входа/регистрации (из вашего исходника) -->
+<!-- Скрытая админ-панель (?admin=1 или Ctrl+Shift+A) -->
+<div id="admin-guard-bar" style="display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#121f2a;color:#e8f0f5;border:1px solid #2fc4ad;border-radius:14px;padding:12px;max-width:340px">
+  <div style="font-weight:700;margin-bottom:8px">IT Guard Admin: активация ИИ</div>
+  <input id="adm-order-id" type="number" placeholder="ID заказа (store_orders.id)" style="width:100%;margin-bottom:6px;padding:6px 8px;border-radius:8px;border:1px solid #22333f;background:#0b141c;color:#fff">
+  <input id="adm-api-key" type="text" placeholder="Ключ конвейера (YOLO/VLM)" style="width:100%;margin-bottom:8px;padding:6px 8px;border-radius:8px;border:1px solid #22333f;background:#0b141c;color:#fff">
+  <button id="adm-activate-btn" style="width:100%;background:#2fc4ad;color:#04211c;border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer">Активировать заказ</button>
+</div>
+
+<!-- Модальное окно входа/регистрации -->
 <div class="ov" id="ova" role="dialog" aria-modal="true">
   <div class="modal">
     <button class="x" id="closea">×</button>
-    <h2>Вход в Askly Guard</h2>
+    <h2>Вход в IT Guard</h2>
     <p class="meta">Войдите, чтобы оплатить защиту и получить файл установки.</p>
     <button class="btn google" id="btn-google-oneclick" type="button">
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -153,43 +160,19 @@ button{cursor:pointer}
   </svg>
   <span>Продолжить с Google</span>
 </button>
-    document.addEventListener("click", async function (e) {
-  var btn = e.target.closest("#btn-google-oneclick");
-  if (!btn) return;
-
-  var msg = document.getElementById("amsg");
-  if (!sb || typeof SB_KEY === "string" && SB_KEY.indexOf("PASTE_") === 0) {
-    if (msg) msg.textContent = "Сначала укажите рабочий ключ Supabase (SB_KEY).";
-    return;
-  }
-
-  btn.disabled = true;
-  if (msg) msg.textContent = "Переходим в Google...";
-
-  var redirectTo = location.origin + location.pathname;
-  var res = await sb.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: redirectTo,
-      queryParams: { prompt: "select_account" }
-    }
-  });
-
-  if (res.error) {
-    if (msg) msg.textContent = res.error.message;
-    btn.disabled = false;
-  }
-});
+    <button class="btn google" id="btn-google" type="button">
+      <span>🌐</span> <span>Войти через Google</span>
+    </button>
     <div class="chips">
-      <button class="chip on" id="tsi">Войти</button>
-      <button class="chip" id="tsu">Создать аккаунт</button>
+      <button class="chip on" id="tsi" type="button">Войти</button>
+      <button class="chip" id="tsu" type="button">Создать аккаунт</button>
     </div>
     <div class="authf">
-      <input id="aname" type="text" placeholder="Ваше имя" style="display:none">
-      <input id="aemail" type="email" placeholder="Email">
-      <input id="apass" type="password" placeholder="Пароль (от 6 символов)">
-      <button class="btn" id="asend">Войти</button>
-      <p class="meta" id="amsg"></p>
+      <input id="aname" type="text" placeholder="Ваше имя" style="display:none" autocomplete="name">
+      <input id="aemail" type="email" placeholder="Email (например, name@gmail.com)" autocomplete="email">
+      <input id="apass" type="password" placeholder="Пароль (от 6 символов)" minlength="6" autocomplete="current-password">
+      <button class="btn" id="asend" type="button">Войти</button>
+      <p class="meta" id="amsg" role="status"></p>
     </div>
   </div>
 </div>
@@ -198,20 +181,20 @@ button{cursor:pointer}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
 <script>
-// === ВАШИ НАСТРОЙКИ SUPABASE (сохранены из исходного index (2).html) ===
+// === НАСТРОЙКИ SUPABASE (вставьте ваш реальный sb_publishable_ ключ вместо заглушки) ===
 var SB_URL = "https://gopcchsciorycvhkphho.supabase.co";
 var SB_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 var sb = null, U = null, AM = "in";
 try { sb = supabase.createClient(SB_URL, SB_KEY); } catch(e) {}
 
-var SEL = { tier: "s2", price: 99, cams: 12 };
+var SEL = { tier: "s2", price: 189, cams: 12 };
 var ORDERS = [];
 
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-function toast(m){ var e=$("#toast"); e.textContent=m; e.style.display="block"; setTimeout(function(){ e.style.display="none"; }, 3200); }
+function toast(m){ var e=$("#toast"); e.textContent=m; e.style.display="block"; setTimeout(function(){ e.style.display="none"; }, 3500); }
 
-// === ГОЛОСОВОЕ ОПОВЕЩЕНИЕ ===
+// === ГОЛОСОВОЕ + ВИДЕОПОДТВЕРЖДЕНИЕ ===
 function speakAlert(text){
   if(!$("#voice-on").checked) return;
   try {
@@ -225,30 +208,34 @@ function speakAlert(text){
   } catch(e){}
 }
 
-function pushAlertToUI(cam, desc){
+function pushAlertToUI(cam, desc, clipUrl){
   var box = $("#alerts-feed");
   var el = document.createElement("div");
   el.className = "alert-item";
-  el.innerHTML = "<b>" + esc(cam) + "</b> · " + new Date().toLocaleTimeString() + "<br>" + esc(desc);
+  var videoHtml = clipUrl
+    ? '<video class="alert-video" src="' + esc(clipUrl) + '" controls playsinline muted preload="metadata"></video>'
+    : '<div class="meta" style="margin-top:6px">🎥 Видеоподтверждение: клип будет автоматически прикреплён от ИИ-камеры при реальной сработке.</div>';
+  el.innerHTML = "<b>" + esc(cam) + "</b> · " + new Date().toLocaleTimeString() + "<br>" + esc(desc) + videoHtml;
   box.prepend(el);
   speakAlert("Внимание! " + cam + ". " + desc);
 }
 
 $("#btn-test-voice").addEventListener("click", function(){
-  pushAlertToUI("Камера 2 (Косметика)", "Похититель в синей куртке взял товар и положил в правый карман.");
+  pushAlertToUI("Камера 2 (Косметика)", "Похититель в синей куртке взял товар и положил в правый карман.", "");
 });
 
 // === ГЕНЕРАЦИЯ ФАЙЛА САМОСТОЯТЕЛЬНОЙ УСТАНОВКИ ===
 function downloadInstaller(order){
   var cfg = {
-    product: "Askly Guard AI Anti-Theft",
+    product: "IT Guard AI Anti-Theft",
     order_id: order.id,
     store_name: order.store_name,
     nvr_type: order.nvr_type,
     cameras_count: order.cameras_count,
-    ai_provider: "veesion_compatible_edge_agent",
+    ai_provider: "custom_yolo_vlm_pipeline",
     provider_api_key: order.provider_api_key || "SET_BY_ADMIN",
     voice_alerts: { enabled: true, language: "ru-RU", endpoint: SB_URL + "/rest/v1/theft_alerts" },
+    video_confirmation: { enabled: true, clip_seconds: 12, field: "clip_url" },
     rtsp_streams: Array.from({length: order.cameras_count}, function(_, i){
       return { camera: "Камера " + (i+1), url: "rtsp://USER:PASS@192.168.1." + (100+i) + ":554/stream1" };
     })
@@ -256,13 +243,13 @@ function downloadInstaller(order){
   var blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "storeguard-order-" + order.id + "-config.json";
+  a.download = "itguard-order-" + order.id + "-config.json";
   a.click();
   URL.revokeObjectURL(a.href);
-  toast("Файл установки скачан! Загрузите его в вашу систему видеоконтроля.");
+  toast("Файл установки IT Guard скачан!");
 }
 
-// === АВТОРИЗАЦИЯ SUPABASE ===
+// === АВТОРИЗАЦИЯ SUPABASE + GOOGLE ===
 function authUI(){
   $("#authlbl").textContent = U ? ((U.user_metadata&&U.user_metadata.name)||U.email) + " (Выйти)" : "Войти";
   $("#side-status").textContent = U ? "Вы вошли как " + U.email : "Войдите в аккаунт, чтобы оформить заказ или управлять камерами.";
@@ -274,15 +261,50 @@ function setMode(m){
   $("#tsu").classList.toggle("on", m==="up");
   $("#aname").style.display = m==="up" ? "" : "none";
   $("#asend").textContent = m==="up" ? "Создать аккаунт" : "Войти";
+  $("#apass").autocomplete = m==="up" ? "new-password" : "current-password";
+  $("#amsg").textContent = "";
+}
+async function doGoogleAuth(){
+  if(!sb || SB_KEY.indexOf("PASTE_") === 0){
+    $("#amsg").textContent = "Ошибка: в коде не указан рабочий SB_KEY из Supabase.";
+    return;
+  }
+  var r = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: location.href.split("#")[0].split("?")[0] }
+  });
+  if(r.error) $("#amsg").textContent = r.error.message;
 }
 async function doAuth(){
-  var em = $("#aemail").value.trim().toLowerCase(), pw = $("#apass").value, nm = $("#aname").value.trim();
-  if(!sb){ $("#amsg").textContent = "Ошибка подключения к Supabase"; return; }
+  var em = $("#aemail").value.replace(/[\s\u200B-\u200D\u2060\uFEFF\u00A0]/g, "").toLowerCase();
+  var pw = $("#apass").value;
+  var nm = $("#aname").value.trim();
+  var msg = $("#amsg");
+  msg.textContent = "";
+
+  if(!sb || SB_KEY.indexOf("PASTE_") === 0){
+    msg.textContent = "Вставьте ваш Supabase Publishable Key в SB_KEY (иначе сервер отвечает Invalid API key).";
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){
+    msg.textContent = "Введите корректный email (например, name@gmail.com).";
+    return;
+  }
+  if(pw.length < 6){
+    msg.textContent = "Пароль должен быть не короче 6 символов.";
+    return;
+  }
+
   var r = AM==="up"
-    ? await sb.auth.signUp({ email: em, password: pw, options: { data: { name: nm || "Client" } } })
+    ? await sb.auth.signUp({
+        email: em,
+        password: pw,
+        options: { data: { name: nm || "Client" }, emailRedirectTo: location.href.split("#")[0].split("?")[0] }
+      })
     : await sb.auth.signInWithPassword({ email: em, password: pw });
-  if(r.error){ $("#amsg").textContent = r.error.message; return; }
-  if(AM==="up" && !r.data.session){ $("#amsg").textContent = "Аккаунт создан. Подтвердите почту и войдите."; return; }
+
+  if(r.error){ msg.textContent = r.error.message; return; }
+  if(AM==="up" && !r.data.session){ msg.textContent = "Аккаунт создан. Откройте письмо для подтверждения, затем войдите."; return; }
   $("#ova").classList.remove("on");
 }
 
@@ -319,7 +341,13 @@ $("#o-pay").addEventListener("click", async function(){
 
     msg.textContent = "Переход к оплате Stripe...";
     var fn = await sb.functions.invoke("create-security-checkout", {
-      body: { order_id: ins.data.id, return_url: location.href.split("#")[0].split("?")[0] }
+      body: {
+        kind: "security",
+        order_id: ins.data.id,
+        amount_aud: SEL.price,
+        store_name: store,
+        return_url: location.href.split("#")[0].split("?")[0] + "?paid=1&order_id=" + ins.data.id
+      }
     });
     if(fn.error || !fn.data || !fn.data.url) throw new Error("Edge Function create-security-checkout не подключена. Свяжитесь: ROYGREYSKY@GMAIL.COM");
     location.href = fn.data.url;
@@ -329,7 +357,7 @@ $("#o-pay").addEventListener("click", async function(){
   }
 });
 
-// === ЗАГРУЗКА ЗАКАЗОВ И REALTIME ===
+// === ЗАКАЗЫ И REALTIME ===
 function renderOrders(){
   var box = $("#orders-list");
   if(!U){ box.innerHTML = '<p class="meta">Войдите в аккаунт, чтобы увидеть ваши заказы.</p>'; return; }
@@ -355,21 +383,43 @@ async function loadOrders(){
 
 function subscribeRealtime(){
   if(!sb || !U) return;
-  sb.channel("store_guard_" + U.id)
+  sb.channel("it_guard_" + U.id)
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "store_orders", filter: "user_id=eq." + U.id }, function(payload){
       loadOrders();
       if(payload.new.status === "active"){
-        toast("🎉 Ваша система защиты готова к работе! Можно скачать файл установки.");
+        toast("🎉 Ваша система IT Guard готова к работе!");
         speakAlert("Ваша система защиты магазина готова к работе.");
       }
     })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "theft_alerts", filter: "user_id=eq." + U.id }, function(payload){
-      pushAlertToUI(payload.new.camera_name, payload.new.description);
+      pushAlertToUI(payload.new.camera_name, payload.new.description, payload.new.clip_url || "");
     })
     .subscribe();
 }
 
-// === НАВИГАЦИЯ И СОБЫТИЯ ===
+// === СКРЫТАЯ АДМИН-КНОПКА ===
+function toggleAdminBar(){
+  var bar = $("#admin-guard-bar");
+  bar.style.display = bar.style.display === "none" ? "block" : "none";
+}
+if(location.search.indexOf("admin=1") > -1) toggleAdminBar();
+document.addEventListener("keydown", function(e){
+  if(e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")){ e.preventDefault(); toggleAdminBar(); }
+});
+$("#adm-activate-btn").addEventListener("click", async function(){
+  var id = Number($("#adm-order-id").value);
+  var key = $("#adm-api-key").value.trim();
+  if(!id || !sb) return;
+  var res = await sb.from("store_orders").update({
+    status: "active",
+    provider_api_key: key || null,
+    activated_at: new Date().toISOString()
+  }).eq("id", id).select().single();
+  if(res.error){ toast("Ошибка активации: " + res.error.message); return; }
+  toast("Заказ #" + id + " переведён в active.");
+});
+
+// === НАВИГАЦИЯ ===
 document.addEventListener("click", function(e){
   var b = e.target.closest("button"); if(!b) return;
   if(b.dataset.view){
@@ -384,6 +434,7 @@ document.addEventListener("click", function(e){
   else if(b.id==="tsi") setMode("in");
   else if(b.id==="tsu") setMode("up");
   else if(b.id==="asend") doAuth();
+  else if(b.id==="btn-google") doGoogleAuth();
   else if(b.id==="btn-refresh") loadOrders();
   else if(b.id==="theme"){
     var cur = document.documentElement.getAttribute("data-theme");
@@ -399,7 +450,7 @@ if(sb){
   });
 }
 if(location.search.indexOf("paid=1") > -1){
-  toast("Оплата получена! Администратор оповещён и подключает ИИ-провайдера.");
+  toast("Оплата получена! Администратор оповещён и подключает ИИ.");
   history.replaceState(null, "", location.pathname);
 }
 </script>
