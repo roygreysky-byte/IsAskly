@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,11 +11,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141c;--card:#121f2a;--ink:#e8f0f5;--mut:#92a4b3;--line:#22333f;--acc:#2fc4ad;--acc-ink:#04211c;--warm:#f5b83d;--warm-bg:#2a2210;--bad:#ff5d6c;--bad-bg:#2e1518}}
 :root[data-theme="dark"]{--bg:#0b141c;--card:#121f2a;--ink:#e8f0f5;--mut:#92a4b3;--line:#22333f;--acc:#2fc4ad;--acc-ink:#04211c;--warm:#f5b83d;--warm-bg:#2a2210;--bad:#ff5d6c;--bad-bg:#2e1518}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:20px;padding:16px}
+.app{max-width:1180px;width:100%;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:20px;padding:16px;flex:1}
 .rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:6px}
 .logo{font-size:26px;font-weight:800;color:var(--acc);padding:4px 12px 12px;letter-spacing:-.02em}
 .nav{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:16px;text-align:left}
@@ -27,11 +26,18 @@ button{cursor:pointer}
 .btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:10px 20px;font-weight:700}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.warn{background:var(--warm);color:#1b1503}
+.btn.google{background:var(--card);color:var(--ink);border:1px solid var(--line);width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.btn.google:hover{border-color:var(--acc)}
 .pill{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.tier{border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}
+.tier{border:1px solid var(--line);border-radius:16px;padding:14px;transition:.15s}
 .tier.best{border:2px solid var(--acc);background:var(--bg)}
 .tier .p{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;font-weight:800;margin:4px 0}
+.slider-box{border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;background:var(--bg)}
+.slider-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.slider-price{font-family:"Bricolage Grotesque",sans-serif;font-size:36px;font-weight:800;line-height:1;color:var(--acc)}
+.cam-range{width:100%;accent-color:var(--acc);height:8px;cursor:pointer}
+.range-ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.save-pill{display:inline-block;background:#dff6f1;color:#066153;border:1px solid var(--acc);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px}
 .authf{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .authf input,.authf select{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}
@@ -48,8 +54,9 @@ button{cursor:pointer}
 .chips{display:flex;gap:8px;margin:10px 0}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:500}
 .chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.site-footer{max-width:1180px;width:100%;margin:0 auto;padding:18px 16px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:30;display:none}
-@media (max-width:960px){.app{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}}
+@media (max-width:960px){.app{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -61,7 +68,7 @@ button{cursor:pointer}
     <button class="nav" data-act="auth">👤 <span id="authlbl"></span></button>
     <select id="lang-sel" aria-label="Language">
       <option value="en">English (AU)</option>
-      <option value="ru">Русский</option>
+      <option value="zh">简体中文</option>
     </select>
     <button class="theme" id="theme" data-t="theme"></button>
   </aside>
@@ -72,27 +79,45 @@ button{cursor:pointer}
         <h1 style="font-size:32px;line-height:1.15" data-t="hero_title"></h1>
         <p class="meta" style="margin-top:8px" data-t="hero_sub"></p>
 
+        <!-- Trial A$3 -->
         <div class="tier best" id="trial-card" style="margin:14px 0;border:2px solid var(--warm);background:var(--warm-bg)">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
             <div>
-              <b data-t="trial_name">24-Hour Live Trial (1 Camera)</b>
+              <b data-t="trial_name"></b>
               <div class="p" style="color:var(--ink)">A$3</div>
-              <small class="meta" data-t="trial_desc">Download our camera scanner, connect 1 camera &amp; see live voice + video alerts.</small>
+              <small class="meta" data-t="trial_desc"></small>
             </div>
-            <button class="btn warn" id="btn-trial-pay" type="button" data-t="trial_btn">Try for A$3</button>
+            <button class="btn warn" id="btn-trial-pay" type="button" data-t="trial_btn"></button>
           </div>
         </div>
 
-        <div class="tiers" id="sec-tiers">
-          <div class="tier" data-tier="s1" data-cams="4" data-price="89">
-            <b data-t="t1_name"></b><div class="p">A$89</div><small class="meta" data-t="t1_desc"></small>
+        <!-- Volume Slider Pricing: 2 to 32 cameras (32 = A$399) -->
+        <div class="slider-box">
+          <div class="slider-head">
+            <div>
+              <div class="meta" data-t="slider_label"></div>
+              <div style="font-size:24px;font-weight:800">
+                <span id="cam-count-lbl">12</span> <span data-t="cams_unit"></span>
+              </div>
+              <div class="meta">
+                <span id="per-cam-lbl"></span>
+                <span class="save-pill" id="save-lbl"></span>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="slider-price" id="total-price-lbl">A$195</div>
+              <div class="meta" data-t="per_month"></div>
+            </div>
           </div>
-          <div class="tier best" data-tier="s2" data-cams="12" data-price="189">
-            <b data-t="t2_name"></b><div class="p">A$189</div><small class="meta" data-t="t2_desc"></small>
+          <input class="cam-range" id="cam-slider" type="range" min="2" max="32" step="1" value="12">
+          <div class="range-ticks">
+            <span>2</span>
+            <span>8</span>
+            <span>16</span>
+            <span>24</span>
+            <span>32 (A$399)</span>
           </div>
-          <div class="tier" data-tier="s3" data-cams="32" data-price="399">
-            <b data-t="t3_name"></b><div class="p">A$399</div><small class="meta" data-t="t3_desc"></small>
-          </div>
+          <div class="meta" style="margin-top:10px" data-t="volume_hint"></div>
         </div>
 
         <div class="authf">
@@ -103,7 +128,6 @@ button{cursor:pointer}
             <option value="dahua">Dahua NVR / XVR</option>
             <option value="onvif">ONVIF-Compatible System</option>
           </select>
-          <input id="o-cams" type="number" min="1" max="64" value="12" data-ph="cams_ph">
           <button class="btn" id="o-pay"></button>
           <p class="meta" id="o-msg" style="margin:0;text-align:center"></p>
         </div>
@@ -146,10 +170,14 @@ button{cursor:pointer}
     <div class="card">
       <h3 data-t="conn_status"></h3>
       <p class="meta" id="side-status"></p>
-      <p class="meta" style="margin-top:10px"><span data-t="support"></span> <a href="mailto:ROYGREYSKY@GMAIL.COM" style="color:var(--acc);font-weight:700">ROYGREYSKY@GMAIL.COM</a></p>
     </div>
   </aside>
 </div>
+
+<footer class="site-footer">
+  <span>© 2026 IT Guard · Australia</span>
+  <span><span data-t="support"></span> <a href="mailto:ROYGREYSKY@GMAIL.COM" style="color:var(--acc);font-weight:700">ROYGREYSKY@GMAIL.COM</a></span>
+</footer>
 
 <!-- Hidden Admin Bar (?admin=1 or Ctrl+Shift+A) -->
 <div id="admin-guard-bar" style="display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#121f2a;color:#e8f0f5;border:1px solid #2fc4ad;border-radius:14px;padding:12px;max-width:340px">
@@ -159,12 +187,23 @@ button{cursor:pointer}
   <button id="adm-activate-btn" style="width:100%;background:#2fc4ad;color:#04211c;border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer">Activate Order</button>
 </div>
 
-<!-- Sign In / Sign Up Modal (Email + Password only, Google button removed) -->
+<!-- Sign In / Sign Up Modal -->
 <div class="ov" id="ova" role="dialog" aria-modal="true">
   <div class="modal">
     <button class="x" id="closea" aria-label="Close">×</button>
     <h2 data-t="auth_h"></h2>
     <p class="meta" data-t="auth_sub"></p>
+
+    <button class="btn google" id="btn-google" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+      </svg>
+      <span data-t="google_btn"></span>
+    </button>
+
     <div class="chips">
       <button class="chip on" id="tsi" type="button" data-t="sign_in"></button>
       <button class="chip" id="tsu" type="button" data-t="sign_up"></button>
@@ -183,7 +222,7 @@ button{cursor:pointer}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
 <script>
-// === SUPABASE CONFIG (paste your real sb_publishable_ key) ===
+// === SUPABASE CONFIG ===
 var SB_URL = "https://gopcchsciorycvhkphho.supabase.co";
 var SB_KEY = "sb_publishable_Fssa_b6x7erMD9CBBM39VQ_zvQXoXdH";
 var sb = null, U = null, AM = "in";
@@ -196,22 +235,25 @@ var I18N = {
     sign_in: "Sign in",
     sign_up: "Create account",
     sign_out: "Sign out",
+    google_btn: "Continue with Google",
     theme: "Light / Dark",
     hero_title: "IT Guard: AI Theft Prevention for Your Store",
     hero_sub: "Self-install one config file into your existing CCTV system (RTSP / Hikvision / Dahua / ONVIF). AI detects theft patterns in real time and sends instant voice alerts with video confirmation clips.",
     trial_name: "24-Hour Live Trial (1 Camera)",
-    trial_desc: "Download our camera scanner, connect 1 camera & see live voice + video alerts.",
+    trial_desc: "After payment, automatically download itguard-scanner-au.py, connect 1 camera & see live voice + video alerts.",
     trial_btn: "Try for A$3",
-    t1_name: "Starter", t1_desc: "per month · up to 4 cameras",
-    t2_name: "Business", t2_desc: "per month · up to 12 cameras",
-    t3_name: "Multi-Site", t3_desc: "per month · up to 32 cameras",
-    store_ph: "Store name (e.g. Brisbane Corner Mart)",
-    cams_ph: "Number of cameras",
-    pay_btn: "Pay A${p} with Stripe (Google Pay / Card)",
+    slider_label: "Select number of cameras (2–32)",
+    cams_unit: "cameras",
+    per_month: "per month (AUD)",
+    per_cam: "A${x} / camera",
+    save_pct: "Save {n}% per camera",
+    volume_hint: "Multi-store discount: bundling more cameras in one plan gives a lower price per camera than ordering per store.",
+    store_ph: "Store or chain name (e.g. Brisbane Corner Mart)",
+    pay_btn: "Pay A${p} for {c} cameras with Stripe",
     what_h: "What you get",
     feat_1: "Instant voice alerts — announces which camera detected suspicious behaviour and what happened.",
     feat_2: "Video confirmation — a short 10–15 second clip is attached to every alert for quick verification.",
-    feat_3: "Easy self-install — download your config file from the dashboard and load it into your NVR/CCTV system.",
+    feat_3: "Easy self-install — after payment, download itguard-scanner-au.py and your config file directly from the dashboard.",
     sys_status: "System Status",
     refresh: "↻ Refresh",
     alerts_h: "🔊 Voice Alerts & 🎥 Video Confirmation",
@@ -223,7 +265,7 @@ var I18N = {
     side_guest: "Sign in to order protection or manage your store cameras.",
     side_user: "Signed in as ",
     auth_h: "IT Guard Account",
-    auth_sub: "Sign in to pay for protection and download your installer file.",
+    auth_sub: "Sign in to pay for protection and download your scanner & installer file.",
     name_ph: "Your name",
     email_ph: "Email (e.g. name@gmail.com)",
     pass_ph: "Password (6+ characters)",
@@ -232,89 +274,131 @@ var I18N = {
     st_active: "✅ Ready & Active",
     st_wait: "⏳ Paid · Admin activating AI",
     st_pend: "Awaiting payment",
-    dl_btn: "⬇ Download Installer (.json)",
+    dl_btn: "⬇ Download Config (.json)",
+    dl_scanner: "⬇ Download itguard-scanner-au.py",
     test_cam: "Camera 2 (Cosmetics)",
     test_desc: "Suspect in a blue jacket took an item and placed it into the right pocket.",
     video_note: "🎥 Video confirmation: a short clip will be attached automatically on real AI detections.",
-    dl_toast: "IT Guard installer file downloaded!",
-    paid_toast: "Payment received! Admin has been notified and is activating your AI.",
+    dl_toast: "IT Guard config file downloaded!",
+    paid_toast: "Payment received! Admin has been notified and your scanner is ready to download.",
     ready_toast: "🎉 Your IT Guard system is ready to go!",
     ready_voice: "Your store security system is now active and ready.",
     speech_lang: "en-AU"
   },
-  ru: {
-    nav_shop: "Подключить защиту",
-    nav_dash: "Мой магазин",
-    sign_in: "Войти",
-    sign_up: "Создать аккаунт",
-    sign_out: "Выйти",
-    theme: "Светлая / тёмная",
-    hero_title: "IT Guard: ИИ-защита магазина от краж",
-    hero_sub: "Самостоятельная установка одного файла в вашу систему видеонаблюдения (RTSP / Hikvision / Dahua / ONVIF). ИИ отслеживает паттерны хищений в реальном времени и мгновенно отправляет голосовое и видеоподтверждение.",
-    trial_name: "Пробный запуск на 24 часа (1 камера)",
-    trial_desc: "Скачайте сканер камер, подключите 1 камеру и проверьте голосовые + видеооповещения.",
-    trial_btn: "Тест за A$3",
-    t1_name: "Старт", t1_desc: "в месяц · до 4 камер",
-    t2_name: "Бизнес", t2_desc: "в месяц · до 12 камер",
-    t3_name: "Сеть", t3_desc: "в месяц · до 32 камер",
-    store_ph: "Название магазина (например, Brisbane Corner Mart)",
-    cams_ph: "Количество камер",
-    pay_btn: "Оплатить A${p} через Stripe (Google Pay / Card)",
-    what_h: "Что вы получаете",
-    feat_1: "Мгновенное голосовое оповещение — система сразу проговаривает, на какой камере и что произошло.",
-    feat_2: "Видеоподтверждение — к каждой тревоге прикрепляется короткий клип момента инцидента (10–15 секунд).",
-    feat_3: "Простая установка — скачайте файл конфигурации в кабинете и загрузите в вашу систему видеоконтроля.",
-    sys_status: "Состояние системы",
-    refresh: "↻ Обновить",
-    alerts_h: "🔊 Голосовые оповещения и 🎥 видеоподтверждение",
-    voice_toggle: "Озвучивать события",
-    alerts_sub: "После активации сюда в реальном времени приходят события от ИИ с озвучкой и видеоклипом.",
-    test_btn: "▶ Проверить голосовое и видеоподтверждение",
-    conn_status: "Статус подключения",
-    support: "Поддержка:",
-    side_guest: "Войдите в аккаунт, чтобы оформить заказ или управлять камерами.",
-    side_user: "Вы вошли как ",
-    auth_h: "Вход в IT Guard",
-    auth_sub: "Войдите, чтобы оплатить защиту и скачать файл установки.",
-    name_ph: "Ваше имя",
-    email_ph: "Email (например, name@gmail.com)",
-    pass_ph: "Пароль (от 6 символов)",
-    no_orders: "У вас пока нет подключённых магазинов.",
-    need_login_orders: "Войдите в аккаунт, чтобы увидеть ваши заказы.",
-    st_active: "✅ Система готова к работе",
-    st_wait: "⏳ Оплачено · администратор подключает ИИ",
-    st_pend: "Ожидает оплаты",
-    dl_btn: "⬇ Скачать файл установки (.json)",
-    test_cam: "Камера 2 (Косметика)",
-    test_desc: "Похититель в синей куртке взял товар и положил в правый карман.",
-    video_note: "🎥 Видеоподтверждение: клип будет автоматически прикреплён от камеры при реальной сработке.",
-    dl_toast: "Файл установки IT Guard скачан!",
-    paid_toast: "Оплата получена! Администратор оповещён и подключает ИИ.",
-    ready_toast: "🎉 Ваша система IT Guard готова к работе!",
-    ready_voice: "Ваша система защиты магазина готова к работе.",
-    speech_lang: "ru-RU"
+  zh: {
+    nav_shop: "保护我的门店",
+    nav_dash: "我的门店",
+    sign_in: "登录",
+    sign_up: "创建账户",
+    sign_out: "退出登录",
+    google_btn: "使用 Google 账户继续",
+    theme: "浅色 / 深色",
+    hero_title: "IT Guard：门店 AI 防盗监控系统",
+    hero_sub: "只需将一个配置文件导入您现有的监控系统（RTSP / 海康 / 大华 / ONVIF），AI 即可实时识别偷盗行为并发送语音警报与视频片段。",
+    trial_name: "24 小时实时试用（1 路摄像头）",
+    trial_desc: "付款后自动下载 itguard-scanner-au.py，接入 1 路摄像头体验实时语音与视频报警。",
+    trial_btn: "A$3 试用",
+    slider_label: "选择摄像头数量（2–32 路）",
+    cams_unit: "路摄像头",
+    per_month: "每月（澳元 AUD）",
+    per_cam: "每路 A${x}",
+    save_pct: "每路节省 {n}%",
+    volume_hint: "连锁店优惠：统一打包更多摄像头比单店分别下单更划算，数量越多单价越低。",
+    store_ph: "门店或连锁品牌名称（例如 Brisbane Corner Mart）",
+    pay_btn: "通过 Stripe 支付 A${p}（{c} 路摄像头）",
+    what_h: "您将获得",
+    feat_1: "即时语音警报 — 立即播报触发警报的摄像头及可疑行为描述。",
+    feat_2: "视频确认 — 每次报警自动附带 10–15 秒事件视频片段，方便核实。",
+    feat_3: "轻松自助安装 — 付款后直接在后台下载 itguard-scanner-au.py 和配置文件。",
+    sys_status: "系统状态",
+    refresh: "↻ 刷新",
+    alerts_h: "🔊 语音警报与 🎥 视频确认",
+    voice_toggle: "语音播报警报",
+    alerts_sub: "激活后，实时检测到的偷盗事件将附带语音提示和视频片段显示在此处。",
+    test_btn: "▶ 测试语音与视频警报",
+    conn_status: "连接状态",
+    support: "技术支持：",
+    side_guest: "登录后即可下单保护或管理门店摄像头。",
+    side_user: "当前登录：",
+    auth_h: "IT Guard 账户",
+    auth_sub: "登录后即可付款并下载摄像头扫描器与配置文件。",
+    name_ph: "您的姓名",
+    email_ph: "电子邮箱（例如 name@gmail.com）",
+    pass_ph: "密码（至少 6 位）",
+    no_orders: "暂无已连接的门店。",
+    need_login_orders: "请登录以查看您的订单。",
+    st_active: "✅ 已就绪并运行中",
+    st_wait: "⏳ 已付款 · 管理员正在激活 AI",
+    st_pend: "等待付款",
+    dl_btn: "⬇ 下载配置文件 (.json)",
+    dl_scanner: "⬇ 下载 itguard-scanner-au.py",
+    test_cam: "摄像头 2（美妆区）",
+    test_desc: "穿蓝色夹克的可疑人员拿取商品并放入右侧口袋。",
+    video_note: "🎥 视频确认：真实 AI 触发时将自动附带短视频片段。",
+    dl_toast: "IT Guard 配置文件已下载！",
+    paid_toast: "已收到付款！管理员已收到通知，扫描器现已开放下载。",
+    ready_toast: "🎉 您的 IT Guard 系统已准备就绪！",
+    ready_voice: "您的门店防盗系统现已激活并准备就绪。",
+    speech_lang: "zh-CN"
   }
 };
 
 var savedLang = null;
 try { savedLang = localStorage.getItem("itguard_lang"); } catch(e) {}
 var browserLang = (navigator.language || "en").toLowerCase();
-var LANG = savedLang || (browserLang.indexOf("ru") === 0 ? "ru" : "en");
+var LANG = (savedLang === "en" || savedLang === "zh") ? savedLang : (browserLang.indexOf("zh") === 0 ? "zh" : "en");
 
 function T(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function toast(m){ var e=$("#toast"); e.textContent=m; e.style.display="block"; setTimeout(function(){ e.style.display="none"; }, 3500); }
 
-var SEL = { tier: "s2", price: 189, cams: 12 };
+// === VOLUME SLIDER PRICING: 2..32 cams, 2=A$59, 32=A$399 ===
+function calcPrice(cams){
+  var c = Math.max(2, Math.min(32, Number(cams) || 2));
+  var t = (c - 2) / 30;
+  return Math.round(59 + (399 - 59) * Math.pow(t, 0.8));
+}
+function tierForCams(cams){
+  if (cams <= 4) return "s1";
+  if (cams <= 12) return "s2";
+  return "s3";
+}
+var SEL = { cams: 12, price: calcPrice(12), tier: tierForCams(12) };
 var ORDERS = [];
 
+function updateSliderUI(){
+  var c = Number($("#cam-slider").value) || 12;
+  var p = calcPrice(c);
+  var perCam = p / c;
+  var basePerCam = calcPrice(2) / 2; // A$29.50
+  var savePct = Math.max(0, Math.round((1 - perCam / basePerCam) * 100));
+
+  SEL.cams = c;
+  SEL.price = p;
+  SEL.tier = tierForCams(c);
+
+  $("#cam-count-lbl").textContent = c;
+  $("#total-price-lbl").textContent = "A$" + p;
+  $("#per-cam-lbl").textContent = T("per_cam").replace("{x}", perCam.toFixed(2));
+  var sp = $("#save-lbl");
+  if (savePct > 0) {
+    sp.style.display = "inline-block";
+    sp.textContent = T("save_pct").replace("{n}", savePct);
+  } else {
+    sp.style.display = "none";
+  }
+  $("#o-pay").textContent = T("pay_btn").replace("{p}", p).replace("{c}", c);
+}
+
+$("#cam-slider").addEventListener("input", updateSliderUI);
+
 function applyLang(){
-  document.documentElement.lang = LANG;
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
   $("#lang-sel").value = LANG;
   document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = T(el.dataset.t); });
   document.querySelectorAll("[data-ph]").forEach(function(el){ el.placeholder = T(el.dataset.ph); });
-  $("#o-pay").textContent = T("pay_btn").replace("{p}", SEL.price);
+  updateSliderUI();
   setMode(AM);
   authUI();
   renderOrders();
@@ -349,12 +433,24 @@ function pushAlertToUI(cam, desc, clipUrl){
     : '<div class="meta" style="margin-top:6px">' + T("video_note") + '</div>';
   el.innerHTML = "<b>" + esc(cam) + "</b> · " + new Date().toLocaleTimeString() + "<br>" + esc(desc) + videoHtml;
   box.prepend(el);
-  speakAlert((LANG === "ru" ? "Внимание! " : "Alert! ") + cam + ". " + desc);
+  speakAlert((LANG === "zh" ? "警报！" : "Alert! ") + cam + ". " + desc);
 }
 
 $("#btn-test-voice").addEventListener("click", function(){
   pushAlertToUI(T("test_cam"), T("test_desc"), "");
 });
+
+// === AUTO-DELIVERY: itguard-scanner-au.py (from private Storage via Edge Function) ===
+async function downloadScanner(orderId){
+  if(!sb || !U) { need(); return; }
+  toast(LANG === "zh" ? "正在生成安全下载链接..." : "Preparing secure download link...");
+  var fn = await sb.functions.invoke("get-scanner-url", { body: { order_id: orderId } });
+  if(fn.error || !fn.data || !fn.data.url){
+    toast(fn.error ? fn.error.message : "Download unavailable for this order.");
+    return;
+  }
+  window.open(fn.data.url, "_blank");
+}
 
 // === SELF-INSTALL CONFIG ===
 function downloadInstaller(order){
@@ -381,7 +477,7 @@ function downloadInstaller(order){
   toast(T("dl_toast"));
 }
 
-// === AUTH (Email + Password) ===
+// === AUTH (Email/Password + Google) ===
 function authUI(){
   $("#authlbl").textContent = U ? ((U.user_metadata&&U.user_metadata.name)||U.email) + " (" + T("sign_out") + ")" : T("sign_in");
   $("#side-status").textContent = U ? T("side_user") + U.email : T("side_guest");
@@ -396,6 +492,19 @@ function setMode(m){
   $("#apass").autocomplete = m==="up" ? "new-password" : "current-password";
   $("#amsg").textContent = "";
 }
+async function doGoogleAuth(){
+  var msg = $("#amsg");
+  if(!sb){ msg.textContent = "Supabase client error."; return; }
+  msg.textContent = LANG === "zh" ? "正在跳转至 Google..." : "Redirecting to Google...";
+  var r = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: location.origin + location.pathname,
+      queryParams: { prompt: "select_account" }
+    }
+  });
+  if(r.error) msg.textContent = r.error.message;
+}
 async function doAuth(){
   var em = $("#aemail").value.replace(/[\s\u200B-\u200D\u2060\uFEFF\u00A0]/g, "").toLowerCase();
   var pw = $("#apass").value;
@@ -408,11 +517,11 @@ async function doAuth(){
     return;
   }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){
-    msg.textContent = LANG === "ru" ? "Введите корректный email." : "Please enter a valid email address.";
+    msg.textContent = LANG === "zh" ? "请输入有效的电子邮箱。" : "Please enter a valid email address.";
     return;
   }
   if(pw.length < 6){
-    msg.textContent = LANG === "ru" ? "Пароль должен быть не короче 6 символов." : "Password must be at least 6 characters.";
+    msg.textContent = LANG === "zh" ? "密码至少需要 6 位。" : "Password must be at least 6 characters.";
     return;
   }
 
@@ -420,36 +529,24 @@ async function doAuth(){
     ? await sb.auth.signUp({
         email: em,
         password: pw,
-        options: { data: { name: nm || "Client" }, emailRedirectTo: location.href.split("#")[0].split("?")[0] }
+        options: { data: { name: nm || "Client" }, emailRedirectTo: location.origin + location.pathname }
       })
     : await sb.auth.signInWithPassword({ email: em, password: pw });
 
   if(r.error){ msg.textContent = r.error.message; return; }
   if(AM==="up" && !r.data.session){
-    msg.textContent = LANG === "ru" ? "Аккаунт создан. Подтвердите почту и войдите." : "Account created. Please confirm your email, then sign in.";
+    msg.textContent = LANG === "zh" ? "账户已创建，请先验证邮箱后再登录。" : "Account created. Please confirm your email, then sign in.";
     return;
   }
   $("#ova").classList.remove("on");
 }
 
-// === TIER & STRIPE CHECKOUT ===
-document.querySelectorAll("#sec-tiers .tier").forEach(function(el){
-  el.addEventListener("click", function(){
-    document.querySelectorAll("#sec-tiers .tier").forEach(function(x){ x.classList.remove("best"); });
-    el.classList.add("best");
-    SEL.tier = el.dataset.tier;
-    SEL.price = Number(el.dataset.price);
-    SEL.cams = Number(el.dataset.cams);
-    $("#o-cams").value = SEL.cams;
-    $("#o-pay").textContent = T("pay_btn").replace("{p}", SEL.price);
-  });
-});
-
+// === STRIPE CHECKOUT ===
 $("#btn-trial-pay").addEventListener("click", async function(){
   if(!need()) return;
   var store = $("#o-store").value.trim() || "Trial Store";
   var btn = $("#btn-trial-pay"), msg = $("#o-msg");
-  btn.disabled = true; msg.textContent = LANG === "ru" ? "Создаём триал за A$3..." : "Creating A$3 trial...";
+  btn.disabled = true; msg.textContent = LANG === "zh" ? "正在创建 A$3 试用订单..." : "Creating A$3 trial...";
   try {
     var expires = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
     var ins = await sb.from("store_orders").insert({
@@ -460,7 +557,7 @@ $("#btn-trial-pay").addEventListener("click", async function(){
     if(ins.error) throw ins.error;
     var fn = await sb.functions.invoke("create-security-checkout", {
       body: { kind: "security", order_id: ins.data.id, amount_aud: 3, store_name: store, is_trial: true,
-              return_url: location.href.split("#")[0].split("?")[0] + "?paid=1&trial=1&order_id=" + ins.data.id }
+              return_url: location.origin + location.pathname + "?paid=1&trial=1&order_id=" + ins.data.id }
     });
     if(fn.error || !fn.data || !fn.data.url) throw new Error("Stripe checkout function error");
     location.href = fn.data.url;
@@ -471,31 +568,31 @@ $("#o-pay").addEventListener("click", async function(){
   if(!need()) return;
   var store = $("#o-store").value.trim();
   if(store.length < 2){
-    $("#o-msg").textContent = LANG === "ru" ? "Укажите название магазина." : "Please enter your store name.";
+    $("#o-msg").textContent = LANG === "zh" ? "请输入门店或连锁名称。" : "Please enter your store or chain name.";
     return;
   }
   var btn = $("#o-pay"), msg = $("#o-msg");
-  btn.disabled = true; msg.textContent = LANG === "ru" ? "Создаём заказ..." : "Creating order...";
+  btn.disabled = true; msg.textContent = LANG === "zh" ? "正在创建订单..." : "Creating order...";
   try {
     var ins = await sb.from("store_orders").insert({
       user_id: U.id,
       store_name: store,
       tier: SEL.tier,
-      cameras_count: Number($("#o-cams").value) || SEL.cams,
+      cameras_count: SEL.cams,
       nvr_type: $("#o-nvr").value,
       amount_aud: SEL.price,
       status: "pending"
     }).select().single();
     if(ins.error) throw ins.error;
 
-    msg.textContent = LANG === "ru" ? "Переход к оплате Stripe..." : "Redirecting to Stripe...";
+    msg.textContent = LANG === "zh" ? "正在跳转至 Stripe..." : "Redirecting to Stripe...";
     var fn = await sb.functions.invoke("create-security-checkout", {
       body: {
         kind: "security",
         order_id: ins.data.id,
         amount_aud: SEL.price,
         store_name: store,
-        return_url: location.href.split("#")[0].split("?")[0] + "?paid=1&order_id=" + ins.data.id
+        return_url: location.origin + location.pathname + "?paid=1&order_id=" + ins.data.id
       }
     });
     if(fn.error || !fn.data || !fn.data.url) throw new Error("Edge Function create-security-checkout is not connected. Contact: ROYGREYSKY@GMAIL.COM");
@@ -517,10 +614,14 @@ function renderOrders(){
       : o.status==="paid_awaiting_provider"
       ? '<span class="badge wait">' + T("st_wait") + '</span>'
       : '<span class="badge pending">' + T("st_pend") + '</span>';
-    var dl = o.status==="active"
-      ? '<button class="btn" style="margin-top:10px" onclick="downloadInstaller(ORDERS.find(x=>x.id==='+o.id+'))">' + T("dl_btn") + '</button>'
-      : '';
-    return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>'+esc(o.store_name)+'</b>'+stBadge+'</div><div class="meta" style="margin-top:4px">Cameras: '+o.cameras_count+' · System: '+esc(o.nvr_type)+' · A$'+o.amount_aud+'</div>'+dl+'</div>';
+    var btns = "";
+    if(o.status==="paid_awaiting_provider" || o.status==="active"){
+      btns += '<button class="btn warn" style="margin-top:10px;margin-right:8px" onclick="downloadScanner('+o.id+')">' + T("dl_scanner") + '</button>';
+    }
+    if(o.status==="active"){
+      btns += '<button class="btn" style="margin-top:10px" onclick="downloadInstaller(ORDERS.find(x=>x.id==='+o.id+'))">' + T("dl_btn") + '</button>';
+    }
+    return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>'+esc(o.store_name)+'</b>'+stBadge+'</div><div class="meta" style="margin-top:4px">Cameras: '+o.cameras_count+' · System: '+esc(o.nvr_type)+' · A$'+o.amount_aud+'</div><div>'+btns+'</div></div>';
   }).join("");
 }
 
@@ -583,6 +684,7 @@ document.addEventListener("click", function(e){
   else if(b.id==="tsi") setMode("in");
   else if(b.id==="tsu") setMode("up");
   else if(b.id==="asend") doAuth();
+  else if(b.id==="btn-google") doGoogleAuth();
   else if(b.id==="btn-refresh") loadOrders();
   else if(b.id==="theme"){
     var cur = document.documentElement.getAttribute("data-theme");
@@ -605,4 +707,4 @@ if(location.search.indexOf("paid=1") > -1){
 </script>
 </body>
 </html>
-```[cite: 2]
+
