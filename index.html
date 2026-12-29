@@ -634,17 +634,42 @@ async function loadOrders(){
   if(!r.error && r.data){ ORDERS = r.data; renderOrders(); }
 }
 
+var ORDERS = [];
+var rtChannel = null;
+var rtUserId = null;
+
 function subscribeRealtime(){
   if(!sb || !U) return;
-  sb.channel("it_guard_" + U.id)
-    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "store_orders", filter: "user_id=eq." + U.id }, function(payload){
+
+  if(rtChannel && rtUserId === U.id && rtChannel.state === "joined"){
+    return;
+  }
+
+  if(rtChannel){
+    sb.removeChannel(rtChannel);
+    rtChannel = null;
+  }
+
+  rtUserId = U.id;
+  rtChannel = sb.channel("it_guard_" + U.id)
+    .on("postgres_changes", {
+      event: "UPDATE",
+      schema: "public",
+      table: "store_orders",
+      filter: "user_id=eq." + U.id
+    }, function(payload){
       loadOrders();
-      if(payload.new.status === "active"){
+      if(payload.new && payload.new.status === "active"){
         toast(T("ready_toast"));
         speakAlert(T("ready_voice"));
       }
     })
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "theft_alerts", filter: "user_id=eq." + U.id }, function(payload){
+    .on("postgres_changes", {
+      event: "INSERT",
+      schema: "public",
+      table: "theft_alerts",
+      filter: "user_id=eq." + U.id
+    }, function(payload){
       pushAlertToUI(payload.new.camera_name, payload.new.description, payload.new.clip_url || "");
     })
     .subscribe();
@@ -698,9 +723,22 @@ document.addEventListener("click", function(e){
 applyLang();
 if(sb){
   sb.auth.onAuthStateChange(function(ev, s){
-    U = s ? s.user : null;
+    var nextUser = s ? s.user : null;
+    var userChanged = (U && U.id) !== (nextUser && nextUser.id);
+    U = nextUser;
     authUI();
-    if(U){ loadOrders(); subscribeRealtime(); } else { ORDERS = []; renderOrders(); }
+    if(U){
+      loadOrders();
+      if(userChanged || !rtChannel) subscribeRealtime();
+    } else {
+      if(rtChannel){
+        sb.removeChannel(rtChannel);
+        rtChannel = null;
+        rtUserId = null;
+      }
+      ORDERS = [];
+      renderOrders();
+    }
   });
 }
 if(location.search.indexOf("paid=1") > -1){
