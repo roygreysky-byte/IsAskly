@@ -83,15 +83,15 @@ button{cursor:pointer}
   .itg-steps-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    gap: 14px;
     max-width: 1000px;
-    margin: 24px auto;
+    margin: 16px auto;
     font-family: system-ui, -apple-system, sans-serif;
   }
 
   .itg-flip-card {
     background: transparent;
-    height: 220px;
+    height: 150px;
     perspective: 1200px;
     cursor: pointer;
     position: relative;
@@ -101,7 +101,7 @@ button{cursor:pointer}
     position: relative;
     width: 100%;
     height: 100%;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     transform-style: preserve-3d;
     -webkit-transform-style: preserve-3d;
   }
@@ -117,8 +117,8 @@ button{cursor:pointer}
     inset: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 14px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 12px 14px;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -136,25 +136,25 @@ button{cursor:pointer}
   }
 
   .itg-step-num {
-    font-size: 13px;
+    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #38bdf8;
-    margin-bottom: 10px;
+    margin-bottom: 4px;
     font-weight: 700;
   }
 
   .itg-step-title {
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.25;
     margin: 0;
   }
 
   .itg-step-hint {
-    font-size: 12px;
+    font-size: 11px;
     color: #94a3b8;
-    margin-top: 14px;
+    margin-top: 8px;
   }
 
   .itg-flip-back {
@@ -163,20 +163,20 @@ button{cursor:pointer}
     transform: rotateY(180deg);
     text-align: left;
     justify-content: flex-start;
-    padding-top: 22px;
     z-index: 1;
   }
 
   .itg-flip-back h4 {
-    margin: 0 0 8px 0;
-    font-size: 14px;
+    margin: 0 0 4px 0;
+    font-size: 13px;
+    line-height: 1.25;
     color: #0f172a;
   }
 
   .itg-flip-back p {
     margin: 0;
     font-size: 12.5px;
-    line-height: 1.5;
+    line-height: 1.38;
     color: #475569;
   }
 </style>
@@ -191,7 +191,7 @@ button{cursor:pointer}
       </div>
       <div class="itg-flip-back">
         <h4>Step 1 — Payment</h4>
-        <p>Select your IT Guard plan and complete checkout via Stripe. Right after payment, your dashboard unlocks the download button and a direct link to your Alert Monitor.</p>
+        <p>Select your IT Guard plan and pay via Stripe. Your dashboard unlocks the download button and direct Alert Monitor link.</p>
       </div>
     </div>
   </div>
@@ -205,7 +205,7 @@ button{cursor:pointer}
       </div>
       <div class="itg-flip-back">
         <h4>Step 2 — Quick Setup</h4>
-        <p>Download the file and run it once on your store computer. It automatically finds your cameras and connects them to the cloud with zero load on your local hardware.</p>
+        <p>Run the file once on your store PC. It connects cameras to the cloud with zero local load.</p>
       </div>
     </div>
   </div>
@@ -219,7 +219,7 @@ button{cursor:pointer}
       </div>
       <div class="itg-flip-back">
         <h4>Step 3 — Alert Monitor</h4>
-        <p>Use the direct link in your dashboard (or confirmation email), sign in, and click “Enable Sound”. Keep this browser tab open during trading hours.</p>
+        <p>Click the direct link in your dashboard, sign in, and click “Enable Sound”. Keep the tab open.</p>
       </div>
     </div>
   </div>
@@ -233,7 +233,7 @@ button{cursor:pointer}
       </div>
       <div class="itg-flip-back">
         <h4>Step 4 — Instant Alerts</h4>
-        <p>Connect your headset to the store computer. Receive audio alerts in your headset and an instant snapshot of the theft moment.</p>
+        <p>Connect your headset to the store PC. Receive audio alerts and a snapshot of the theft moment.</p>
       </div>
     </div>
   </div>
