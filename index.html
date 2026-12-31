@@ -54,9 +54,18 @@ button{cursor:pointer}
 .chips{display:flex;gap:8px;margin:10px 0}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:500}
 .chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.side{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:12px}
+#trial-card{border:2px solid var(--warm);background:var(--warm-bg)}
+#trial-card small{display:block;line-height:1.4}
+#trial-card .btn{width:100%;margin-top:10px}
+#trial-msg{margin:6px 0 0;text-align:center}
+#trial-msg:empty{display:none}
+#trial-slot #trial-card{margin:14px 0}
+.card.conn{padding:10px 16px;margin:0}
+.conn p{margin:2px 0 0;line-height:1.35;overflow-wrap:anywhere}
 .site-footer{max-width:1180px;width:100%;margin:0 auto;padding:18px 16px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:30;display:none}
-@media (max-width:960px){.app{grid-template-columns:1fr}}
+@media (max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.rail{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}.logo{width:100%}.side{position:static}}
 </style>
 </head>
 <body>
@@ -246,17 +255,7 @@ button{cursor:pointer}
     });
   });
 </script>
-        <!-- Trial A$3 -->
-        <div class="tier best" id="trial-card" style="margin:14px 0;border:2px solid var(--warm);background:var(--warm-bg)">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <div>
-              <b data-t="trial_name"></b>
-              <div class="p" style="color:var(--ink)">A$3</div>
-              <small class="meta" data-t="trial_desc"></small>
-            </div>
-            <button class="btn warn" id="btn-trial-pay" type="button" data-t="trial_btn"></button>
-          </div>
-        </div>
+        <div id="trial-slot"></div>
 
         <!-- Volume Slider Pricing: 2 to 32 cameras (32 = A$399) -->
         <div class="slider-box">
@@ -334,8 +333,17 @@ button{cursor:pointer}
     </section>
   </main>
 
-  <aside>
-    <div class="card">
+  <aside class="side">
+    <!-- Trial A$3 -->
+    <div class="tier best" id="trial-card">
+      <b data-t="trial_name"></b>
+      <div class="p">A$3</div>
+      <small class="meta" data-t="trial_desc"></small>
+      <button class="btn warn" id="btn-trial-pay" type="button" data-t="trial_btn"></button>
+      <p class="meta" id="trial-msg" role="status"></p>
+    </div>
+
+    <div class="card conn">
       <h3 data-t="conn_status"></h3>
       <p class="meta" id="side-status"></p>
     </div>
@@ -406,7 +414,7 @@ var I18N = {
     google_btn: "Continue with Google",
     theme: "Light / Dark",
     hero_title: "IT Guard: AI Theft Prevention for Your Store",
-    hero_sub: "Self-install one config file into your existing CCTV system (RTSP / Hikvision / Dahua / ONVIF). AI detects theft patterns in real time and sends instant voice alerts with video confirmation clips.",
+    hero_sub: "Guards that never tire, built on your existing cameras — live theft alerts, zero new hardware.",
     trial_name: "24-Hour Live Trial (1 Camera)",
     trial_desc: "After payment, automatically download itguard-scanner-au.py, connect 1 camera & see live voice + video alerts.",
     trial_btn: "Try for A$3",
@@ -715,7 +723,7 @@ async function doAuth(){
 $("#btn-trial-pay").addEventListener("click", async function(){
   if(!need()) return;
   var store = $("#o-store").value.trim() || "Trial Store";
-  var btn = $("#btn-trial-pay"), msg = $("#o-msg");
+  var btn = $("#btn-trial-pay"), msg = $("#trial-msg");
   btn.disabled = true; msg.textContent = LANG === "zh" ? "正在创建 A$3 试用订单..." : "Creating A$3 trial...";
   try {
     var expires = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
@@ -872,6 +880,7 @@ document.addEventListener("click", function(e){
     document.querySelectorAll(".nav[data-view]").forEach(function(n){ n.classList.toggle("on", n.dataset.view===v); });
     $("#view-shop").style.display = v==="shop" ? "" : "none";
     $("#view-dash").style.display = v==="dash" ? "" : "none";
+    $("#trial-card").style.display = v==="shop" ? "" : "none";
     if(v==="dash") loadOrders();
   }
   else if(b.dataset.act==="auth"){ if(U) sb.auth.signOut(); else need(); }
@@ -886,6 +895,15 @@ document.addEventListener("click", function(e){
     document.documentElement.setAttribute("data-theme", cur==="dark" ? "light" : "dark");
   }
 });
+
+// На телефоне триал стоит перед ползунком, на широком экране — в правой колонке
+var mqNarrow = window.matchMedia("(max-width:960px)");
+function placeTrial(){
+  if(mqNarrow.matches) $("#trial-slot").append($("#trial-card"));
+  else $(".side").prepend($("#trial-card"));
+}
+mqNarrow.addEventListener("change", placeTrial);
+placeTrial();
 
 applyLang();
 if(sb){
@@ -915,4 +933,3 @@ if(location.search.indexOf("paid=1") > -1){
 </script>
 </body>
 </html>
-
