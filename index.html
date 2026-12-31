@@ -79,14 +79,115 @@ button{cursor:pointer}
         <h1 style="font-size:32px;line-height:1.15" data-t="hero_title"></h1>
         <p class="meta" style="margin-top:8px" data-t="hero_sub"></p>
 
+<style>
+  .itg-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: 24px auto;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .itg-flip-card {
+    background: transparent;
+    height: 220px;
+    perspective: 1200px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .itg-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+  }
+
+  .itg-flip-card:hover .itg-flip-inner,
+  .itg-flip-card.is-flipped .itg-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .itg-flip-front,
+  .itg-flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+  }
+
+  .itg-flip-front {
+    background: #0f172a;
+    color: #ffffff;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .itg-step-num {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .itg-step-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .itg-step-hint {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 14px;
+  }
+
+  .itg-flip-back {
+    background: #f8fafc;
+    color: #1e293b;
+    transform: rotateY(180deg);
+    text-align: left;
+    justify-content: flex-start;
+    padding-top: 22px;
+    z-index: 1;
+  }
+
+  .itg-flip-back h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #0f172a;
+  }
+
+  .itg-flip-back p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #475569;
+  }
+</style>
+
 <div class="itg-steps-grid">
-  <!-- Step 1 -->
-  <div class="itg-flip-card" onclick="this.classList.toggle('is-flipped')">
+  <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
         <div class="itg-step-num">Step 1</div>
         <h3 class="itg-step-title">Choose a Plan &amp; Pay</h3>
-        <div class="itg-step-hint">Hover or tap for details →</div>
+        <div class="itg-step-hint">Hover or tap for details</div>
       </div>
       <div class="itg-flip-back">
         <h4>Step 1 — Payment</h4>
@@ -95,13 +196,12 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <!-- Step 2 -->
-  <div class="itg-flip-card" onclick="this.classList.toggle('is-flipped')">
+  <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
         <div class="itg-step-num">Step 2</div>
         <h3 class="itg-step-title">Launch IT Guard</h3>
-        <div class="itg-step-hint">Hover or tap for details →</div>
+        <div class="itg-step-hint">Hover or tap for details</div>
       </div>
       <div class="itg-flip-back">
         <h4>Step 2 — Quick Setup</h4>
@@ -110,13 +210,12 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <!-- Step 3 -->
-  <div class="itg-flip-card" onclick="this.classList.toggle('is-flipped')">
+  <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
         <div class="itg-step-num">Step 3</div>
         <h3 class="itg-step-title">Open Alert Monitor</h3>
-        <div class="itg-step-hint">Hover or tap for details →</div>
+        <div class="itg-step-hint">Hover or tap for details</div>
       </div>
       <div class="itg-flip-back">
         <h4>Step 3 — Alert Monitor</h4>
@@ -125,21 +224,28 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <!-- Step 4 -->
-  <div class="itg-flip-card" onclick="this.classList.toggle('is-flipped')">
+  <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
         <div class="itg-step-num">Step 4</div>
         <h3 class="itg-step-title">Put On Your Headset</h3>
-        <div class="itg-step-hint">Hover or tap for details →</div>
+        <div class="itg-step-hint">Hover or tap for details</div>
       </div>
       <div class="itg-flip-back">
-        <h4>Step 4 — Audio &amp; Display</h4>
-        <p>Connect your Bluetooth or wired headset to the computer and set it as the default audio output. Send live camera feeds to your security TV via your standard NVR or monitor.</p>
+        <h4>Step 4 — Instant Alerts</h4>
+        <p>Connect your headset to the store computer. Receive audio alerts in your headset and an instant snapshot of the theft moment.</p>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll("[data-itg-card]").forEach((card) => {
+    card.addEventListener("click", () => {
+      card.classList.toggle("is-flipped");
+    });
+  });
+</script>
         <!-- Trial A$3 -->
         <div class="tier best" id="trial-card" style="margin:14px 0;border:2px solid var(--warm);background:var(--warm-bg)">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
