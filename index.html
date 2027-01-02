@@ -194,13 +194,13 @@ button{cursor:pointer}
   <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
-        <div class="itg-step-num">Step 1</div>
-        <h3 class="itg-step-title">Choose a Plan &amp; Pay</h3>
-        <div class="itg-step-hint">Hover or tap for details</div>
+        <div class="itg-step-num" data-t="step1_num"></div>
+        <h3 class="itg-step-title" data-t="step1_front_title"></h3>
+        <div class="itg-step-hint" data-t="step_hint"></div>
       </div>
       <div class="itg-flip-back">
-        <h4>Step 1 — Payment</h4>
-        <p>Select your IT Guard plan and pay via Stripe. Your dashboard unlocks the download button and direct Alert Monitor link.</p>
+        <h4 data-t="step1_back_title"></h4>
+        <p data-t="step1_back_desc"></p>
       </div>
     </div>
   </div>
@@ -208,13 +208,13 @@ button{cursor:pointer}
   <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
-        <div class="itg-step-num">Step 2</div>
-        <h3 class="itg-step-title">Launch IT Guard</h3>
-        <div class="itg-step-hint">Hover or tap for details</div>
+        <div class="itg-step-num" data-t="step2_num"></div>
+        <h3 class="itg-step-title" data-t="step2_front_title"></h3>
+        <div class="itg-step-hint" data-t="step_hint"></div>
       </div>
       <div class="itg-flip-back">
-        <h4>Step 2 — Quick Setup</h4>
-        <p>Run the file once on your store PC. It connects cameras to the cloud with zero local load.</p>
+        <h4 data-t="step2_back_title"></h4>
+        <p data-t="step2_back_desc"></p>
       </div>
     </div>
   </div>
@@ -222,13 +222,13 @@ button{cursor:pointer}
   <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
-        <div class="itg-step-num">Step 3</div>
-        <h3 class="itg-step-title">Open Alert Monitor</h3>
-        <div class="itg-step-hint">Hover or tap for details</div>
+        <div class="itg-step-num" data-t="step3_num"></div>
+        <h3 class="itg-step-title" data-t="step3_front_title"></h3>
+        <div class="itg-step-hint" data-t="step_hint"></div>
       </div>
       <div class="itg-flip-back">
-        <h4>Step 3 — Alert Monitor</h4>
-        <p>Click the direct link in your dashboard, sign in, and click “Enable Sound”. Keep the tab open.</p>
+        <h4 data-t="step3_back_title"></h4>
+        <p data-t="step3_back_desc"></p>
       </div>
     </div>
   </div>
@@ -236,13 +236,13 @@ button{cursor:pointer}
   <div class="itg-flip-card" data-itg-card>
     <div class="itg-flip-inner">
       <div class="itg-flip-front">
-        <div class="itg-step-num">Step 4</div>
-        <h3 class="itg-step-title">Put On Your Headset</h3>
-        <div class="itg-step-hint">Hover or tap for details</div>
+        <div class="itg-step-num" data-t="step4_num"></div>
+        <h3 class="itg-step-title" data-t="step4_front_title"></h3>
+        <div class="itg-step-hint" data-t="step_hint"></div>
       </div>
       <div class="itg-flip-back">
-        <h4>Step 4 — Instant Alerts</h4>
-        <p>Connect your headset to the store PC. Receive audio alerts and a snapshot of the theft moment.</p>
+        <h4 data-t="step4_back_title"></h4>
+        <p data-t="step4_back_desc"></p>
       </div>
     </div>
   </div>
@@ -250,6 +250,8 @@ button{cursor:pointer}
 
 <script>
   document.querySelectorAll("[data-itg-card]").forEach((card) => {
+    if (card.dataset.bound) return;
+    card.dataset.bound = "1";
     card.addEventListener("click", () => {
       card.classList.toggle("is-flipped");
     });
@@ -415,6 +417,23 @@ var I18N = {
     theme: "Light / Dark",
     hero_title: "IT Guard: AI Theft Prevention for Your Store",
     hero_sub: "Guards that never tire, built on your existing cameras — live theft alerts, zero new hardware.",
+    step_hint: "Hover or tap for details",
+    step1_num: "Step 1",
+    step1_front_title: "Choose a Plan & Pay",
+    step1_back_title: "Step 1 — Payment",
+    step1_back_desc: "Select your IT Guard plan and pay via Stripe. Your dashboard unlocks the download button and direct Alert Monitor link.",
+    step2_num: "Step 2",
+    step2_front_title: "Launch IT Guard",
+    step2_back_title: "Step 2 — Quick Setup",
+    step2_back_desc: "Run the file once on your store PC. It connects cameras to the cloud with zero local load.",
+    step3_num: "Step 3",
+    step3_front_title: "Open Alert Monitor",
+    step3_back_title: "Step 3 — Alert Monitor",
+    step3_back_desc: "Click the direct link in your dashboard, sign in, and click “Enable Sound”. Keep the tab open.",
+    step4_num: "Step 4",
+    step4_front_title: "Put On Your Headset",
+    step4_back_title: "Step 4 — Instant Alerts",
+    step4_back_desc: "Connect your headset to the store PC. Receive audio alerts and a snapshot of the theft moment.",
     trial_name: "24-Hour Live Trial (1 Camera)",
     trial_desc: "After payment, automatically download itguard-scanner-au.py, connect 1 camera & see live voice + video alerts.",
     trial_btn: "Try for A$3",
@@ -471,7 +490,24 @@ var I18N = {
     google_btn: "使用 Google 账户继续",
     theme: "浅色 / 深色",
     hero_title: "IT Guard：门店 AI 防盗监控系统",
-    hero_sub: "只需将一个配置文件导入您现有的监控系统（RTSP / 海康 / 大华 / ONVIF），AI 即可实时识别偷盗行为并发送语音警报与视频片段。",
+    hero_sub: "永不疲倦的守护者，基于您现有的摄像头——实时防盗提醒，无需更换新设备。",
+    step_hint: "悬停或点击查看详情",
+    step1_num: "第 1 步",
+    step1_front_title: "选择方案并付款",
+    step1_back_title: "第 1 步 — 付款",
+    step1_back_desc: "选择 IT Guard 方案并通过 Stripe 付款。后台将解锁下载按钮和警报监控器直达链接。",
+    step2_num: "第 2 步",
+    step2_front_title: "启动 IT Guard",
+    step2_back_title: "第 2 步 — 快速部署",
+    step2_back_desc: "在门店电脑上运行一次文件，即可将摄像头接入云端，不占用本地算力。",
+    step3_num: "第 3 步",
+    step3_front_title: "打开警报监控器",
+    step3_back_title: "第 3 步 — 警报监控器",
+    step3_back_desc: "点击后台直达链接，登录后点击“启用声音”，营业期间保持该标签页开启。",
+    step4_num: "第 4 步",
+    step4_front_title: "戴上耳机",
+    step4_back_title: "第 4 步 — 即时警报",
+    step4_back_desc: "将耳机连接到门店电脑，实时接收语音提醒与盗窃瞬间截图。",
     trial_name: "24 小时实时试用（1 路摄像头）",
     trial_desc: "付款后自动下载 itguard-scanner-au.py，接入 1 路摄像头体验实时语音与视频报警。",
     trial_btn: "A$3 试用",
@@ -529,6 +565,13 @@ var LANG = (savedLang === "en" || savedLang === "zh") ? savedLang : (browserLang
 function T(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function safeUrl(u){
+  if(!u) return "";
+  try {
+    var p = new URL(String(u), location.origin);
+    return p.protocol === "https:" ? p.href : "";
+  } catch(e){ return ""; }
+}
 function toast(m){ var e=$("#toast"); e.textContent=m; e.style.display="block"; setTimeout(function(){ e.style.display="none"; }, 3500); }
 
 // === VOLUME SLIDER PRICING: 2..32 cams, 2=A$59, 32=A$399 ===
@@ -606,8 +649,9 @@ function pushAlertToUI(cam, desc, clipUrl){
   var box = $("#alerts-feed");
   var el = document.createElement("div");
   el.className = "alert-item";
-  var videoHtml = clipUrl
-    ? '<video class="alert-video" src="' + esc(clipUrl) + '" controls playsinline muted preload="metadata"></video>'
+  var safeClip = safeUrl(clipUrl);
+  var videoHtml = safeClip
+    ? '<video class="alert-video" src="' + esc(safeClip) + '" controls playsinline muted preload="metadata"></video>'
     : '<div class="meta" style="margin-top:6px">' + T("video_note") + '</div>';
   el.innerHTML = "<b>" + esc(cam) + "</b> · " + new Date().toLocaleTimeString() + "<br>" + esc(desc) + videoHtml;
   box.prepend(el);
@@ -627,11 +671,14 @@ async function downloadScanner(orderId){
     toast(fn.error ? fn.error.message : "Download unavailable for this order.");
     return;
   }
-  window.open(fn.data.url, "_blank");
+  var safeDownloadUrl = safeUrl(fn.data.url);
+  if(!safeDownloadUrl){ toast("Invalid download URL."); return; }
+  window.open(safeDownloadUrl, "_blank", "noopener,noreferrer");
 }
 
 // === SELF-INSTALL CONFIG ===
 function downloadInstaller(order){
+  if(!order) return;
   var cfg = {
     product: "IT Guard AI Anti-Theft",
     order_id: order.id,
@@ -794,12 +841,12 @@ function renderOrders(){
       : '<span class="badge pending">' + T("st_pend") + '</span>';
     var btns = "";
     if(o.status==="paid_awaiting_provider" || o.status==="active"){
-      btns += '<button class="btn warn" style="margin-top:10px;margin-right:8px" onclick="downloadScanner('+o.id+')">' + T("dl_scanner") + '</button>';
+      btns += '<button class="btn warn" style="margin-top:10px;margin-right:8px" onclick="downloadScanner('+Number(o.id)+')">' + T("dl_scanner") + '</button>';
     }
     if(o.status==="active"){
-      btns += '<button class="btn" style="margin-top:10px" onclick="downloadInstaller(ORDERS.find(x=>x.id==='+o.id+'))">' + T("dl_btn") + '</button>';
+      btns += '<button class="btn" style="margin-top:10px" onclick="downloadInstaller(ORDERS.find(function(x){return x.id==='+Number(o.id)+';}))">' + T("dl_btn") + '</button>';
     }
-    return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>'+esc(o.store_name)+'</b>'+stBadge+'</div><div class="meta" style="margin-top:4px">Cameras: '+o.cameras_count+' · System: '+esc(o.nvr_type)+' · A$'+o.amount_aud+'</div><div>'+btns+'</div></div>';
+    return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>'+esc(o.store_name)+'</b>'+stBadge+'</div><div class="meta" style="margin-top:4px">Cameras: '+Number(o.cameras_count)+' · System: '+esc(o.nvr_type)+' · A$'+Number(o.amount_aud)+'</div><div>'+btns+'</div></div>';
   }).join("");
 }
 
@@ -809,7 +856,6 @@ async function loadOrders(){
   if(!r.error && r.data){ ORDERS = r.data; renderOrders(); }
 }
 
-var ORDERS = [];
 var rtChannel = null;
 var rtUserId = null;
 
