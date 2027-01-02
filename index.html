@@ -655,6 +655,25 @@ function pushAlertToUI(cam, desc, clipUrl){
     : '<div class="meta" style="margin-top:6px">' + T("video_note") + '</div>';
   el.innerHTML = "<b>" + esc(cam) + "</b> · " + new Date().toLocaleTimeString() + "<br>" + esc(desc) + videoHtml;
   box.prepend(el);
+  function pushAlertToUI(cam, desc, clipUrl){
+  var box = $("#alerts-feed");
+  var el = document.createElement("div");
+  el.className = "alert-item";
+  var safeClip = safeUrl(clipUrl);
+  var videoHtml = safeClip
+    ? '<video class="alert-video" src="' + esc(safeClip) + '" controls playsinline muted preload="metadata"></video>'
+    : '<div class="meta" style="margin-top:6px">' + T("video_note") + '</div>';
+  el.innerHTML = "<b>" + esc(cam) + "</b> · " + new Date().toLocaleTimeString() + "<br>" + esc(desc) + videoHtml;
+  box.prepend(el);
+
+  var videoEl = el.querySelector("video.alert-video");
+  if (videoEl) {
+    attachLoopPolicy(videoEl);
+    videoEl.play().catch(function(){});
+  }
+
+  speakAlert((LANG === "zh" ? "警报！" : "Alert! ") + cam + ". " + desc);
+}
   speakAlert((LANG === "zh" ? "警报！" : "Alert! ") + cam + ". " + desc);
 }
 
